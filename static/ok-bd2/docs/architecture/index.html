@@ -4,15 +4,15 @@
   <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1"><meta name="googlebot" content="index,follow"><link rel="canonical" href="https://ok-script.com/ok-bd2/docs/architecture/">
   <meta property="og:type" content="article"><meta property="og:site_name" content="OK Automation"><meta property="og:locale" content="zh_CN"><meta property="og:locale:alternate" content="zh_TW"><meta property="og:title" content="项目架构 · 开发说明 · ok-bd2 · 简体中文"><meta property="og:description" content="ok-bd2 是基于 ok-script 的 Windows PC 端图像识别自动化应用。项目自身负责 Brown Dust — ok-bd2 简体中文文档"><meta property="og:url" content="https://ok-script.com/ok-bd2/docs/architecture/"><meta property="og:image" content="https://ok-script.com/assets/social/ok-bd2-zh-cn.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="ok-bd2 — 棕色尘埃2 · PC 自动化 · Windows">
   <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="项目架构 · 开发说明 · ok-bd2 · 简体中文"><meta name="twitter:description" content="ok-bd2 是基于 ok-script 的 Windows PC 端图像识别自动化应用。项目自身负责 Brown Dust — ok-bd2 简体中文文档"><meta name="twitter:image" content="https://ok-script.com/assets/social/ok-bd2-zh-cn.png"><meta name="twitter:image:alt" content="ok-bd2 — 棕色尘埃2 · PC 自动化 · Windows">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"项目架构 · 开发说明 · ok-bd2 · 简体中文","description":"ok-bd2 是基于 ok-script 的 Windows PC 端图像识别自动化应用。项目自身负责 Brown Dust — ok-bd2 简体中文文档","url":"https://ok-script.com/ok-bd2/docs/architecture/","inLanguage":"zh-CN","dateModified":"2026-12-08T01:49:14+09:00","author":{"@type":"Organization","name":"ok-bd2","url":"https://github.com/GodRaymond233/ok-bd2"},"isPartOf":{"@type":"WebSite","name":"OK Automation","url":"https://ok-script.com"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"项目架构 · 开发说明 · ok-bd2 · 简体中文","description":"ok-bd2 是基于 ok-script 的 Windows PC 端图像识别自动化应用。项目自身负责 Brown Dust — ok-bd2 简体中文文档","url":"https://ok-script.com/ok-bd2/docs/architecture/","inLanguage":"zh-CN","dateModified":"2026-12-13T01:42:36+08:00","author":{"@type":"Organization","name":"ok-bd2","url":"https://github.com/GodRaymond233/ok-bd2"},"isPartOf":{"@type":"WebSite","name":"OK Automation","url":"https://ok-script.com"}}</script>
   
-  <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../../assets/site.css?v=20261210025509">
+  <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../../assets/site.css?v=df803d22ad">
   <script>try{document.documentElement.dataset.theme=localStorage.getItem('ok-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')}catch(e){}</script>
   </head><body><a class="skip-link" href="#main">跳到正文</a>
   <header class="site-header"><nav class="container nav" aria-label="Primary">
     <div class="custom-dropdown project-switcher" data-dropdown>
-    <button class="dropdown-trigger project-trigger" type="button" data-dropdown-trigger aria-haspopup="menu" aria-expanded="false"><span class="dropdown-current-icon"><img src="../../../assets/project-icons/ok-bd2.png" alt=""></span><span>ok-bd2</span><span class="dropdown-arrow" aria-hidden="true">⌄</span></button>
-    <div class="dropdown-menu project-menu" data-dropdown-menu role="menu" hidden><a class="dropdown-option" role="menuitem" href="../../../"><span class="dropdown-option-icon"><img src="../../../assets/project-icons/ok-script.svg" alt=""></span><span>ok-script</span></a><a class="dropdown-option" role="menuitem" href="../../../ok-ww/"><span class="dropdown-option-icon"><img src="../../../assets/project-icons/ok-ww.png" alt=""></span><span>ok-ww</span></a><a class="dropdown-option" role="menuitem" href="../../../ok-manager/"><span class="dropdown-option-icon"><img src="../../../assets/project-icons/ok-manager.png" alt=""></span><span>ok-manager</span></a><a class="dropdown-option" role="menuitem" href="../../../ok-nte/"><span class="dropdown-option-icon"><img src="../../../assets/project-icons/ok-nte.png" alt=""></span><span>ok-nte</span></a><a class="dropdown-option" role="menuitem" href="../../../ok-star-resonance/"><span class="dropdown-option-icon"><img src="../../../assets/project-icons/ok-star-resonance.png" alt=""></span><span>ok-star-resonance</span></a><a class="dropdown-option" role="menuitem" href="../../../ok-end-field/"><span class="dropdown-option-icon"><img src="../../../assets/project-icons/ok-end-field.png" alt=""></span><span>ok-end-field</span></a><a class="dropdown-option" role="menuitem" href="../../../ok-onmyoji/"><span class="dropdown-option-icon"><img src="../../../assets/project-icons/ok-onmyoji.png" alt=""></span><span>ok-Onmyoji</span></a><a class="dropdown-option" role="menuitem" href="../../../ok-ap/"><span class="dropdown-option-icon"><img src="../../../assets/project-icons/ok-ap.png" alt=""></span><span>ok-ap</span></a><a class="dropdown-option" role="menuitem" href="../../../ok-gf2/"><span class="dropdown-option-icon"><img src="../../../assets/project-icons/ok-gf2.png" alt=""></span><span>ok-gf2</span></a><a class="dropdown-option" role="menuitem" href="../../../ok-duet-night-abyss/"><span class="dropdown-option-icon"><img src="../../../assets/project-icons/ok-duet-night-abyss.png" alt=""></span><span>ok-duet-night-abyss</span></a><a class="dropdown-option" role="menuitem" href="../../" aria-current="page"><span class="dropdown-option-icon"><img src="../../../assets/project-icons/ok-bd2.png" alt=""></span><span>ok-bd2</span></a></div>
+    <button class="dropdown-trigger project-trigger" type="button" data-dropdown-trigger aria-haspopup="menu" aria-expanded="false"><span class="dropdown-current-icon"><img src="../../../assets/project-icons/ok-bd2.webp" alt="" width="27" height="27" decoding="async"></span><span>ok-bd2</span><span class="dropdown-arrow" aria-hidden="true">⌄</span></button>
+    <div class="dropdown-menu project-menu" data-dropdown-menu role="menu" hidden><a class="dropdown-option" role="menuitem" href="../../../"><span class="dropdown-option-icon"><img src="../../../assets/project-icons/ok-script.svg" alt="" width="27" height="27" loading="lazy" decoding="async"></span><span>ok-script</span></a><a class="dropdown-option" role="menuitem" href="../../../ok-ww/"><span class="dropdown-option-icon"><img src="../../../assets/project-icons/ok-ww.webp" alt="" width="27" height="27" loading="lazy" decoding="async"></span><span>ok-ww</span></a><a class="dropdown-option" role="menuitem" href="../../../ok-manager/"><span class="dropdown-option-icon"><img src="../../../assets/project-icons/ok-manager.svg" alt="" width="27" height="27" loading="lazy" decoding="async"></span><span>ok-manager</span></a><a class="dropdown-option" role="menuitem" href="../../../ok-nte/"><span class="dropdown-option-icon"><img src="../../../assets/project-icons/ok-nte.webp" alt="" width="27" height="27" loading="lazy" decoding="async"></span><span>ok-nte</span></a><a class="dropdown-option" role="menuitem" href="../../../ok-star-resonance/"><span class="dropdown-option-icon"><img src="../../../assets/project-icons/ok-star-resonance.webp" alt="" width="27" height="27" loading="lazy" decoding="async"></span><span>ok-star-resonance</span></a><a class="dropdown-option" role="menuitem" href="../../../ok-end-field/"><span class="dropdown-option-icon"><img src="../../../assets/project-icons/ok-end-field.webp" alt="" width="27" height="27" loading="lazy" decoding="async"></span><span>ok-end-field</span></a><a class="dropdown-option" role="menuitem" href="../../../ok-onmyoji/"><span class="dropdown-option-icon"><img src="../../../assets/project-icons/ok-onmyoji.webp" alt="" width="27" height="27" loading="lazy" decoding="async"></span><span>ok-Onmyoji</span></a><a class="dropdown-option" role="menuitem" href="../../../ok-ap/"><span class="dropdown-option-icon"><img src="../../../assets/project-icons/ok-ap.webp" alt="" width="27" height="27" loading="lazy" decoding="async"></span><span>ok-ap</span></a><a class="dropdown-option" role="menuitem" href="../../../ok-gf2/"><span class="dropdown-option-icon"><img src="../../../assets/project-icons/ok-gf2.webp" alt="" width="27" height="27" loading="lazy" decoding="async"></span><span>ok-gf2</span></a><a class="dropdown-option" role="menuitem" href="../../../ok-duet-night-abyss/"><span class="dropdown-option-icon"><img src="../../../assets/project-icons/ok-duet-night-abyss.webp" alt="" width="27" height="27" loading="lazy" decoding="async"></span><span>ok-duet-night-abyss</span></a><a class="dropdown-option" role="menuitem" href="../../" aria-current="page"><span class="dropdown-option-icon"><img src="../../../assets/project-icons/ok-bd2.webp" alt="" width="27" height="27" loading="lazy" decoding="async"></span><span>ok-bd2</span></a></div>
   </div>
     <div class="nav-links" data-nav-links>
       <a href="../" aria-current="page">文档</a>
@@ -27,16 +27,16 @@
       <button class="icon-button" type="button" data-theme-toggle aria-label="切换明暗模式" title="切换明暗模式">◐</button>
       <button class="icon-button menu-button" type="button" data-menu aria-label="打开菜单" aria-expanded="false">☰</button>
     </div>
-  </nav></header><main id="main" class="docs-layout"><aside class="docs-sidebar"><h2>文档目录</h2><nav class="docs-nav" aria-label="文档目录"><a href="../">首页</a><a href="../guides/quick-hunt/">快速狩猎</a><a href="../guides/trade/">每日跑商</a><a href="../guides/collection/">每周跑图</a><a href="../guides/equipment-daily/">装备分解与精炼</a><a href="../guides/mission-rewards/">每日及每周奖励</a><a href="../guides/main-story/">推主线与快速探索</a><a href="./" class="active" aria-current="page">项目架构</a><a href="../release-checklist/">发布检查清单</a><a href="../pyappify-release-flow/">PyAppify 发布流程</a><a href="../release-setup-guide.zh-CN/">发布配置指南</a></nav></aside><article class="docs-main"><div class="breadcrumb"><a href="../../">ok-bd2</a><span>/</span><span>文档</span></div><div class="markdown-body"><h1 id="项目架构">项目架构</h1>
+  </nav></header><main id="main" class="docs-layout"><aside class="docs-sidebar"><h2>文档目录</h2><nav class="docs-nav" aria-label="文档目录"><a href="../">index</a><a href="../getting-started/">安装与第一次运行</a><a href="../tasks/">tasks</a><a href="../guides/daily-settlement/">每日结算与镜中之战</a><a href="../guides/quick-hunt/">快速狩猎与刷取方案</a><a href="../guides/equipment-daily/">装备分解与精炼</a><a href="../guides/collection/">每周跑图</a><a href="../guides/trade/">每日跑商</a><a href="../guides/mission-rewards/">每日及每周奖励</a><a href="../guides/main-story/">推主线与快速探索</a><a href="../troubleshooting/">常见问题与反馈</a><a href="../changelog/">更新记录</a><a href="./" class="active" aria-current="page">项目架构</a><a href="../release-checklist/">发布检查清单</a><a href="../pyappify-release-flow/">PyAppify 发布流程</a><a href="../release-setup-guide.zh-CN/">发布配置指南</a></nav></aside><article class="docs-main"><div class="breadcrumb"><a href="../../">ok-bd2</a><span>/</span><span>文档</span></div><div class="markdown-body"><h1 id="项目架构">项目架构</h1>
 <p><code>ok-bd2</code> 是基于 <code>ok-script</code> 的 Windows PC 端图像识别自动化应用。项目自身负责
 Brown Dust 2 的窗口适配、识图/OCR 规则、鼠标交互和任务状态机；任务调度、基础截图、
 配置界面等通用能力由 <code>ok-script</code> 提供。</p>
 <h2 id="运行链路">运行链路</h2>
 <pre><code class="language-text">main.py / main_debug.py
         ↓
-src.config.config
+src.compat.startup.start_application → src.config.config
         ↓
-ok.OK：GUI、设备、截图、OCR、任务执行器
+ok.OK → Qt 页面、设备、截图、OCR、任务执行器
         ↓
 BD2Interaction + BD2Scene + BaseBD2Task
         ↓
@@ -45,17 +45,16 @@ BD2Interaction + BD2Scene + BaseBD2Task
 截图 → ROI → 模板匹配或 OCR → 状态确认 → 鼠标操作
 </code></pre>
 <ol>
-<li><code>main.py</code> 或 <code>main_debug.py</code> 创建 <code>ok.OK</code>，后者仅额外打开调试配置。</li>
-<li><code>src/config.py</code> 注册窗口、截图方式、交互类、场景、任务和自定义页面。</li>
-<li><code>ok-script</code> 连接游戏窗口并创建任务执行器。</li>
-<li><code>AutoLoginTask</code> 等触发任务维护登录状态；可见的一次性任务执行具体业务流程。</li>
-<li>所有正式游戏交互通过 <code>BaseBD2Task.operate_click()</code> 或鼠标滚轮/拖动完成。</li>
+<li><code>main.py</code> 和 <code>main_debug.py</code> 调用 <code>start_application()</code>，调试入口额外传入调试配置函数。</li>
+<li>启动流程检查依赖、载入 <code>src/config.py</code>、处理配置备份和迁移，再创建 <code>ok.OK</code>。常规启动显示 Qt 主窗口，计划任务按指定任务启动。</li>
+<li><code>ok-script</code> 管理窗口、截图和执行器。<code>Globals</code> 接入诊断、调度和项目专用的界面操作。</li>
+<li><code>AutoLoginTask</code> 维护登录状态。业务任务根据截图确认当前页面，使用鼠标点击、滚动或拖动，随后核对结果。</li>
 </ol>
 <h2 id="分层与职责">分层与职责</h2>
 <h3 id="1-启动与装配">1. 启动与装配</h3>
 <ul>
 <li><code>main.py</code>、<code>main_debug.py</code>：生产和调试入口。</li>
-<li><code>src/config.py</code>：应用的组合根，只负责装配组件和注册任务。</li>
+<li><code>src/config.py</code> 注册窗口、截图方式、交互类、场景、任务、设置项与自定义页面。</li>
 <li><code>src/game_path.py</code>：发现运行中的游戏或解析安装路径。</li>
 <li><code>src/compat/</code>：对上游框架或 Windows 版本差异做窄范围兼容。</li>
 </ul>
@@ -64,7 +63,7 @@ BD2Interaction + BD2Scene + BaseBD2Task
 <ul>
 <li><code>src/interaction/BD2Interaction.py</code>：BD2 的鼠标点击、滚轮、前台激活和光标恢复。</li>
 <li><code>src/scene/BD2Scene.py</code>：跨任务共享的登录/战斗场景状态。</li>
-<li><code>src/globals.py</code>：线程池和周期任务生命周期。</li>
+<li><code>src/globals.py</code> 安装诊断服务、设置启动路径、接入自动调度，并在主窗口显示时绑定失败提示、更新和客户端切换。</li>
 <li><code>src/tasks/BaseBD2Task.py</code>：任务共同基类，提供截图、OCR、操作封装、动作节流、
 探针输出和标准快速选卡入口。</li>
 </ul>
@@ -77,16 +76,16 @@ BD2Interaction + BD2Scene + BaseBD2Task
 <li><code>src/utils/image_utils.py</code>：灰度转换、模板/遮罩缩放、像素相似度、多倍率生成，
 以及相对/参考坐标 ROI 裁剪。</li>
 <li><code>src/utils/ocr_utils.py</code>：OCR 文本归一化、关键词计数和容错子串匹配。</li>
-<li><code>src/utils/vision_utils.py</code>：与框架 <code>Box</code> 相关的轻量坐标辅助。</li>
+<li><code>src/utils/task_vision.py</code> 和 <code>vision_models.py</code> 提供参考画面、模板规格、阈值和匹配结果。</li>
 </ul>
 <p>这些模块不持有任务状态，不点击游戏，适合优先添加单元测试并被多个任务复用。
 参考坐标 ROI 必须同时缩放左上角、右下角、宽高和位移，不能只缩放区域尺寸。</p>
 <h3 id="4-业务任务">4. 业务任务</h3>
 <ul>
 <li><code>src/tasks/trigger/AutoLoginTask.py</code>：持续触发的登录状态机。</li>
-<li><code>DailyTask</code>、<code>FreeGachaTask</code>、<code>PVPTask</code>、<code>SquareGoddessTask</code>：日常业务状态机。</li>
-<li><code>BargainLevelTask</code>、<code>QuickSuppressionTask</code>：独立循环任务。</li>
-<li><code>BD2ProbeTask</code>、<code>BD2InputTestTask</code>、<code>BD2DiagnosisTask</code>：诊断和适配工具。</li>
+<li><code>DailyBatchTask</code> 编排一键日常。<code>DailyTask</code> 处理公会和小屋签到，<code>DailySettlementTask</code> 处理资源结算。镜中之战由批量流程联动 <code>PVPTask</code>，其设置显示在每日结算中。</li>
+<li><code>ActivityDailyTask</code>、<code>EquipmentDailyTask</code> 和 <code>MissionRewardTask</code> 分别处理活动、装备及奖励。具体执行顺序见<a href="../tasks/">日常和独立任务</a>。</li>
+<li><code>BargainLevelTask</code>、<code>QuickSuppressionTask</code>、<code>MainStoryFarmTask</code> 和 <code>GlutalkTask</code> 等负责可独立运行的任务。</li>
 </ul>
 <p>任务类负责“先识别并确认状态，再执行鼠标动作”。底层图像算法应放入 <code>src/utils</code>，
 稳定的跨任务页面流应放入 <code>BaseBD2Task</code>；只属于单个玩法的状态转换保留在对应任务中。</p>
@@ -102,8 +101,9 @@ BD2Interaction + BD2Scene + BaseBD2Task
 <li><code>collection_selection.py</code>：每周跑图的自选卡带、屏蔽范围与配置校验。</li>
 <li><code>calendar.py</code>：北京时间下的价表和库存业务日期。</li>
 <li><code>progress.py</code>：每日/每周断点进度的持久化与恢复。</li>
-<li><code>MapTradeTask.py</code>、<code>MapCollectionTask.py</code>：配置卡片、依赖装配和阶段编排。</li>
+<li>上级目录 <code>src/tasks/</code> 下的 <code>MapTradeTask.py</code> 和 <code>MapCollectionTask.py</code> 负责配置、依赖装配和阶段编排。</li>
 </ul>
+<p>剧情卡带箱庭、跑商商人场景与 PVP 箱庭各用自己的确认信号。商人模板只在明确的跑商分类和等待流程中使用。共享分类器只判断跨任务通用的状态。</p>
 <p>推荐依赖方向为：</p>
 <pre><code class="language-text">Task shell → Trader / Collector → Navigator → Vision → utils
                     ├→ Progress       └→ models / data
@@ -112,7 +112,8 @@ BD2Interaction + BD2Scene + BaseBD2Task
 <p>领域模块不应导入具体 UI 页面；UI 仅通过任务配置和状态字段观察任务。</p>
 <h3 id="6-ui-配置和资源">6. UI、配置和资源</h3>
 <ul>
-<li><code>src/ui/</code>：状态页、实时截图、日志入口和响应式任务配置补丁。</li>
+<li><code>src/ui/daily.py</code> 和 <code>src/ui/report.py</code> 是两个自定义 Qt 页面，分别管理日常任务和问题报告。</li>
+<li><code>src/task_guides.py</code> 将任务映射到 <code>docs/guides/</code> 中的图文指南。修改指南时要同时检查 Qt 阅读器和文档站。安装版使用的图片须列在 <code>deploy.txt</code> 中。</li>
 <li><code>configs/</code>：运行时配置与进度文件；不是业务常量的唯一来源。</li>
 <li><code>recognition-assets/template-assets/</code>：正式模板资源。</li>
 <li><code>assets/map_trade/</code>：随程序发布的跑商业务数据。</li>
@@ -121,7 +122,7 @@ BD2Interaction + BD2Scene + BaseBD2Task
 <h2 id="模板识别约束">模板识别约束</h2>
 <ul>
 <li>根目录模板在 1920×1080 客户区的基础倍率为 <code>1.0</code>。</li>
-<li><code>image/</code> 下模板的统一基础倍率为 <code>1.25</code>。</li>
+<li><code>image/</code> 下模板以 1280×720 为参考，基础倍率为 <code>1.25</code>。</li>
 <li><code>image/green/</code> 自动启用纯绿与透明区域遮罩。</li>
 <li>正式加载必须经 <code>offline_template_scale()</code> 计算当前客户区倍率。</li>
 <li>识别到目标时点击匹配框中心；稳定固定位置才可使用相对坐标。</li>
@@ -146,11 +147,10 @@ BD2Interaction + BD2Scene + BaseBD2Task
 <li>一次性探针和样本先放 <code>.local-dev/</code>，确认成为正式能力后再迁入源码和测试。</li>
 </ol>
 <h2 id="验证">验证</h2>
-<p>开发完成前运行：</p>
-<pre><code class="language-powershell">.\.venv\Scripts\python.exe -m ruff check src tests
-.\.venv\Scripts\python.exe -m unittest discover -s tests -v
+<p>在 Windows 项目根目录运行完整检查，覆盖 Ruff、编译、单元测试、差异空白和键盘限制扫描。</p>
+<pre><code class="language-powershell">.\scripts\run_checks.ps1 -Mode Final
 </code></pre>
-<p>此外要检查 <code>src</code> 中没有项目自定义的键盘发送、按下、释放、热键注册或键盘映射实现。</p>
-</div><div class="page-meta"><a class="github-link" href="https://github.com/GodRaymond233/ok-bd2/blob/edcbb553a2bbe0b05257f62766a81297a3004e2b/docs/architecture.md"><img class="inline-icon" src="../../../assets/github-mark.svg" alt="" aria-hidden="true">在 GitHub 查看源文件 ↗</a> · 页面生成时间: 2026年12月10日</div></article><aside class="docs-toc"><h2>本页内容</h2><nav class="toc-list"><a href="#运行链路" style="margin-left:0px">运行链路</a><a href="#分层与职责" style="margin-left:0px">分层与职责</a><a href="#1-启动与装配" style="margin-left:10px">1. 启动与装配</a><a href="#2-平台适配与共享运行时" style="margin-left:10px">2. 平台适配与共享运行时</a><a href="#3-纯识别与坐标工具" style="margin-left:10px">3. 纯识别与坐标工具</a><a href="#4-业务任务" style="margin-left:10px">4. 业务任务</a><a href="#5-跑图-跑商领域模块" style="margin-left:10px">5. 跑图/跑商领域模块</a><a href="#6-ui-配置和资源" style="margin-left:10px">6. UI、配置和资源</a><a href="#模板识别约束" style="margin-left:0px">模板识别约束</a><a href="#状态-失败与可观测性" style="margin-left:0px">状态、失败与可观测性</a><a href="#扩展指南" style="margin-left:0px">扩展指南</a><a href="#验证" style="margin-left:0px">验证</a></nav></aside></main>
+<p>环境安装、文档构建和 PR 规范见<a href="https://github.com/GodRaymond233/ok-bd2/blob/main/CONTRIBUTING.md">贡献指南</a>。</p>
+</div><div class="page-meta"><a class="github-link" href="https://github.com/GodRaymond233/ok-bd2/blob/e860717ffe6a51730c5309a45539294c72e50ca6/docs/architecture.md"><img class="inline-icon" src="../../../assets/github-mark.svg" alt="" aria-hidden="true">在 GitHub 查看源文件 ↗</a> · 页面生成时间: 2026年12月13日</div></article><aside class="docs-toc"><h2>本页内容</h2><nav class="toc-list"><a href="#运行链路" style="margin-left:0px">运行链路</a><a href="#分层与职责" style="margin-left:0px">分层与职责</a><a href="#1-启动与装配" style="margin-left:10px">1. 启动与装配</a><a href="#2-平台适配与共享运行时" style="margin-left:10px">2. 平台适配与共享运行时</a><a href="#3-纯识别与坐标工具" style="margin-left:10px">3. 纯识别与坐标工具</a><a href="#4-业务任务" style="margin-left:10px">4. 业务任务</a><a href="#5-跑图-跑商领域模块" style="margin-left:10px">5. 跑图/跑商领域模块</a><a href="#6-ui-配置和资源" style="margin-left:10px">6. UI、配置和资源</a><a href="#模板识别约束" style="margin-left:0px">模板识别约束</a><a href="#状态-失败与可观测性" style="margin-left:0px">状态、失败与可观测性</a><a href="#扩展指南" style="margin-left:0px">扩展指南</a><a href="#验证" style="margin-left:0px">验证</a></nav></aside></main>
   <footer class="site-footer"><div class="container footer-row"><span>以 AGPL-3.0 协议开源。文档由项目源码自动生成。</span><div class="footer-links"><a class="github-link" href="https://github.com/GodRaymond233/ok-bd2"><img class="inline-icon" src="../../../assets/github-mark.svg" alt="" aria-hidden="true">GitHub</a><a href="../../../">全部项目</a></div></div></footer>
-  <script src="../../../assets/site.js?v=20261210025509" defer></script></body></html>
+  <script src="../../../assets/site.js?v=0be4bd0116" defer></script></body></html>

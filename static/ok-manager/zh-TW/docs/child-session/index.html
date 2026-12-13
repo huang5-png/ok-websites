@@ -1,0 +1,140 @@
+<!doctype html><html lang="zh-TW" data-theme="light"><head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+  <title>子會話 · 中文 · ok-manager · 繁體中文</title><meta name="description" content="子會話相當於本機的另一個獨立桌面。指令碼和遊戲在裡面執行，你可以繼續在主桌面用電腦做別的事，互不搶滑鼠和視窗。 它是 — ok-manager 繁體中文文件"><meta name="keywords" content="ok-manager, okmanager, GitHub, ok-oldking/ok-manager, ok-oldking, OK腳本管家, 多遊戲日常, Windows, 遊戲自動化, 電腦視覺, 圖像辨識, 開源軟體, Windows 自動化, documentation, 文件"><meta name="author" content="ok-oldking">
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1"><meta name="googlebot" content="index,follow"><link rel="canonical" href="https://ok-script.com/ok-manager/zh-TW/docs/child-session/">
+  <meta property="og:type" content="article"><meta property="og:site_name" content="OK Automation"><meta property="og:locale" content="zh_TW"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="en"><meta property="og:title" content="子會話 · 中文 · ok-manager · 繁體中文"><meta property="og:description" content="子會話相當於本機的另一個獨立桌面。指令碼和遊戲在裡面執行，你可以繼續在主桌面用電腦做別的事，互不搶滑鼠和視窗。 它是 — ok-manager 繁體中文文件"><meta property="og:url" content="https://ok-script.com/ok-manager/zh-TW/docs/child-session/"><meta property="og:image" content="https://ok-script.com/assets/social/ok-manager-zh-tw.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="ok-manager — OK腳本管家 · 多遊戲日常 · Windows">
+  <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="子會話 · 中文 · ok-manager · 繁體中文"><meta name="twitter:description" content="子會話相當於本機的另一個獨立桌面。指令碼和遊戲在裡面執行，你可以繼續在主桌面用電腦做別的事，互不搶滑鼠和視窗。 它是 — ok-manager 繁體中文文件"><meta name="twitter:image" content="https://ok-script.com/assets/social/ok-manager-zh-tw.png"><meta name="twitter:image:alt" content="ok-manager — OK腳本管家 · 多遊戲日常 · Windows">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"子會話 · 中文 · ok-manager · 繁體中文","description":"子會話相當於本機的另一個獨立桌面。指令碼和遊戲在裡面執行，你可以繼續在主桌面用電腦做別的事，互不搶滑鼠和視窗。 它是 — ok-manager 繁體中文文件","url":"https://ok-script.com/ok-manager/zh-TW/docs/child-session/","inLanguage":"zh-TW","dateModified":"2026-12-13T10:31:47+08:00","author":{"@type":"Organization","name":"ok-manager","url":"https://github.com/ok-oldking/ok-manager"},"isPartOf":{"@type":"WebSite","name":"OK Automation","url":"https://ok-script.com"}}</script>
+  
+  <link rel="icon" href="../../../../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../../../assets/site.css?v=df803d22ad">
+  <script>try{document.documentElement.dataset.theme=localStorage.getItem('ok-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')}catch(e){}</script>
+  </head><body><a class="skip-link" href="#main">跳到正文</a>
+  <header class="site-header"><nav class="container nav" aria-label="Primary">
+    <div class="custom-dropdown project-switcher" data-dropdown>
+    <button class="dropdown-trigger project-trigger" type="button" data-dropdown-trigger aria-haspopup="menu" aria-expanded="false"><span class="dropdown-current-icon"><img src="../../../../assets/project-icons/ok-manager.svg" alt="" width="27" height="27" decoding="async"></span><span>ok-manager</span><span class="dropdown-arrow" aria-hidden="true">⌄</span></button>
+    <div class="dropdown-menu project-menu" data-dropdown-menu role="menu" hidden><a class="dropdown-option" role="menuitem" href="../../../../zh-TW/"><span class="dropdown-option-icon"><img src="../../../../assets/project-icons/ok-script.svg" alt="" width="27" height="27" loading="lazy" decoding="async"></span><span>ok-script</span></a><a class="dropdown-option" role="menuitem" href="../../../../ok-ww/zh-TW/"><span class="dropdown-option-icon"><img src="../../../../assets/project-icons/ok-ww.webp" alt="" width="27" height="27" loading="lazy" decoding="async"></span><span>ok-ww</span></a><a class="dropdown-option" role="menuitem" href="../../" aria-current="page"><span class="dropdown-option-icon"><img src="../../../../assets/project-icons/ok-manager.svg" alt="" width="27" height="27" loading="lazy" decoding="async"></span><span>ok-manager</span></a><a class="dropdown-option" role="menuitem" href="../../../../ok-nte/zh-TW/"><span class="dropdown-option-icon"><img src="../../../../assets/project-icons/ok-nte.webp" alt="" width="27" height="27" loading="lazy" decoding="async"></span><span>ok-nte</span></a><a class="dropdown-option" role="menuitem" href="../../../../ok-star-resonance/zh-TW/"><span class="dropdown-option-icon"><img src="../../../../assets/project-icons/ok-star-resonance.webp" alt="" width="27" height="27" loading="lazy" decoding="async"></span><span>ok-star-resonance</span></a><a class="dropdown-option" role="menuitem" href="../../../../ok-end-field/zh-TW/"><span class="dropdown-option-icon"><img src="../../../../assets/project-icons/ok-end-field.webp" alt="" width="27" height="27" loading="lazy" decoding="async"></span><span>ok-end-field</span></a><a class="dropdown-option" role="menuitem" href="../../../../ok-onmyoji/zh-TW/"><span class="dropdown-option-icon"><img src="../../../../assets/project-icons/ok-onmyoji.webp" alt="" width="27" height="27" loading="lazy" decoding="async"></span><span>ok-Onmyoji</span></a><a class="dropdown-option" role="menuitem" href="../../../../ok-ap/zh-TW/"><span class="dropdown-option-icon"><img src="../../../../assets/project-icons/ok-ap.webp" alt="" width="27" height="27" loading="lazy" decoding="async"></span><span>ok-ap</span></a><a class="dropdown-option" role="menuitem" href="../../../../ok-gf2/zh-TW/"><span class="dropdown-option-icon"><img src="../../../../assets/project-icons/ok-gf2.webp" alt="" width="27" height="27" loading="lazy" decoding="async"></span><span>ok-gf2</span></a><a class="dropdown-option" role="menuitem" href="../../../../ok-duet-night-abyss/zh-TW/"><span class="dropdown-option-icon"><img src="../../../../assets/project-icons/ok-duet-night-abyss.webp" alt="" width="27" height="27" loading="lazy" decoding="async"></span><span>ok-duet-night-abyss</span></a><a class="dropdown-option" role="menuitem" href="../../../../ok-bd2/zh-TW/"><span class="dropdown-option-icon"><img src="../../../../assets/project-icons/ok-bd2.webp" alt="" width="27" height="27" loading="lazy" decoding="async"></span><span>ok-bd2</span></a></div>
+  </div>
+    <div class="nav-links" data-nav-links>
+      <a href="../" aria-current="page">文件</a>
+      <a href="../../../../zh-TW/#projects">專案</a>
+      <a class="github-link" href="https://github.com/ok-oldking/ok-manager"><img class="inline-icon" src="../../../../assets/github-mark.svg" alt="" aria-hidden="true">GitHub</a>
+    </div>
+    <div class="nav-actions">
+      <div class="custom-dropdown language-dropdown" data-dropdown>
+    <button class="dropdown-trigger language-trigger" type="button" data-dropdown-trigger aria-haspopup="menu" aria-expanded="false" aria-label="Language"><span class="language-symbol" aria-hidden="true">文</span><span>繁體中文</span><span class="dropdown-arrow" aria-hidden="true">⌄</span></button>
+    <div class="dropdown-menu language-menu" data-dropdown-menu role="menu" hidden><a class="dropdown-option language-option" role="menuitem" href="../../../docs/" data-language-code="zh-CN"><span class="language-code">zh-CN</span><span>简体中文</span></a><a class="dropdown-option language-option" role="menuitem" href="../../../en/docs/" data-language-code="en"><span class="language-code">en</span><span>English</span></a><a class="dropdown-option language-option" role="menuitem" href="../" data-language-code="zh-TW" aria-current="page"><span class="language-code">zh-TW</span><span>繁體中文</span></a></div>
+  </div>
+      <button class="icon-button" type="button" data-theme-toggle aria-label="切換明暗模式" title="切換明暗模式">◐</button>
+      <button class="icon-button menu-button" type="button" data-menu aria-label="開啟選單" aria-expanded="false">☰</button>
+    </div>
+  </nav></header><main id="main" class="docs-layout"><aside class="docs-sidebar"><h2>文件目錄</h2><nav class="docs-nav" aria-label="文件目錄"><a href="../">首頁</a><a href="../getting-started/">下載與安裝</a><a href="../queue/">佇列與執行位置</a><a href="./" class="active" aria-current="page">子會話</a><a href="../faq/">常見問題</a></nav></aside><article class="docs-main"><div class="breadcrumb"><a href="../../">ok-manager</a><span>/</span><span>文件</span></div><div class="markdown-body"><h1 id="子會話">子會話</h1>
+<p>子會話相當於本機的另一個獨立桌面。指令碼和遊戲在裡面執行，你可以繼續在主桌面用電腦做別的事，互不搶滑鼠和視窗。</p>
+<p>它是用你當前的 Windows 賬戶在本機再登入一個遠端桌面會話，所以需要系統支援遠端桌面，第一次連線時也要輸入賬戶密碼。</p>
+<h2 id="系統要求">系統要求</h2>
+<table>
+<thead>
+<tr>
+<th>系統（64 位）</th>
+<th>子會話</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Windows 10 / 11 專業版、企業版、教育版</td>
+<td>支援，推薦使用已更新到最新版本的 Windows 11 專業版</td>
+</tr>
+<tr>
+<td>Windows 10 / 11 家庭版</td>
+<td>不能作為遠端桌面主機，但本機子會話通常仍可使用；連線失敗時建議升級到專業版</td>
+</tr>
+</tbody></table>
+<h2 id="哪些專案可以在子會話中執行">哪些專案可以在子會話中執行</h2>
+<p>除 M9A、MaaFgo、MRA、NKAS、ALAS 與 BAAH 外，其餘專案都支援。</p>
+<ul>
+<li>MAA、MAA_Punish 與 Maa_bbb 在子會話中執行的是對應的 PC 端。</li>
+<li>MAA 執行明日方舟 PC 端時，OK-Manager 會自動找到鷹角啟動器安裝的 Arknights.exe 並填入 MAA「啟動設定」，由 MAA 開啟遊戲；找不到時請在 MAA 中手動選擇。</li>
+<li>不支援子會話的專案，可以在主桌面或模擬器上執行，見<a href="../queue/#%E8%BF%90%E8%A1%8C%E4%BD%8D%E7%BD%AE">執行位置</a>。</li>
+</ul>
+<h2 id="第一次連線">第一次連線</h2>
+<ol>
+<li>開啟「子會話」頁，點選「檢測環境」。</li>
+<li>如果提示環境未就緒，點選「一鍵修復」，並按提示重啟電腦。</li>
+<li>檢測通過後，點選「連線子會話」，在彈出的 Windows 憑據視窗中輸入密碼（見下一節）。</li>
+<li>在專案卡片上把執行位置選為「子會話」，之後單獨執行或開始佇列時，專案都會在子會話中執行。</li>
+</ol>
+<h2 id="登入子會話">登入子會話</h2>
+<p>第一次連線時會彈出 Windows 的憑據視窗，使用者名稱已經填好，輸入密碼即可。勾選「記住我的憑據」後，密碼儲存在 Windows 憑據管理器中，以後會自動登入。</p>
+<blockquote>
+<p><strong>注意</strong>：這裡要輸入的是<strong>賬戶密碼</strong>，不是 Windows Hello 的 PIN 碼、指紋或人臉。</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>賬戶型別</th>
+<th>輸入什麼</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>本地賬戶</td>
+<td>登入 Windows 時用的密碼</td>
+</tr>
+<tr>
+<td>Microsoft 賬戶（用郵箱登入 Windows）</td>
+<td>Microsoft 賬戶的密碼，也就是登入 outlook.com 等微軟網站時用的密碼</td>
+</tr>
+<tr>
+<td>工作或學校賬戶</td>
+<td>該賬戶的密碼</td>
+</tr>
+</tbody></table>
+<h3 id="本地賬戶沒有設定密碼">本地賬戶沒有設定密碼</h3>
+<p>Windows 預設不允許沒有密碼的賬戶通過遠端桌面登入，連線時 OK-Manager 會彈出提示：</p>
+<ul>
+<li><strong>推薦</strong>：在「Windows 設定 → 賬戶 → 登入選項 → 密碼」中設定密碼，然後重新連線。</li>
+<li><strong>或者</strong>：點選「允許並連線」，由 OK-Manager 關閉 Windows 策略“使用空密碼的本地帳戶只允許進行控制台登入”。這會降低安全性，區域網中的其他裝置可能無需密碼就能登入這個賬戶。之後可以在「子會話」頁點選「重新禁止無密碼遠端登入」恢復。</li>
+</ul>
+<h3 id="microsoft-賬戶平時只用-pin-登入">Microsoft 賬戶平時只用 PIN 登入</h3>
+<p>如果密碼一直被拒絕：</p>
+<ol>
+<li>開啟「Windows 設定 → 賬戶 → 登入選項」，關閉「為了提高安全性，僅允許對此裝置上的 Microsoft 帳戶使用 Windows Hello 登入」。</li>
+<li>登出，在鎖屏介面點選「登入選項」，選擇密碼，用 Microsoft 賬戶密碼登入一次。</li>
+<li>回到 OK-Manager，重新連線子會話。</li>
+</ol>
+<p>如果你在 Microsoft 賬戶網站上開啟了“無密碼賬戶”（移除了密碼），需要先為賬戶重新新增密碼，或者改用本地賬戶。</p>
+<h3 id="修改過密碼">修改過密碼</h3>
+<p>儲存的密碼失效後，OK-Manager 會清除它，下次連線時重新詢問。如果仍然一直用舊密碼登入失敗，開啟「控制面板 → 憑據管理器 → Windows 憑據」，刪除 <code>ok-script/child-session/localhost</code> 和 <code>TERMSRV/localhost</code>（如果有），然後重新連線。</p>
+<h2 id="檢視和操作子會話">檢視和操作子會話</h2>
+<table>
+<thead>
+<tr>
+<th>操作</th>
+<th>說明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>顯示預覽</td>
+<td>在「子會話」頁檢視子會話裡的畫面</td>
+</tr>
+<tr>
+<td>遊戲滑鼠</td>
+<td>點選預覽標題欄上的「遊戲滑鼠」，滑鼠移動會發送到子會話裡，可以轉動遊戲視角；按住 Alt 臨時釋放滑鼠</td>
+</tr>
+<tr>
+<td>全屏</td>
+<td>需要親自玩時，點選「全屏」</td>
+</tr>
+<tr>
+<td>直連畫面</td>
+<td>預覽卡住時，可以在「子會話」頁的設定中關閉，改用遠端桌面畫面</td>
+</tr>
+</tbody></table>
+<p>預覽隻影響你看到的畫面，不影響指令碼執行。</p>
+<h2 id="效能與顯示卡">效能與顯示卡</h2>
+<ul>
+<li>在「設定 → 遊戲顯示卡」中為所有已支援的遊戲一鍵指定獨立顯示卡，主桌面和子會話都生效。</li>
+<li>在「子會話」頁降低幀率，可以減少 GPU 和 CPU 佔用。</li>
+</ul>
+<h2 id="遇到問題">遇到問題</h2>
+<p>見常見問題的<a href="../faq/#%E5%AD%90%E4%BC%9A%E8%AF%9D">子會話</a>部分：連線失敗或黑屏後斷開、不想用子會話或和其他軟體衝突、預覽畫面卡住、遊戲滑鼠、遊戲很卡或只用了核顯。</p>
+</div><div class="page-meta"><a class="github-link" href="https://github.com/ok-oldking/ok-manager/blob/143adde7970085aa642d840557d2f621cd338dfd/docs/child-session.md"><img class="inline-icon" src="../../../../assets/github-mark.svg" alt="" aria-hidden="true">在 GitHub 查看來源 ↗</a> · 頁面產生時間: 2026年12月13日</div></article><aside class="docs-toc"><h2>本頁內容</h2><nav class="toc-list"><a href="#系統要求" style="margin-left:0px">系統要求</a><a href="#哪些專案可以在子會話中執行" style="margin-left:0px">哪些專案可以在子會話中執行</a><a href="#第一次連線" style="margin-left:0px">第一次連線</a><a href="#登入子會話" style="margin-left:0px">登入子會話</a><a href="#本地賬戶沒有設定密碼" style="margin-left:10px">本地賬戶沒有設定密碼</a><a href="#microsoft-賬戶平時只用-pin-登入" style="margin-left:10px">Microsoft 賬戶平時只用 PIN 登入</a><a href="#修改過密碼" style="margin-left:10px">修改過密碼</a><a href="#檢視和操作子會話" style="margin-left:0px">檢視和操作子會話</a><a href="#效能與顯示卡" style="margin-left:0px">效能與顯示卡</a><a href="#遇到問題" style="margin-left:0px">遇到問題</a></nav></aside></main>
+  <footer class="site-footer"><div class="container footer-row"><span>以 AGPL-3.0 授權開源。文件由專案原始碼自動產生。</span><div class="footer-links"><a class="github-link" href="https://github.com/ok-oldking/ok-manager"><img class="inline-icon" src="../../../../assets/github-mark.svg" alt="" aria-hidden="true">GitHub</a><a href="../../../../zh-TW/">全部專案</a></div></div></footer>
+  <script src="../../../../assets/site.js?v=0be4bd0116" defer></script></body></html>

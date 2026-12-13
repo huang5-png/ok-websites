@@ -1,32 +1,32 @@
 {
-  "generatedAt": "2026-12-10T02:55:09.690Z",
+  "generatedAt": "2026-12-13T11:20:12.156Z",
   "projects": [
     {
       "id": "ok-script",
-      "commit": "b35b25495aa9495e265353c5560c45a27b8fb335",
-      "updated": "2026-12-10T09:36:09+08:00",
+      "commit": "4b34a3e977846a257ba5b8b83c0c93ff78cfd157",
+      "updated": "2026-12-13T01:06:33+08:00",
       "locales": [
         "zh-CN",
         "en",
         "zh-TW"
       ],
       "meta": {
-        "stars": 894,
+        "stars": 903,
         "forks": 257,
         "description": "Vibe Coding Automation Framework",
-        "release": "v3.0.24",
-        "releaseUrl": "https://github.com/ok-oldking/ok-script/releases/tag/v3.0.24",
-        "pypiVersion": "3.0.24",
+        "release": "v3.0.26",
+        "releaseUrl": "https://github.com/ok-oldking/ok-script/releases/tag/v3.0.26",
+        "pypiVersion": "3.0.26",
         "releaseAssets": [],
         "mirrors": [],
         "releaseWarning": "",
-        "updated": "2026-12-10T01:37:35Z"
+        "updated": "2026-12-12T17:36:53Z"
       }
     },
     {
       "id": "ok-ww",
-      "commit": "dc97684a807718b2b28129044680bf346abc74bb",
-      "updated": "2026-12-10T03:02:45+08:00",
+      "commit": "a6e8b2f3f7e6fad89a9d9cd670a158d6a094950c",
+      "updated": "2026-12-13T01:40:20+08:00",
       "locales": [
         "zh-CN",
         "en",
@@ -34,47 +34,47 @@
         "ja"
       ],
       "meta": {
-        "stars": 8804,
-        "forks": 836,
+        "stars": 8826,
+        "forks": 835,
         "description": "鸣潮 后台自动战斗 自动刷声骸 一键日常  Automation for Wuthering Waves",
-        "release": "v3.8.24",
-        "releaseUrl": "https://github.com/ok-oldking/ok-wuthering-waves/releases/tag/v3.8.24",
+        "release": "v3.8.30",
+        "releaseUrl": "https://github.com/ok-oldking/ok-wuthering-waves/releases/tag/v3.8.30",
         "pypiVersion": "v3.7.19",
         "releaseAssets": [
           {
-            "name": "ok-ww-win32-China-full-v3.8.24.zip",
-            "browser_download_url": "https://github.com/ok-oldking/ok-wuthering-waves/releases/download/v3.8.24/ok-ww-win32-China-full-v3.8.24.zip",
-            "size": 327959778
+            "name": "ok-ww-win32-China-full-v3.8.30.zip",
+            "browser_download_url": "https://github.com/ok-oldking/ok-wuthering-waves/releases/download/v3.8.30/ok-ww-win32-China-full-v3.8.30.zip",
+            "size": 253389771
           },
           {
-            "name": "ok-ww-win32-China-setup-3.8.24.exe",
-            "browser_download_url": "https://github.com/ok-oldking/ok-wuthering-waves/releases/download/v3.8.24/ok-ww-win32-China-setup-3.8.24.exe",
-            "size": 266861024
+            "name": "ok-ww-win32-China-setup-3.8.30.exe",
+            "browser_download_url": "https://github.com/ok-oldking/ok-wuthering-waves/releases/download/v3.8.30/ok-ww-win32-China-setup-3.8.30.exe",
+            "size": 215711408
           },
           {
             "name": "ok-ww-win32-China-update.json",
-            "browser_download_url": "https://github.com/ok-oldking/ok-wuthering-waves/releases/download/v3.8.24/ok-ww-win32-China-update.json",
-            "size": 983
+            "browser_download_url": "https://github.com/ok-oldking/ok-wuthering-waves/releases/download/v3.8.30/ok-ww-win32-China-update.json",
+            "size": 557
           },
           {
-            "name": "ok-ww-win32-Global-full-v3.8.24.zip",
-            "browser_download_url": "https://github.com/ok-oldking/ok-wuthering-waves/releases/download/v3.8.24/ok-ww-win32-Global-full-v3.8.24.zip",
-            "size": 327959754
+            "name": "ok-ww-win32-Global-full-v3.8.30.zip",
+            "browser_download_url": "https://github.com/ok-oldking/ok-wuthering-waves/releases/download/v3.8.30/ok-ww-win32-Global-full-v3.8.30.zip",
+            "size": 253389746
           },
           {
-            "name": "ok-ww-win32-Global-setup-3.8.24.exe",
-            "browser_download_url": "https://github.com/ok-oldking/ok-wuthering-waves/releases/download/v3.8.24/ok-ww-win32-Global-setup-3.8.24.exe",
-            "size": 274730682
+            "name": "ok-ww-win32-Global-setup-3.8.30.exe",
+            "browser_download_url": "https://github.com/ok-oldking/ok-wuthering-waves/releases/download/v3.8.30/ok-ww-win32-Global-setup-3.8.30.exe",
+            "size": 224845442
           },
           {
             "name": "ok-ww-win32-Global-update.json",
-            "browser_download_url": "https://github.com/ok-oldking/ok-wuthering-waves/releases/download/v3.8.24/ok-ww-win32-Global-update.json",
-            "size": 985
+            "browser_download_url": "https://github.com/ok-oldking/ok-wuthering-waves/releases/download/v3.8.30/ok-ww-win32-Global-update.json",
+            "size": 559
           },
           {
-            "name": "ok-ww-win32-online-setup-3.8.24.exe",
-            "browser_download_url": "https://github.com/ok-oldking/ok-wuthering-waves/releases/download/v3.8.24/ok-ww-win32-online-setup-3.8.24.exe",
-            "size": 4088335
+            "name": "ok-ww-win32-online-setup-3.8.30.exe",
+            "browser_download_url": "https://github.com/ok-oldking/ok-wuthering-waves/releases/download/v3.8.30/ok-ww-win32-online-setup-3.8.30.exe",
+            "size": 4089362
           }
         ],
         "mirrors": [
@@ -88,50 +88,55 @@
           }
         ],
         "releaseWarning": "使用本工具存在封号风险。如果你不清楚自己在做什么，请不要使用。",
-        "updated": "2026-12-09T19:02:45Z"
+        "updated": "2026-12-12T17:40:37Z"
       }
     },
     {
       "id": "ok-manager",
-      "commit": "d856ef05868c168105e57614a4fc1b406b490576",
-      "updated": "2026-12-10T10:43:41+08:00",
+      "commit": "143adde7970085aa642d840557d2f621cd338dfd",
+      "updated": "2026-12-13T10:31:47+08:00",
       "locales": [
         "zh-CN",
         "en",
         "zh-TW"
       ],
       "meta": {
-        "stars": 126,
-        "forks": 8,
+        "stars": 202,
+        "forks": 14,
         "description": "OK脚本管家",
-        "release": "v0.1.34",
-        "releaseUrl": "https://github.com/ok-oldking/ok-manager/releases/tag/v0.1.34",
+        "release": "v0.1.46",
+        "releaseUrl": "https://github.com/ok-oldking/ok-manager/releases/tag/v0.1.46",
         "pypiVersion": "v0.1.8",
         "releaseAssets": [
           {
-            "name": "OK-Manager-v0.1.34-files.json",
-            "browser_download_url": "https://github.com/ok-oldking/ok-manager/releases/download/v0.1.34/OK-Manager-v0.1.34-files.json",
-            "size": 52770
+            "name": "OK-Manager-v0.1.46-files.json",
+            "browser_download_url": "https://github.com/ok-oldking/ok-manager/releases/download/v0.1.46/OK-Manager-v0.1.46-files.json",
+            "size": 54067
           },
           {
-            "name": "OK-Manager-v0.1.34-full.7z",
-            "browser_download_url": "https://github.com/ok-oldking/ok-manager/releases/download/v0.1.34/OK-Manager-v0.1.34-full.7z",
-            "size": 53602204
+            "name": "OK-Manager-v0.1.46-full.7z",
+            "browser_download_url": "https://github.com/ok-oldking/ok-manager/releases/download/v0.1.46/OK-Manager-v0.1.46-full.7z",
+            "size": 63338265
           },
           {
-            "name": "OK-Manager-v0.1.34-setup.exe",
-            "browser_download_url": "https://github.com/ok-oldking/ok-manager/releases/download/v0.1.34/OK-Manager-v0.1.34-setup.exe",
-            "size": 57503114
+            "name": "OK-Manager-v0.1.46-full.zip",
+            "browser_download_url": "https://github.com/ok-oldking/ok-manager/releases/download/v0.1.46/OK-Manager-v0.1.46-full.zip",
+            "size": 94910078
           },
           {
-            "name": "OK-Manager-v0.1.34-update.7z",
-            "browser_download_url": "https://github.com/ok-oldking/ok-manager/releases/download/v0.1.34/OK-Manager-v0.1.34-update.7z",
-            "size": 1605578
+            "name": "OK-Manager-v0.1.46-setup.exe",
+            "browser_download_url": "https://github.com/ok-oldking/ok-manager/releases/download/v0.1.46/OK-Manager-v0.1.46-setup.exe",
+            "size": 67251925
+          },
+          {
+            "name": "OK-Manager-v0.1.46-update.7z",
+            "browser_download_url": "https://github.com/ok-oldking/ok-manager/releases/download/v0.1.46/OK-Manager-v0.1.46-update.7z",
+            "size": 1885146
           },
           {
             "name": "SHA256SUMS.txt",
-            "browser_download_url": "https://github.com/ok-oldking/ok-manager/releases/download/v0.1.34/SHA256SUMS.txt",
-            "size": 383
+            "browser_download_url": "https://github.com/ok-oldking/ok-manager/releases/download/v0.1.46/SHA256SUMS.txt",
+            "size": 478
           }
         ],
         "mirrors": [
@@ -149,59 +154,59 @@
           }
         ],
         "releaseWarning": "",
-        "updated": "2026-12-10T02:43:51Z"
+        "updated": "2026-12-13T02:31:51Z"
       }
     },
     {
       "id": "ok-nte",
-      "commit": "2818f8f75139fb82e8f9513925b155948aa6f977",
-      "updated": "2026-12-10T10:02:01+08:00",
+      "commit": "00bd1893ba6f726d9a1453455b8ad12351242d7d",
+      "updated": "2026-12-13T11:32:46+08:00",
       "locales": [
         "zh-CN",
         "en",
         "zh-TW"
       ],
       "meta": {
-        "stars": 1436,
-        "forks": 120,
+        "stars": 1437,
+        "forks": 119,
         "description": "异环 后台副本挂机 Automation for Neverness to Everness",
-        "release": "v1.5.19",
-        "releaseUrl": "https://github.com/BnanZ0/ok-nte/releases/tag/v1.5.19",
+        "release": "v1.5.21",
+        "releaseUrl": "https://github.com/BnanZ0/ok-nte/releases/tag/v1.5.21",
         "pypiVersion": "v1.5.2",
         "releaseAssets": [
           {
-            "name": "ok-nte-win-x86_64-v1.5.19-body.zip",
-            "browser_download_url": "https://github.com/BnanZ0/ok-nte/releases/download/v1.5.19/ok-nte-win-x86_64-v1.5.19-body.zip",
-            "size": 380549194
+            "name": "ok-nte-win-x86_64-v1.5.21-body.zip",
+            "browser_download_url": "https://github.com/BnanZ0/ok-nte/releases/download/v1.5.21/ok-nte-win-x86_64-v1.5.21-body.zip",
+            "size": 336784762
           },
           {
-            "name": "ok-nte-win-x86_64-v1.5.19-full.zip",
-            "browser_download_url": "https://github.com/BnanZ0/ok-nte/releases/download/v1.5.19/ok-nte-win-x86_64-v1.5.19-full.zip",
-            "size": 386564034
+            "name": "ok-nte-win-x86_64-v1.5.21-full.zip",
+            "browser_download_url": "https://github.com/BnanZ0/ok-nte/releases/download/v1.5.21/ok-nte-win-x86_64-v1.5.21-full.zip",
+            "size": 342794002
           },
           {
-            "name": "ok-nte-win32-China-setup-1.5.19.exe",
-            "browser_download_url": "https://github.com/BnanZ0/ok-nte/releases/download/v1.5.19/ok-nte-win32-China-setup-1.5.19.exe",
-            "size": 348304396
+            "name": "ok-nte-win32-China-setup-1.5.21.exe",
+            "browser_download_url": "https://github.com/BnanZ0/ok-nte/releases/download/v1.5.21/ok-nte-win32-China-setup-1.5.21.exe",
+            "size": 314944262
           },
           {
-            "name": "ok-nte-win32-Global-setup-1.5.19.exe",
-            "browser_download_url": "https://github.com/BnanZ0/ok-nte/releases/download/v1.5.19/ok-nte-win32-Global-setup-1.5.19.exe",
-            "size": 354330911
+            "name": "ok-nte-win32-Global-setup-1.5.21.exe",
+            "browser_download_url": "https://github.com/BnanZ0/ok-nte/releases/download/v1.5.21/ok-nte-win32-Global-setup-1.5.21.exe",
+            "size": 320980503
           },
           {
-            "name": "ok-nte-win32-online-setup-1.5.19.exe",
-            "browser_download_url": "https://github.com/BnanZ0/ok-nte/releases/download/v1.5.19/ok-nte-win32-online-setup-1.5.19.exe",
-            "size": 4768082
+            "name": "ok-nte-win32-online-setup-1.5.21.exe",
+            "browser_download_url": "https://github.com/BnanZ0/ok-nte/releases/download/v1.5.21/ok-nte-win32-online-setup-1.5.21.exe",
+            "size": 4770280
           },
           {
             "name": "ok-nte-win32.zip",
-            "browser_download_url": "https://github.com/BnanZ0/ok-nte/releases/download/v1.5.19/ok-nte-win32.zip",
+            "browser_download_url": "https://github.com/BnanZ0/ok-nte/releases/download/v1.5.21/ok-nte-win32.zip",
             "size": 5905272
           },
           {
             "name": "win32_sha256.txt",
-            "browser_download_url": "https://github.com/BnanZ0/ok-nte/releases/download/v1.5.19/win32_sha256.txt",
+            "browser_download_url": "https://github.com/BnanZ0/ok-nte/releases/download/v1.5.21/win32_sha256.txt",
             "size": 64
           }
         ],
@@ -220,13 +225,13 @@
           }
         ],
         "releaseWarning": "",
-        "updated": "2026-12-10T02:02:01Z"
+        "updated": "2026-12-13T03:34:34Z"
       }
     },
     {
       "id": "ok-star-resonance",
-      "commit": "8b369864b92479c09d21fb65ed79d824bc197c9e",
-      "updated": "2026-11-15T20:49:30+08:00",
+      "commit": "c7b2eda767b53c8e860d6c5b5d897147cfbeb8d3",
+      "updated": "2026-12-12T22:26:40+08:00",
       "locales": [
         "zh-CN",
         "zh-TW"
@@ -235,34 +240,24 @@
         "stars": 121,
         "forks": 20,
         "description": "基于ok-script的星痕共鸣自动工具",
-        "release": "v1.6.0",
-        "releaseUrl": "https://github.com/Sanheiii/ok-star-resonance/releases/tag/v1.6.0",
+        "release": "v1.7.0",
+        "releaseUrl": "https://github.com/Sanheiii/ok-star-resonance/releases/tag/v1.7.0",
         "pypiVersion": "v1.4.5",
         "releaseAssets": [
           {
             "name": "ok-star-resonance-win32-China-setup.exe",
-            "browser_download_url": "https://github.com/Sanheiii/ok-star-resonance/releases/download/v1.6.0/ok-star-resonance-win32-China-setup.exe",
-            "size": 413467684
+            "browser_download_url": "https://github.com/Sanheiii/ok-star-resonance/releases/download/v1.7.0/ok-star-resonance-win32-China-setup.exe",
+            "size": 399358875
           },
           {
             "name": "ok-star-resonance-win32-Global-setup.exe",
-            "browser_download_url": "https://github.com/Sanheiii/ok-star-resonance/releases/download/v1.6.0/ok-star-resonance-win32-Global-setup.exe",
-            "size": 413363989
+            "browser_download_url": "https://github.com/Sanheiii/ok-star-resonance/releases/download/v1.7.0/ok-star-resonance-win32-Global-setup.exe",
+            "size": 399344370
           },
           {
             "name": "ok-star-resonance-win32-online-setup.exe",
-            "browser_download_url": "https://github.com/Sanheiii/ok-star-resonance/releases/download/v1.6.0/ok-star-resonance-win32-online-setup.exe",
-            "size": 3977373
-          },
-          {
-            "name": "ok-star-resonance-win32.zip",
-            "browser_download_url": "https://github.com/Sanheiii/ok-star-resonance/releases/download/v1.6.0/ok-star-resonance-win32.zip",
-            "size": 4967615
-          },
-          {
-            "name": "win32_sha256.txt",
-            "browser_download_url": "https://github.com/Sanheiii/ok-star-resonance/releases/download/v1.6.0/win32_sha256.txt",
-            "size": 64
+            "browser_download_url": "https://github.com/Sanheiii/ok-star-resonance/releases/download/v1.7.0/ok-star-resonance-win32-online-setup.exe",
+            "size": 3999215
           }
         ],
         "mirrors": [
@@ -272,40 +267,40 @@
           }
         ],
         "releaseWarning": "",
-        "updated": "2026-11-15T12:55:13Z"
+        "updated": "2026-12-12T14:39:10Z"
       }
     },
     {
       "id": "ok-end-field",
-      "commit": "5a87b63047f6c68623ebf4feaca09167f315989c",
-      "updated": "2026-12-09T10:19:54Z",
+      "commit": "e7ee2dd76bd4e21697335702715f16bc7e031bbe",
+      "updated": "2026-12-13T09:58:28+08:00",
       "locales": [
         "zh-CN",
         "en",
         "zh-TW"
       ],
       "meta": {
-        "stars": 575,
+        "stars": 576,
         "forks": 41,
         "description": "终末地 End Field Automation 基于ok-script开发的自动化",
-        "release": "v2.0.37",
-        "releaseUrl": "https://github.com/AliceJump/ok-end-field/releases/tag/v2.0.37",
+        "release": "v2.0.40",
+        "releaseUrl": "https://github.com/AliceJump/ok-end-field/releases/tag/v2.0.40",
         "pypiVersion": "v0.0.74",
         "releaseAssets": [
           {
-            "name": "ok-ef-win32-China-setup-v2.0.37.exe",
-            "browser_download_url": "https://github.com/AliceJump/ok-end-field/releases/download/v2.0.37/ok-ef-win32-China-setup-v2.0.37.exe",
-            "size": 603673073
+            "name": "ok-ef-win32-China-setup-v2.0.40.exe",
+            "browser_download_url": "https://github.com/AliceJump/ok-end-field/releases/download/v2.0.40/ok-ef-win32-China-setup-v2.0.40.exe",
+            "size": 605746306
           },
           {
-            "name": "ok-ef-win32-Global-setup-v2.0.37.exe",
-            "browser_download_url": "https://github.com/AliceJump/ok-end-field/releases/download/v2.0.37/ok-ef-win32-Global-setup-v2.0.37.exe",
-            "size": 725328749
+            "name": "ok-ef-win32-Global-setup-v2.0.40.exe",
+            "browser_download_url": "https://github.com/AliceJump/ok-end-field/releases/download/v2.0.40/ok-ef-win32-Global-setup-v2.0.40.exe",
+            "size": 728496396
           },
           {
-            "name": "ok-ef-win32-online-setup-v2.0.37.exe",
-            "browser_download_url": "https://github.com/AliceJump/ok-end-field/releases/download/v2.0.37/ok-ef-win32-online-setup-v2.0.37.exe",
-            "size": 4295745
+            "name": "ok-ef-win32-online-setup-v2.0.40.exe",
+            "browser_download_url": "https://github.com/AliceJump/ok-end-field/releases/download/v2.0.40/ok-ef-win32-online-setup-v2.0.40.exe",
+            "size": 4293534
           }
         ],
         "mirrors": [
@@ -323,7 +318,7 @@
           }
         ],
         "releaseWarning": "",
-        "updated": "2026-12-10T02:05:15Z"
+        "updated": "2026-12-13T09:11:35Z"
       }
     },
     {
@@ -336,7 +331,7 @@
       ],
       "meta": {
         "stars": 68,
-        "forks": 7,
+        "forks": 8,
         "description": "阴阳师(Onmyoji)自动化战斗基于ok-script开发",
         "release": "v1.4.8",
         "releaseUrl": "https://github.com/YunLiuZ/ok-Onmyoji/releases/tag/v1.4.8",
@@ -378,44 +373,44 @@
     },
     {
       "id": "ok-ap",
-      "commit": "908d0446df168aaa379d5adbb3be418adbfd2f06",
-      "updated": "2026-12-09T21:57:26+08:00",
+      "commit": "b985c4e6f448abf58522e4327afb99e61642b3bc",
+      "updated": "2026-12-13T17:18:59+08:00",
       "locales": [
         "zh-CN",
         "zh-TW"
       ],
       "meta": {
-        "stars": 358,
-        "forks": 33,
+        "stars": 391,
+        "forks": 42,
         "description": "蓝色星原：旅谣自动化脚本 | Automation for Azur Promilia",
-        "release": "v0.10.1",
-        "releaseUrl": "https://github.com/longer-sausage/ok-ap/releases/tag/v0.10.1",
+        "release": "v0.10.6",
+        "releaseUrl": "https://github.com/longer-sausage/ok-ap/releases/tag/v0.10.6",
         "pypiVersion": "v0.3.6",
         "releaseAssets": [
           {
-            "name": "ok-ap-win32-China-portable-v0.10.1.7z",
-            "browser_download_url": "https://github.com/longer-sausage/ok-ap/releases/download/v0.10.1/ok-ap-win32-China-portable-v0.10.1.7z",
-            "size": 205242409
+            "name": "ok-ap-win32-China-portable-v0.10.6.7z",
+            "browser_download_url": "https://github.com/longer-sausage/ok-ap/releases/download/v0.10.6/ok-ap-win32-China-portable-v0.10.6.7z",
+            "size": 205285349
           },
           {
-            "name": "ok-ap-win32-China-setup-v0.10.1.exe",
-            "browser_download_url": "https://github.com/longer-sausage/ok-ap/releases/download/v0.10.1/ok-ap-win32-China-setup-v0.10.1.exe",
-            "size": 221879694
+            "name": "ok-ap-win32-China-setup-v0.10.6.exe",
+            "browser_download_url": "https://github.com/longer-sausage/ok-ap/releases/download/v0.10.6/ok-ap-win32-China-setup-v0.10.6.exe",
+            "size": 240809596
           },
           {
-            "name": "ok-ap-win32-Global-portable-v0.10.1.7z",
-            "browser_download_url": "https://github.com/longer-sausage/ok-ap/releases/download/v0.10.1/ok-ap-win32-Global-portable-v0.10.1.7z",
-            "size": 205242619
+            "name": "ok-ap-win32-Global-portable-v0.10.6.7z",
+            "browser_download_url": "https://github.com/longer-sausage/ok-ap/releases/download/v0.10.6/ok-ap-win32-Global-portable-v0.10.6.7z",
+            "size": 205285646
           },
           {
-            "name": "ok-ap-win32-Global-setup-v0.10.1.exe",
-            "browser_download_url": "https://github.com/longer-sausage/ok-ap/releases/download/v0.10.1/ok-ap-win32-Global-setup-v0.10.1.exe",
-            "size": 223277352
+            "name": "ok-ap-win32-Global-setup-v0.10.6.exe",
+            "browser_download_url": "https://github.com/longer-sausage/ok-ap/releases/download/v0.10.6/ok-ap-win32-Global-setup-v0.10.6.exe",
+            "size": 243486668
           },
           {
-            "name": "ok-ap-win32-online-setup-v0.10.1.exe",
-            "browser_download_url": "https://github.com/longer-sausage/ok-ap/releases/download/v0.10.1/ok-ap-win32-online-setup-v0.10.1.exe",
-            "size": 4267324
+            "name": "ok-ap-win32-online-setup-v0.10.6.exe",
+            "browser_download_url": "https://github.com/longer-sausage/ok-ap/releases/download/v0.10.6/ok-ap-win32-online-setup-v0.10.6.exe",
+            "size": 4265893
           }
         ],
         "mirrors": [
@@ -437,20 +432,20 @@
           }
         ],
         "releaseWarning": "",
-        "updated": "2026-12-09T21:25:00Z"
+        "updated": "2026-12-13T09:19:45Z"
       }
     },
     {
       "id": "ok-gf2",
-      "commit": "27af09d27b92acc6dfbb63192034b5fc8a684163",
-      "updated": "2026-12-09T09:38:07Z",
+      "commit": "8ee00833f1d68bf4a8524f72314bdb3b8f2e841e",
+      "updated": "2026-12-12T13:40:20Z",
       "locales": [
         "zh-CN",
         "en",
         "zh-TW"
       ],
       "meta": {
-        "stars": 305,
+        "stars": 306,
         "forks": 23,
         "description": "少女前线2 追放 PC版 后台一键收菜 自动化脚本 Girls' Frontline 2: Exilium Automation Tool ",
         "release": "v1.3.3",
@@ -498,7 +493,7 @@
           }
         ],
         "releaseWarning": "",
-        "updated": "2026-12-09T09:38:08Z"
+        "updated": "2026-12-12T13:40:21Z"
       }
     },
     {
@@ -511,7 +506,7 @@
         "zh-TW"
       ],
       "meta": {
-        "stars": 654,
+        "stars": 655,
         "forks": 62,
         "description": "二重螺旋 后台副本挂机 Automation for Duet Night Abyss",
         "release": "v1.6.8",
@@ -560,43 +555,43 @@
     },
     {
       "id": "ok-bd2",
-      "commit": "edcbb553a2bbe0b05257f62766a81297a3004e2b",
-      "updated": "2026-12-08T01:49:14+09:00",
+      "commit": "e860717ffe6a51730c5309a45539294c72e50ca6",
+      "updated": "2026-12-13T01:42:36+08:00",
       "locales": [
         "zh-CN",
         "zh-TW"
       ],
       "meta": {
-        "stars": 168,
+        "stars": 174,
         "forks": 5,
-        "description": "BrownDust II Windows PC automation tool built on ok-script (Python + Electron).",
-        "release": "v3.0.0",
-        "releaseUrl": "https://github.com/GodRaymond233/ok-bd2/releases/tag/v3.0.0",
+        "description": "BrownDust II（棕色尘埃 2）Windows 自动化助手 · 日常、跑商、跑图与主线探索 · Python + Qt / ok-script",
+        "release": "v3.0.3",
+        "releaseUrl": "https://github.com/GodRaymond233/ok-bd2/releases/tag/v3.0.3",
         "pypiVersion": "v2.1.1",
         "releaseAssets": [
           {
-            "name": "ok-bd2-win32-China-setup-3.0.0.exe",
-            "browser_download_url": "https://github.com/GodRaymond233/ok-bd2/releases/download/v3.0.0/ok-bd2-win32-China-setup-3.0.0.exe",
-            "size": 336792264
+            "name": "ok-bd2-win32-China-setup-3.0.3.exe",
+            "browser_download_url": "https://github.com/GodRaymond233/ok-bd2/releases/download/v3.0.3/ok-bd2-win32-China-setup-3.0.3.exe",
+            "size": 325593660
           },
           {
-            "name": "ok-bd2-win32-Global-setup-3.0.0.exe",
-            "browser_download_url": "https://github.com/GodRaymond233/ok-bd2/releases/download/v3.0.0/ok-bd2-win32-Global-setup-3.0.0.exe",
-            "size": 336729387
+            "name": "ok-bd2-win32-Global-setup-3.0.3.exe",
+            "browser_download_url": "https://github.com/GodRaymond233/ok-bd2/releases/download/v3.0.3/ok-bd2-win32-Global-setup-3.0.3.exe",
+            "size": 325558546
           },
           {
-            "name": "ok-bd2-win32-online-setup-3.0.0.exe",
-            "browser_download_url": "https://github.com/GodRaymond233/ok-bd2/releases/download/v3.0.0/ok-bd2-win32-online-setup-3.0.0.exe",
+            "name": "ok-bd2-win32-online-setup-3.0.3.exe",
+            "browser_download_url": "https://github.com/GodRaymond233/ok-bd2/releases/download/v3.0.3/ok-bd2-win32-online-setup-3.0.3.exe",
             "size": 5124707
           },
           {
             "name": "ok-bd2-win32.zip",
-            "browser_download_url": "https://github.com/GodRaymond233/ok-bd2/releases/download/v3.0.0/ok-bd2-win32.zip",
+            "browser_download_url": "https://github.com/GodRaymond233/ok-bd2/releases/download/v3.0.3/ok-bd2-win32.zip",
             "size": 4931572
           },
           {
             "name": "win32_sha256.txt",
-            "browser_download_url": "https://github.com/GodRaymond233/ok-bd2/releases/download/v3.0.0/win32_sha256.txt",
+            "browser_download_url": "https://github.com/GodRaymond233/ok-bd2/releases/download/v3.0.3/win32_sha256.txt",
             "size": 64
           }
         ],
@@ -611,7 +606,7 @@
           }
         ],
         "releaseWarning": "",
-        "updated": "2026-12-07T16:53:56Z"
+        "updated": "2026-12-12T17:42:37Z"
       }
     }
   ]

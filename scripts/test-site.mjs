@@ -32,7 +32,7 @@ function diskTarget(href, fromFile) {
   return path.extname(target) ? target : path.join(target, 'index.html');
 }
 
-const mustExist = ['index.html', 'en/index.html', 'ok-ww/index.html', 'ok-ww/en/index.html', 'ok-ww/zh-TW/index.html', 'ok-ww/ja/index.html', 'ok-manager/index.html', 'ok-manager/en/index.html', 'ok-manager/zh-TW/index.html', 'ok-end-field/index.html', 'ok-end-field/zh-TW/index.html', 'community/index.html', 'en/community/index.html', 'zh-TW/community/index.html', 'assets/site.css', 'assets/site.js', 'assets/github-mark.svg', 'assets/qq.svg', 'assets/discord.svg', 'assets/project-icons/ok-script.svg', 'sitemap.xml', 'ok-ww/sitemap.xml', 'ok-manager/sitemap.xml', 'ok-end-field/sitemap.xml', '.nojekyll'];
+const mustExist = ['index.html', 'en/index.html', 'ok-ww/index.html', 'ok-ww/en/index.html', 'ok-ww/zh-TW/index.html', 'ok-ww/ja/index.html', 'ok-manager/index.html', 'ok-manager/en/index.html', 'ok-manager/zh-TW/index.html', 'ok-end-field/index.html', 'ok-end-field/zh-TW/index.html', 'community/index.html', 'en/community/index.html', 'zh-TW/community/index.html', 'favicon.ico', 'assets/site.css', 'assets/site.js', 'assets/github-mark.svg', 'assets/qq.svg', 'assets/discord.svg', 'assets/project-icons/ok-script.svg', 'sitemap.xml', 'ok-ww/sitemap.xml', 'ok-manager/sitemap.xml', 'ok-end-field/sitemap.xml', '.nojekyll'];
 for (const rel of mustExist) {
   try { await fs.access(path.join(root, rel)); } catch { failures.push(`Missing required output: ${rel}`); }
 }
@@ -221,11 +221,14 @@ if (new Set(generatedTitles).size !== generatedTitles.length) failures.push('Gen
 if (new Set(generatedDescriptions).size !== generatedDescriptions.length) failures.push('Generated pages contain duplicate SEO descriptions.');
 if (/fonts\.(?:googleapis|gstatic)\.com|@import\s+url\(/i.test(css) || generatedHtml.some(html => /fonts\.(?:googleapis|gstatic)\.com/i.test(html))) failures.push('Generated site still depends on remote font files.');
 if (!/--font-sans:\s*system-ui/.test(css) || !/--font-mono:\s*ui-monospace/.test(css)) failures.push('System font stacks are missing.');
-const projectIconFiles = (await fs.readdir(path.join(root, 'assets', 'project-icons'))).filter(file => file.endsWith('.png'));
+const projectIconFiles = (await fs.readdir(path.join(root, 'assets', 'project-icons'))).filter(file => /\.(?:png|webp)$/i.test(file));
 for (const file of projectIconFiles) {
+  if (file !== file.toLowerCase()) failures.push(`Project icon filename is not lowercase: ${file}`);
   const icon = await fs.stat(path.join(root, 'assets', 'project-icons', file));
-  if (icon.size > 100 * 1024) failures.push(`Project icon is not compressed: ${file} (${icon.size} bytes).`);
+  if (icon.size > 20 * 1024) failures.push(`Project icon is not compressed: ${file} (${icon.size} bytes).`);
 }
+if (!/class="dropdown-option-icon"><img [^>]*loading="lazy"/.test(wwLanding)) failures.push('Hidden project switcher icons are not lazy-loaded.');
+if (!/site\.css\?v=[a-f0-9]{10}"/.test(rootChinese) || !/site\.js\?v=[a-f0-9]{10}"/.test(rootChinese)) failures.push('Shared CSS/JS assets do not use stable content-hash versioning.');
 if (!/localStorage\.setItem\('ok-language', link\.dataset\.languageCode\)/.test(js)) failures.push('Manual language preference is not persisted.');
 if (!/control\.dataset\.downloading === 'true'/.test(js) || !/toggle\.disabled = true/.test(js)) failures.push('Download controls do not prevent repeated clicks.');
 if (!/\.nav-links[^}]*font-size:\s*16px/.test(css) || !/\.dropdown-trigger[^}]*font-size:\s*15px/.test(css)) failures.push('Header typography was not enlarged.');

@@ -1,5 +1,6 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import crypto from 'node:crypto';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 import { fileURLToPath } from 'node:url';
@@ -15,8 +16,46 @@ const staticDir = path.join(root, 'static');
 const cacheDir = path.join(root, '.cache', 'projects');
 const config = JSON.parse(await fs.readFile(path.join(root, 'projects.json'), 'utf8'));
 const generatedAt = new Date().toISOString();
-const assetVersion = generatedAt.replace(/\D/g, '').slice(0, 14);
+const assetHashes = { css: '', js: '' };
+const sourceAssetCache = new Map();
 const simplifiedToTraditional = OpenCC.Converter({ from: 'cn', to: 'twp' });
+
+function contentHash(content) {
+  return crypto.createHash('sha256').update(content).digest('hex').slice(0, 10);
+}
+function minifyCss(css) {
+  return css
+    .replace(/\/\*[\s\S]*?\*\//g, '')
+    .replace(/\s+/g, ' ')
+    .replace(/\s*([{}:;,])\s*/g, '$1')
+    .replace(/;}/g, '}')
+    .trim();
+}
+function minifyJs(js) {
+  return js
+    .split(/\r?\n/)
+    .map(line => line.trim())
+    .filter(line => line && !line.startsWith('//'))
+    .join('\n');
+}
+function minifySvg(svg) {
+  return svg.replace(/>\s+</g, '><').trim();
+}
+function pngToIco(pngBuffer, size = 32) {
+  const header = Buffer.alloc(22);
+  header.writeUInt16LE(0, 0); // reserved
+  header.writeUInt16LE(1, 2); // type: 1 = ICO
+  header.writeUInt16LE(1, 4); // count: 1 image
+  header.writeUInt8(size >= 256 ? 0 : size, 6);
+  header.writeUInt8(size >= 256 ? 0 : size, 7);
+  header.writeUInt8(0, 8); // color palette
+  header.writeUInt8(0, 9); // reserved
+  header.writeUInt16LE(1, 10); // color planes
+  header.writeUInt16LE(32, 12); // bits per pixel
+  header.writeUInt32LE(pngBuffer.length, 14); // image size
+  header.writeUInt32LE(22, 18); // offset
+  return Buffer.concat([header, pngBuffer]);
+}
 
 const copy = {
   'zh-CN': {
@@ -519,14 +558,38 @@ function owningLocale(project, absoluteFile) {
 }
 
 async function copySourceAsset(project, sourceFile) {
-  try {
-    const rel = path.relative(project.state.repoDir, sourceFile);
-    if (rel.startsWith('..')) return null;
-    const destination = path.join(staticDir, 'assets', 'sources', project.id, rel);
-    await fs.mkdir(path.dirname(destination), { recursive: true });
-    await fs.copyFile(sourceFile, destination);
-    return `/assets/sources/${project.id}/${posix(rel)}`;
-  } catch { return null; }
+  const cacheKey = `${project.id}:${sourceFile}`;
+  if (sourceAssetCache.has(cacheKey)) return sourceAssetCache.get(cacheKey);
+  const task = (async () => {
+    try {
+      const rel = path.relative(project.state.repoDir, sourceFile);
+      if (rel.startsWith('..')) return null;
+      if (/\.(?:png|jpe?g)$/i.test(sourceFile)) {
+        const original = await fs.readFile(sourceFile);
+        try {
+          const image = sharp(original);
+          const meta = await image.metadata();
+          const pipeline = meta.width && meta.width > 1600
+            ? image.resize({ width: 1600, withoutEnlargement: true })
+            : image;
+          const webp = await pipeline.webp({ quality: 82, alphaQuality: 85, effort: 5 }).toBuffer();
+          if (webp.length < original.length) {
+            const webpRel = rel.replace(/\.(?:png|jpe?g)$/i, '.webp');
+            const destination = path.join(staticDir, 'assets', 'sources', project.id, webpRel);
+            await fs.mkdir(path.dirname(destination), { recursive: true });
+            await fs.writeFile(destination, webp);
+            return `/assets/sources/${project.id}/${posix(webpRel)}`;
+          }
+        } catch {}
+      }
+      const destination = path.join(staticDir, 'assets', 'sources', project.id, rel);
+      await fs.mkdir(path.dirname(destination), { recursive: true });
+      await fs.copyFile(sourceFile, destination);
+      return `/assets/sources/${project.id}/${posix(rel)}`;
+    } catch { return null; }
+  })();
+  sourceAssetCache.set(cacheKey, task);
+  return task;
 }
 
 async function collectProjectMarkdown(project) {
@@ -543,14 +606,15 @@ async function collectProjectMarkdown(project) {
 }
 
 async function writeProjectIcon(bytes, name) {
-  const destination = path.join(staticDir, 'assets', 'project-icons', `${name}.png`);
+  const safeName = name.toLowerCase();
+  const destination = path.join(staticDir, 'assets', 'project-icons', `${safeName}.webp`);
   const optimized = await sharp(bytes)
-    .resize({ width: 128, height: 128, fit: 'inside', withoutEnlargement: true })
-    .png({ compressionLevel: 9, palette: true, quality: 85, effort: 10 })
+    .resize({ width: 96, height: 96, fit: 'inside', withoutEnlargement: true })
+    .webp({ quality: 75, alphaQuality: 80, effort: 6 })
     .toBuffer();
   await fs.mkdir(path.dirname(destination), { recursive: true });
   await fs.writeFile(destination, optimized);
-  return `/assets/project-icons/${name}.png`;
+  return `/assets/project-icons/${safeName}.webp`;
 }
 
 async function saveRemoteImage(url, name) {
@@ -566,7 +630,16 @@ async function saveRemoteImage(url, name) {
 
 async function saveLocalProjectIcon(project) {
   try {
-    const bytes = await fs.readFile(path.join(project.state.repoDir, project.icon));
+    const sourcePath = path.join(project.state.repoDir, project.icon);
+    if (/\.svg$/i.test(sourcePath)) {
+      const safeName = project.id.toLowerCase();
+      const svg = minifySvg(await fs.readFile(sourcePath, 'utf8'));
+      const destination = path.join(staticDir, 'assets', 'project-icons', `${safeName}.svg`);
+      await fs.mkdir(path.dirname(destination), { recursive: true });
+      await fs.writeFile(destination, svg);
+      return `/assets/project-icons/${safeName}.svg`;
+    }
+    const bytes = await fs.readFile(sourcePath);
     return await writeProjectIcon(bytes, project.id);
   } catch { return null; }
 }
@@ -580,13 +653,16 @@ async function enrichRelatedProjects(items) {
         githubGet(`/repos/${item.github}/releases/latest`).catch(() => null)
       ]);
       const tags = release ? [] : await githubGet(`/repos/${item.github}/tags?per_page=1`).catch(() => []);
+      const hasLocalIcon = config.projects.some(project => project.github === item.github && (project.icon || project.siteIcon));
       const candidates = ['icons/icon.png', 'icon.png', 'assets/icon.png', 'assets/logo.png', 'logo.png'];
       let iconUrl = null;
-      for (const candidate of candidates) {
-        iconUrl = await saveRemoteImage(`https://raw.githubusercontent.com/${item.github}/${repo.default_branch}/${candidate}`, item.name);
-        if (iconUrl) break;
+      if (!hasLocalIcon) {
+        for (const candidate of candidates) {
+          iconUrl = await saveRemoteImage(`https://raw.githubusercontent.com/${item.github}/${repo.default_branch}/${candidate}`, item.name);
+          if (iconUrl) break;
+        }
+        if (!iconUrl) iconUrl = await saveRemoteImage(repo.owner?.avatar_url, item.name);
       }
-      if (!iconUrl) iconUrl = await saveRemoteImage(repo.owner?.avatar_url, item.name);
       const discoveredCommunity = extractCommunity(readme);
       const configuredCommunity = item.communityLinks || [];
       const communityLinks = [...configuredCommunity, ...discoveredCommunity].filter((link, index, all) => all.findIndex(other => other.type === link.type && (other.url || other.label) === (link.url || link.label)) === index);
@@ -609,15 +685,18 @@ async function enrichRelatedProjects(items) {
       console.warn(`Related project metadata fallback for ${item.name}: ${error.message}`);
       let webMetadata = null;
       try { webMetadata = await githubWebMetadata(item); } catch (webError) { console.warn(`GitHub web metadata fallback for ${item.name}: ${webError.message}`); }
+      const hasLocalIcon = config.projects.some(project => project.github === item.github && (project.icon || project.siteIcon));
       let iconUrl = null;
-      for (const branch of ['master', 'main']) {
-        for (const candidate of ['icons/icon.png', 'icon.png', 'assets/icon.png', 'assets/logo.png', 'logo.png']) {
-          iconUrl = await saveRemoteImage(`https://raw.githubusercontent.com/${item.github}/${branch}/${candidate}`, item.name);
+      if (!hasLocalIcon) {
+        for (const branch of ['master', 'main']) {
+          for (const candidate of ['icons/icon.png', 'icon.png', 'assets/icon.png', 'assets/logo.png', 'logo.png']) {
+            iconUrl = await saveRemoteImage(`https://raw.githubusercontent.com/${item.github}/${branch}/${candidate}`, item.name);
+            if (iconUrl) break;
+          }
           if (iconUrl) break;
         }
-        if (iconUrl) break;
+        if (!iconUrl) iconUrl = await saveRemoteImage(`https://github.com/${item.github.split('/')[0]}.png`, item.name);
       }
-      if (!iconUrl) iconUrl = await saveRemoteImage(`https://github.com/${item.github.split('/')[0]}.png`, item.name);
       const descriptions = localizedGithubDescription(item, webMetadata?.description);
       const updatedAt = webMetadata?.updatedAt || item.updatedAt || null;
       const readmeCommunity = extractCommunity(webMetadata?.readme || '');
@@ -717,14 +796,15 @@ async function markdownToHtml(markdown, context) {
   });
   const assets = await Promise.all(assetPromises);
   assets.forEach((url, index) => { html = html.replace(`__ASSET_${index}__`, url ? relativeAssetUrl(context.project, context.currentUrl, url) : ''); });
+  html = html.replace(/<img\b(?![^>]*\bloading=)/gi, '<img loading="lazy" decoding="async"');
   return { html, headings };
 }
 
-function projectIcon(project, viewingProject, currentUrl, className = 'dropdown-option-icon') {
+function projectIcon(project, viewingProject, currentUrl, className = 'dropdown-option-icon', { lazy = false } = {}) {
   const related = config.relatedProjects.find(item => item.github === project.github);
   const iconUrl = project.state?.iconUrl || related?.iconUrl;
   return iconUrl
-    ? `<span class="${className}"><img src="${relativeAssetUrl(viewingProject, currentUrl, iconUrl)}" alt=""></span>`
+    ? `<span class="${className}"><img src="${relativeAssetUrl(viewingProject, currentUrl, iconUrl)}" alt="" width="27" height="27"${lazy ? ' loading="lazy"' : ''} decoding="async"></span>`
     : `<span class="${className} brand-mark" aria-hidden="true"></span>`;
 }
 
@@ -732,7 +812,7 @@ function projectSwitcher(project, locale, currentUrl) {
   const options = config.projects.map(item => {
     const targetLocale = item.locales.find(candidate => candidate.code === locale.code) || item.locales.find(candidate => candidate.code === 'en') || item.locales[0];
     const href = relativeSiteUrl(project, currentUrl, item, landingUrl(item, targetLocale));
-    return `<a class="dropdown-option" role="menuitem" href="${href}"${item.id === project.id ? ' aria-current="page"' : ''}>${projectIcon(item, project, currentUrl)}<span>${escapeHtml(item.name)}</span></a>`;
+    return `<a class="dropdown-option" role="menuitem" href="${href}"${item.id === project.id ? ' aria-current="page"' : ''}>${projectIcon(item, project, currentUrl, 'dropdown-option-icon', { lazy: true })}<span>${escapeHtml(item.name)}</span></a>`;
   }).join('');
   return `<div class="custom-dropdown project-switcher" data-dropdown>
     <button class="dropdown-trigger project-trigger" type="button" data-dropdown-trigger aria-haspopup="menu" aria-expanded="false">${projectIcon(project, project, currentUrl, 'dropdown-current-icon')}<span>${escapeHtml(project.name)}</span><span class="dropdown-arrow" aria-hidden="true">⌄</span></button>
@@ -917,7 +997,7 @@ async function saveSocialImage(project, locale) {
     <text x="128" y="504" fill="#cbd5e1" font-family="Arial, sans-serif" font-size="28">${escapeHtml(project.github)}  ·  GitHub</text>
     <text x="1072" y="516" text-anchor="end" fill="#e2e8f0" font-family="Arial, sans-serif" font-size="30" font-weight="700">OK</text>
   </svg>`;
-  await sharp(Buffer.from(svg)).png({ quality: 90, compressionLevel: 9 }).toFile(output);
+  await sharp(Buffer.from(svg)).png({ palette: true, dither: 0, colours: 128, compressionLevel: 9, effort: 10 }).toFile(output);
   return `${new URL(projectOrigin(project)).origin}/assets/social/${fileName}`;
 }
 
@@ -989,11 +1069,11 @@ function documentShell({ title, description, project, locale, body, destination 
   <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${escapeHtml(title)}"><meta name="twitter:description" content="${escapeHtml(description)}">${socialImage ? `<meta name="twitter:image" content="${escapeHtml(socialImage)}"><meta name="twitter:image:alt" content="${escapeHtml(`${project.name} — ${marketingContent(project, locale).eyebrow}`)}">` : ''}
   <script type="application/ld+json">${structuredData}</script>
   ${languageRouting}
-  <link rel="icon" href="${asset('favicon.svg')}" type="image/svg+xml"><link rel="stylesheet" href="${asset(`site.css?v=${assetVersion}`)}">
+  <link rel="icon" href="${asset('favicon.svg')}" type="image/svg+xml"><link rel="stylesheet" href="${asset(`site.css?v=${assetHashes.css}`)}">
   <script>try{document.documentElement.dataset.theme=localStorage.getItem('ok-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')}catch(e){}</script>
   </head><body>${header(project, locale, destination, currentUrl)}${tagMirrorChyanLinks(body)}
   <footer class="site-footer"><div class="container footer-row"><span>${t.footer}</span><div class="footer-links"><a class="github-link" href="https://github.com/${project.github}">${githubIcon(project, currentUrl)}GitHub</a><a href="${allProjectsUrl}">${t.allProjects}</a></div></div></footer>
-  <script src="${asset(`site.js?v=${assetVersion}`)}" defer></script></body></html>`;
+  <script src="${asset(`site.js?v=${assetHashes.js}`)}" defer></script></body></html>`;
 }
 
 // Link to the shared community page when the project publishes community_links.yml.
@@ -1027,7 +1107,7 @@ function landingPage(project, locale, meta, faq = null) {
   const related = config.relatedProjects.map(item => {
     const desc = localizedRelatedDescription(item, locale);
     const gameName = localizedGameName(item, locale);
-    const icon = item.iconUrl ? `<img src="${relativeAssetUrl(project, currentUrl, item.iconUrl)}" alt="">` : escapeHtml(item.name.slice(0,2).toUpperCase());
+    const icon = item.iconUrl ? `<img src="${relativeAssetUrl(project, currentUrl, item.iconUrl)}" alt="" width="52" height="52" loading="lazy" decoding="async">` : escapeHtml(item.name.slice(0,2).toUpperCase());
     const localProject = config.projects.find(candidate => candidate.github === item.github);
     const targetLocale = localProject && (localProject.locales.find(candidate => candidate.code === locale.code) || localProject.locales.find(candidate => candidate.code === 'en') || localProject.locales[0]);
     const itemUrl = localProject ? relativeSiteUrl(project, currentUrl, localProject, landingUrl(localProject, targetLocale)) : item.url;
@@ -1242,7 +1322,7 @@ function communityPage(framework, locale, communityProjects) {
   const order = locale.code === 'zh-CN' ? ['qqGroups', 'qqChannels', 'discord'] : ['discord', 'qqGroups', 'qqChannels'];
   const tabs = communityProjects.map((project, index) => {
     const gameName = localizedGameName(project.item, locale);
-    const icon = project.item.iconUrl ? `<img src="${relativeAssetUrl(framework, currentUrl, project.item.iconUrl)}" alt="">` : escapeHtml(project.item.name.slice(0, 2).toUpperCase());
+    const icon = project.item.iconUrl ? `<img src="${relativeAssetUrl(framework, currentUrl, project.item.iconUrl)}" alt="" width="32" height="32" loading="lazy" decoding="async">` : escapeHtml(project.item.name.slice(0, 2).toUpperCase());
     return `<button class="community-tab" type="button" role="tab" id="community-tab-${project.id}" aria-controls="community-panel-${project.id}" aria-selected="${index === 0}" tabindex="${index === 0 ? 0 : -1}" data-community-tab="${escapeHtml(project.id)}" data-aliases="${escapeHtml(project.aliases.join(' '))}"><span class="community-tab-icon">${icon}</span><span class="community-tab-text"><strong>${escapeHtml(project.item.name)}</strong>${gameName ? `<small>${escapeHtml(gameName)}</small>` : ''}</span></button>`;
   }).join('');
   const panels = communityProjects.map((project, index) => {
@@ -1330,14 +1410,29 @@ async function generateProject(project) {
 async function writeSharedAssets() {
   await fs.mkdir(path.join(staticDir, 'assets'), { recursive: true });
   await fs.mkdir(path.join(staticDir, 'assets', 'project-icons'), { recursive: true });
+  const [rawCss, rawJs, githubSvg, qqSvg, discordSvg, okScriptSvg] = await Promise.all([
+    fs.readFile(path.join(root, 'src', 'site.css'), 'utf8'),
+    fs.readFile(path.join(root, 'src', 'site.js'), 'utf8'),
+    fs.readFile(path.join(root, 'src', 'github-mark.svg'), 'utf8'),
+    fs.readFile(path.join(root, 'src', 'qq.svg'), 'utf8'),
+    fs.readFile(path.join(root, 'src', 'discord.svg'), 'utf8'),
+    fs.readFile(path.join(root, 'src', 'ok-script-icon.svg'), 'utf8')
+  ]);
+  const css = minifyCss(rawCss);
+  const js = minifyJs(rawJs);
+  assetHashes.css = contentHash(css);
+  assetHashes.js = contentHash(js);
+  const faviconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="g" x2="1" y2="1"><stop stop-color="#16b6ad"/><stop offset="1" stop-color="#6555ed"/></linearGradient></defs><rect width="64" height="64" rx="18" fill="url(#g)"/><text x="32" y="39" text-anchor="middle" fill="white" font-family="Arial,sans-serif" font-size="20" font-weight="700">OK</text></svg>`;
+  const faviconPng = await sharp(Buffer.from(faviconSvg)).resize(32, 32).png({ palette: true, compressionLevel: 9, effort: 10 }).toBuffer();
   await Promise.all([
-    fs.copyFile(path.join(root, 'src', 'site.css'), path.join(staticDir, 'assets', 'site.css')),
-    fs.copyFile(path.join(root, 'src', 'site.js'), path.join(staticDir, 'assets', 'site.js')),
-    fs.copyFile(path.join(root, 'src', 'github-mark.svg'), path.join(staticDir, 'assets', 'github-mark.svg')),
-    fs.copyFile(path.join(root, 'src', 'qq.svg'), path.join(staticDir, 'assets', 'qq.svg')),
-    fs.copyFile(path.join(root, 'src', 'discord.svg'), path.join(staticDir, 'assets', 'discord.svg')),
-    fs.copyFile(path.join(root, 'src', 'ok-script-icon.svg'), path.join(staticDir, 'assets', 'project-icons', 'ok-script.svg')),
-    fs.writeFile(path.join(staticDir, 'assets', 'favicon.svg'), `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="g" x2="1" y2="1"><stop stop-color="#16b6ad"/><stop offset="1" stop-color="#6555ed"/></linearGradient></defs><rect width="64" height="64" rx="18" fill="url(#g)"/><text x="32" y="39" text-anchor="middle" fill="white" font-family="Arial,sans-serif" font-size="20" font-weight="700">OK</text></svg>`)
+    fs.writeFile(path.join(staticDir, 'assets', 'site.css'), css),
+    fs.writeFile(path.join(staticDir, 'assets', 'site.js'), js),
+    fs.writeFile(path.join(staticDir, 'assets', 'github-mark.svg'), minifySvg(githubSvg)),
+    fs.writeFile(path.join(staticDir, 'assets', 'qq.svg'), minifySvg(qqSvg)),
+    fs.writeFile(path.join(staticDir, 'assets', 'discord.svg'), minifySvg(discordSvg)),
+    fs.writeFile(path.join(staticDir, 'assets', 'project-icons', 'ok-script.svg'), minifySvg(okScriptSvg)),
+    fs.writeFile(path.join(staticDir, 'assets', 'favicon.svg'), faviconSvg),
+    fs.writeFile(path.join(staticDir, 'favicon.ico'), pngToIco(faviconPng, 32))
   ]);
 }
 
@@ -1361,6 +1456,8 @@ const manifestProjects = [];
 for (const project of config.projects) {
   await prepareProject(project);
   project.state.sponsorUrl = sponsorLinks.get(project.id);
+  const related = config.relatedProjects.find(item => item.github === project.github);
+  if (related && project.state.iconUrl) related.iconUrl = project.state.iconUrl;
 }
 config.communityProjects = await loadCommunityProjects();
 for (const project of config.projects) manifestProjects.push(await generateProject(project));
