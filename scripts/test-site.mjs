@@ -242,6 +242,14 @@ if (!/\.faq-content[^}]*width:\s*100%[^}]*max-width:\s*none/.test(css) || !/<sec
 if (!/\.faq-section \.section-head h2[^}]*color:\s*var\(--accent-strong\)[^}]*font-size:\s*clamp\(24px,\s*2\.4vw,\s*32px\)/.test(css) || !/\.faq-section \.faq-content > h2[^}]*font-size:\s*clamp\(20px,\s*2vw,\s*25px\)/.test(css)) failures.push('FAQ heading hierarchy is not visually distinct and compact.');
 const rootSitemap = await fs.readFile(path.join(root, 'sitemap.xml'), 'utf8');
 if (!/<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/.test(rootSitemap)) failures.push('Sitemap entries are missing last-modified dates.');
+if (/<loc>[^<]*\s[^<]*<\/loc>/.test(rootSitemap)) failures.push('Root sitemap contains unencoded whitespace in <loc>.');
+if (!rootSitemap.includes('<loc>https://ok-script.com/ok-nte/</loc>') || !rootSitemap.includes('<loc>https://ok-script.com/ok-ap/</loc>') || !rootSitemap.includes('<loc>https://ok-script.com/ok-manager/</loc>')) failures.push('Root sitemap does not include same-origin sub-project pages.');
+if (!/<title>ok-ww — 鸣潮/.test(wwLanding) || !/<title>ok-ww — Wuthering Waves/.test(wwEnglish)) failures.push('Application landing titles do not include localized game names.');
+if (/<title>简体中文 · ok-ww · 简体中文<\/title>/.test(wwDocs)) failures.push('Docs index title duplicates the locale label.');
+if (!/rel="alternate" hreflang="en" href="https:\/\/ok-script\.com\/en\/community\/"/.test(communityChinese)) failures.push('Community pages are missing hreflang alternate links.');
+if (!/rel="alternate" hreflang="en" href="https:\/\/ok-ww\.ok-script\.com\/en\/docs\/"/.test(wwDocs)) failures.push('Docs index pages are missing hreflang alternate links.');
+if (!/"@type":"WebSite"/.test(rootLanding) || !/"@type":"Offer"/.test(wwLanding)) failures.push('Landing structured data is missing WebSite or free Offer schema.');
+if (!/"@type":"CollectionPage"/.test(communityChinese) || !/"@type":"BreadcrumbList"/.test(wwDocs)) failures.push('Community or docs structured data is missing CollectionPage or BreadcrumbList schema.');
 if (manifest.projects.some(project => !project.locales.includes('zh-TW'))) failures.push('Projects with Simplified Chinese are missing automatic Traditional Chinese output.');
 
 if (failures.length) {

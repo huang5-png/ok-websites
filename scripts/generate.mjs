@@ -218,6 +218,12 @@ function addAutomaticTraditionalLocale(locales) {
   return [...locales, { ...simplified, code: 'zh-TW', label: '繁體中文', generatedFrom: simplified.code, autoTranslated: true }];
 }
 function escapeHtml(value = '') { return String(value).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+function encodeUrlPath(urlPath = '/') {
+  return String(urlPath).split('/').map(segment => encodeURIComponent(segment)).join('/');
+}
+function absolutePageUrl(project, pagePath) {
+  return `${projectOrigin(project)}${encodeUrlPath(pagePath)}`;
+}
 function uniqueTerms(values) {
   const seen = new Set();
   return values.flat(Infinity).map(value => String(value || '').trim()).filter(value => {
@@ -978,7 +984,12 @@ function plainTextSummary(markdown, fallback, project, locale) {
         : `${project.name} ${locale.label} documentation`;
   const suffix = ` — ${docsLabel}`;
   const limit = locale.code.startsWith('zh') || locale.code === 'ja' ? 78 : 155;
-  return `${base.slice(0, Math.max(1, limit - suffix.length)).trim()}${suffix}`;
+  const maxLen = Math.max(1, limit - suffix.length);
+  let excerpt = base.slice(0, maxLen).trim();
+  if (base.length > maxLen && /[A-Za-z0-9]$/.test(excerpt) && /^[A-Za-z0-9]/.test(base.slice(maxLen))) {
+    excerpt = excerpt.replace(/\s+\S+$/, '').trim() || excerpt;
+  }
+  return `${excerpt}${suffix}`;
 }
 
 async function saveSocialImage(project, locale) {
@@ -1023,7 +1034,7 @@ function header(project, locale, destination = 'landing', currentUrl = landingUr
   </nav></header>`;
 }
 
-function documentShell({ title, description, project, locale, body, destination = 'landing', canonical, currentUrl = landingUrl(project, locale) }) {
+function documentShell({ title, description, project, locale, body, destination = 'landing', canonical, currentUrl = landingUrl(project, locale), alternateUrls = null, breadcrumbs = null, downloadUrl = null }) {
   const t = localeCopy(locale.code);
   const asset = file => relativeAssetUrl(project, currentUrl, `/assets/${file}`);
   const framework = config.projects.find(item => item.type === 'framework') || project;
@@ -1031,8 +1042,14 @@ function documentShell({ title, description, project, locale, body, destination 
   const allProjectsUrl = relativeSiteUrl(project, currentUrl, framework, landingUrl(framework, frameworkLocale));
   const pageType = destination === 'docs' ? 'article' : 'website';
   const defaultLocale = project.locales.find(item => item.code === config.site.defaultLocale) || project.locales[0];
-  const alternateLinks = destination === 'landing'
-    ? `${project.locales.map(item => `<link rel="alternate" hreflang="${escapeHtml(item.code)}" href="${escapeHtml(`${projectOrigin(project)}${landingUrl(project, item)}`)}">`).join('')}<link rel="alternate" hreflang="x-default" href="${escapeHtml(`${projectOrigin(project)}${landingUrl(project, defaultLocale)}`)}">`
+  const resolvedAlternates = alternateUrls || (destination === 'landing'
+    ? project.locales.map(item => ({ code: item.code, href: absolutePageUrl(project, landingUrl(project, item)) }))
+    : destination === 'community'
+      ? project.locales.map(item => ({ code: item.code, href: absolutePageUrl(project, communityUrl(project, item)) }))
+      : null);
+  const defaultAlt = resolvedAlternates?.find(item => item.code === defaultLocale.code) || resolvedAlternates?.[0];
+  const alternateLinks = resolvedAlternates?.length
+    ? `${resolvedAlternates.map(item => `<link rel="alternate" hreflang="${escapeHtml(item.code)}" href="${escapeHtml(item.href)}">`).join('')}${defaultAlt ? `<link rel="alternate" hreflang="x-default" href="${escapeHtml(defaultAlt.href)}">` : ''}`
     : '';
   const alternateLocales = project.locales.filter(item => item.code !== locale.code).map(item => `<meta property="og:locale:alternate" content="${escapeHtml(item.code.replace('-', '_'))}">`).join('');
   const languageRoutes = Object.fromEntries(project.locales.map(item => [item.code, relativeSiteUrl(project, currentUrl, project, landingUrl(project, item))]));
@@ -1041,25 +1058,54 @@ function documentShell({ title, description, project, locale, body, destination 
     : '';
   const keywords = seoKeywords(project, locale, destination);
   const socialImage = project.state.socialImages?.[locale.code] || project.state.socialImages?.en || Object.values(project.state.socialImages || {})[0];
+  const breadcrumbSchema = breadcrumbs?.length ? {
+    '@type': 'BreadcrumbList',
+    itemListElement: breadcrumbs.map((crumb, index) => ({
+      '@type': 'ListItem', position: index + 1, name: crumb.name, item: crumb.url
+    }))
+  } : null;
   const pageStructuredData = destination === 'docs' ? {
     '@context': 'https://schema.org', '@type': 'TechArticle', headline: title, description, url: canonical,
-    inLanguage: locale.code, dateModified: project.state.updated, author: { '@type': 'Organization', name: project.name, url: `https://github.com/${project.github}` },
+    inLanguage: locale.code, dateModified: project.state.updated,
+    ...(socialImage ? { image: socialImage } : {}),
+    author: { '@type': 'Organization', name: project.name, url: `https://github.com/${project.github}` },
+    isPartOf: { '@type': 'WebSite', name: config.site.name, url: config.site.url }
+  } : destination === 'community' ? {
+    '@context': 'https://schema.org', '@type': 'CollectionPage', name: title, description, url: canonical,
+    inLanguage: locale.code, dateModified: generatedAt,
     isPartOf: { '@type': 'WebSite', name: config.site.name, url: config.site.url }
   } : {
     '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: project.name, description, url: canonical,
     inLanguage: locale.code, applicationCategory: 'UtilitiesApplication', operatingSystem: 'Windows',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    license: 'https://www.gnu.org/licenses/agpl-3.0.html',
+    ...(project.state.meta?.release && project.state.meta.release !== '—' ? { softwareVersion: project.state.meta.release } : {}),
+    ...(downloadUrl ? { downloadUrl } : {}),
+    ...(socialImage ? { image: socialImage } : {}),
     codeRepository: `https://github.com/${project.github}`, dateModified: project.state.updated,
     author: { '@type': 'Organization', name: project.github.split('/')[0], url: `https://github.com/${project.github.split('/')[0]}` }
   };
-  const structuredDataValue = destination === 'landing' && project.type === 'framework' ? {
-    '@context': 'https://schema.org', '@graph': [pageStructuredData, {
-      '@type': 'ItemList', name: localeCopy(locale.code).projectsKicker,
-      itemListElement: config.relatedProjects.map((item, index) => ({
-        '@type': 'ListItem', position: index + 1,
-        item: { '@type': 'SoftwareApplication', name: localizedGameName(item, locale) ? `${item.name} — ${localizedGameName(item, locale)}` : item.name, alternateName: compactAlias(item.name), description: localizedRelatedDescription(item, locale), url: item.url, codeRepository: `https://github.com/${item.github}` }
-      }))
-    }]
-  } : pageStructuredData;
+  let structuredDataValue;
+  if (destination === 'landing' && project.type === 'framework') {
+    structuredDataValue = {
+      '@context': 'https://schema.org', '@graph': [
+        { '@type': 'WebSite', name: config.site.name, url: config.site.url, inLanguage: project.locales.map(item => item.code) },
+        pageStructuredData,
+        {
+          '@type': 'ItemList', name: localeCopy(locale.code).projectsKicker,
+          itemListElement: config.relatedProjects.map((item, index) => ({
+            '@type': 'ListItem', position: index + 1,
+            item: { '@type': 'SoftwareApplication', name: localizedGameName(item, locale) ? `${item.name} — ${localizedGameName(item, locale)}` : item.name, alternateName: compactAlias(item.name), description: localizedRelatedDescription(item, locale), url: item.url, codeRepository: `https://github.com/${item.github}` }
+          }))
+        }
+      ]
+    };
+  } else if (breadcrumbSchema) {
+    const { '@context': _ctx, ...mainNode } = pageStructuredData;
+    structuredDataValue = { '@context': 'https://schema.org', '@graph': [mainNode, breadcrumbSchema] };
+  } else {
+    structuredDataValue = pageStructuredData;
+  }
   const structuredData = JSON.stringify(structuredDataValue).replace(/</g, '\\u003c');
   return `<!doctype html><html lang="${locale.code}" data-theme="light"><head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
@@ -1189,11 +1235,20 @@ function landingPage(project, locale, meta, faq = null) {
   <section class="hero${isFramework ? ' hero-framework' : ''}"><div class="container landing-container hero-grid hero-single"><div><div class="eyebrow">${eyebrow}</div>${heroTitle}<p class="hero-copy">${lead}</p>
   <div class="hero-actions">${heroActions}</div>${mirrorLinks}<div class="community-meta-row">${community}<a class="community-stars" href="https://github.com/${project.github}" aria-label="${escapeHtml(`${meta.stars.toLocaleString()} ${t.stars}`)}">★ <strong>${formatStars(meta.stars)}</strong> ${t.stars}</a><span class="community-updated">↻ <strong>${formatDate(meta.updated, locale.code)}</strong> ${t.updated}</span></div></div></div></section>
   ${capabilitiesSection}${projectsSection}${faqSection}${ctaSection}</main>`;
-  const headline = isFramework ? `${titleA}${singleLineHero ? '' : ' '}${titleB}` : titleA;
-  const baseTitle = `${project.name} — ${headline.replace(/[，,.。]+$/,'')}`;
-  const repeatedAcrossLocales = project.locales.some(item => item.code !== locale.code && `${project.name} — ${marketingContent(project, item).titleA.replace(/[，,.。]/g,'')}` === baseTitle);
+  const headline = isFramework ? `${titleA}${singleLineHero ? '' : ' '}${titleB}` : eyebrow;
+  const baseTitle = `${project.name} — ${headline.replace(/[，,.。、]+$/,'')}`;
+  const repeatedAcrossLocales = project.locales.some(item => {
+    if (item.code === locale.code) return false;
+    const other = marketingContent(project, item);
+    const otherHeadline = isFramework ? `${other.titleA}${item.code === 'zh-CN' || item.code === 'zh-TW' ? '' : ' '}${other.titleB}` : other.eyebrow;
+    return `${project.name} — ${otherHeadline.replace(/[，,.。、]+$/,'')}` === baseTitle;
+  });
   const title = repeatedAcrossLocales ? `${baseTitle} · ${locale.label}` : baseTitle;
-  return documentShell({ title, description: rootSeoDescription(project, locale, lead), project, locale, body, canonical: `${projectOrigin(project)}${landingUrl(project, locale)}` });
+  return documentShell({
+    title, description: rootSeoDescription(project, locale, lead), project, locale, body,
+    canonical: absolutePageUrl(project, landingUrl(project, locale)),
+    downloadUrl: !isFramework && /^https?:\/\//i.test(primaryUrl) ? primaryUrl : null
+  });
 }
 
 // Community page: each project may publish a community_links.yml at its
@@ -1335,7 +1390,11 @@ function communityPage(framework, locale, communityProjects) {
   const body = `<main id="main"><section class="section community-section"><div class="container community-container"><div class="eyebrow">${chinese ? 'QQ · Discord' : 'Discord · QQ'}</div><h1>${t.title}</h1><p class="hero-copy">${t.lead}</p>${content}</div></section></main>`;
   const projectNames = communityProjects.map(project => project.item.name).join(', ');
   const description = `${t.lead}${projectNames ? ` ${projectNames}` : ''}`.slice(0, 155);
-  return documentShell({ title: `${t.title} — ${chinese ? 'QQ 群 · Discord' : 'Discord · QQ'} · ${config.site.name}`, description, project: framework, locale, body, destination: 'community', canonical: `${projectOrigin(framework)}${currentUrl}`, currentUrl });
+  const breadcrumbs = [
+    { name: framework.name, url: absolutePageUrl(framework, landingUrl(framework, locale)) },
+    { name: t.title, url: absolutePageUrl(framework, currentUrl) }
+  ];
+  return documentShell({ title: `${t.title} — ${chinese ? 'QQ 群 · Discord' : 'Discord · QQ'} · ${config.site.name}`, description, project: framework, locale, body, destination: 'community', canonical: absolutePageUrl(framework, currentUrl), currentUrl, breadcrumbs });
 }
 
 async function generateCommunityPages(communityProjects) {
@@ -1363,9 +1422,19 @@ async function docsPage(project, locale, page, pages) {
   const repoRel = posix(path.relative(project.state.repoDir, sourceFile));
   const body = `<main id="main" class="docs-layout"><aside class="docs-sidebar"><h2>${t.docsFor}</h2><nav class="docs-nav" aria-label="${t.docsFor}">${sidebar}</nav></aside><article class="docs-main"><div class="breadcrumb"><a href="${relativeSiteUrl(project, currentUrl, project, landingUrl(project, locale))}">${project.name}</a><span>/</span><span>${t.navDocs}</span></div><div class="markdown-body">${rendered.html}</div><div class="page-meta"><a class="github-link" href="https://github.com/${project.github}/blob/${project.state.commit}/${repoRel}">${githubIcon(project, currentUrl)}${t.editGithub} ↗</a> · ${t.lastGenerated}: ${formatDate(generatedAt, locale.code)}</div></article><aside class="docs-toc"><h2>${t.onPage}</h2><nav class="toc-list">${toc}</nav></aside></main>`;
   const parent = page.trail?.at(-1);
-  const seoTitle = [title, parent && parent !== title && parent !== locale.label ? parent : null, project.name, locale.label].filter(Boolean).join(' · ');
-  const description = plainTextSummary(markdown, title, project, locale);
-  return documentShell({ title: seoTitle, description, project, locale, body, destination: 'docs', canonical: `${projectOrigin(project)}${currentUrl}`, currentUrl });
+  const pageHeading = title === locale.label ? t.navDocs : title;
+  const seoTitle = [pageHeading, parent && parent !== title && parent !== pageHeading && parent !== locale.label ? parent : null, project.name, locale.label].filter(Boolean).join(' · ');
+  const description = plainTextSummary(markdown, pageHeading, project, locale);
+  const isDocsIndex = currentUrl === `${docRoot(project, locale)}/`;
+  const alternateUrls = isDocsIndex
+    ? project.locales.map(item => ({ code: item.code, href: absolutePageUrl(project, `${docRoot(project, item)}/`) }))
+    : null;
+  const breadcrumbs = [
+    { name: project.name, url: absolutePageUrl(project, landingUrl(project, locale)) },
+    { name: t.navDocs, url: absolutePageUrl(project, `${docRoot(project, locale)}/`) },
+    ...(isDocsIndex ? [] : [{ name: pageHeading, url: absolutePageUrl(project, currentUrl) }])
+  ];
+  return documentShell({ title: seoTitle, description, project, locale, body, destination: 'docs', canonical: absolutePageUrl(project, currentUrl), currentUrl, alternateUrls, breadcrumbs });
 }
 
 // Sync sources first so the community page data is known before landing pages render.
@@ -1464,6 +1533,8 @@ for (const project of config.projects) manifestProjects.push(await generateProje
 await generateCommunityPages(config.communityProjects);
 const htmlFiles = await listHtml(staticDir);
 const projectRoots = config.projects.filter(project => project.outputFolder).map(project => path.resolve(staticDir, project.outputFolder) + path.sep);
+const rootSiteOrigin = new URL(config.site.url).origin;
+const sitemapEntriesByOrigin = new Map();
 for (const project of config.projects) {
   const folder = path.join(staticDir, project.outputFolder || '');
   const projectHtml = project.outputFolder ? await listHtml(folder) : htmlFiles.filter(file => !projectRoots.some(projectRoot => file.startsWith(projectRoot)));
@@ -1472,9 +1543,18 @@ for (const project of config.projects) {
     return rel === 'index.html' ? '/' : `/${rel.replace(/index\.html$/, '')}`;
   });
   const lastModified = (project.state.meta?.updated || project.state.updated || generatedAt).slice(0, 10);
-  await fs.writeFile(path.join(folder, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(url => `  <url><loc>${projectOrigin(project)}${url}</loc><lastmod>${lastModified}</lastmod></url>`).join('\n')}\n</urlset>\n`);
-  await fs.writeFile(path.join(folder, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${projectOrigin(project)}/sitemap.xml\n`);
+  const entries = urls.map(url => ({ loc: absolutePageUrl(project, url), lastmod: lastModified }));
+  const origin = new URL(projectOrigin(project)).origin;
+  if (!sitemapEntriesByOrigin.has(origin)) sitemapEntriesByOrigin.set(origin, []);
+  sitemapEntriesByOrigin.get(origin).push(...entries);
+  if (project.outputFolder) {
+    await fs.writeFile(path.join(folder, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${entries.map(({ loc, lastmod }) => `  <url><loc>${escapeHtml(loc)}</loc><lastmod>${lastmod}</lastmod></url>`).join('\n')}\n</urlset>\n`);
+    await fs.writeFile(path.join(folder, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${projectOrigin(project)}/sitemap.xml\n`);
+  }
 }
+const rootEntries = sitemapEntriesByOrigin.get(rootSiteOrigin) || [];
+await fs.writeFile(path.join(staticDir, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${rootEntries.map(({ loc, lastmod }) => `  <url><loc>${escapeHtml(loc)}</loc><lastmod>${lastmod}</lastmod></url>`).join('\n')}\n</urlset>\n`);
+await fs.writeFile(path.join(staticDir, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${config.site.url}/sitemap.xml\n`);
 await fs.writeFile(path.join(staticDir, '.nojekyll'), '');
 await fs.writeFile(path.join(staticDir, '.generated-manifest.json'), JSON.stringify({ generatedAt, projects: manifestProjects }, null, 2));
 console.log(`Generated ${htmlFiles.length} static pages from ${manifestProjects.length} projects.`);
