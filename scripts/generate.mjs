@@ -80,6 +80,7 @@ const copy = {
     dnaLead: '基于图像识别的《二重螺旋》自动化工具，支持后台副本挂机，不读取游戏内存、不修改游戏文件。',
     bd2Eyebrow: '棕色尘埃2 · PC 自动化 · Windows', bd2Title: '棕尘2日常，\n交给 ok-bd2。',
     bd2Lead: '基于图像识别的《棕色尘埃2》PC 版自动化工具，一键完成狩猎、跑商、跑图与每日奖励，不读取游戏内存、不修改游戏文件。',
+    spEyebrow: '白银之城 · Windows 助手', spTitle: '白银之城\n日常助手', spLead: '用 ok-sp 查看日常任务、设置体力预算，或在咖啡工坊安排订单。仅支持简体中文游戏界面。游戏禁止自动操作，使用可能导致封号。',
     kiboEyebrow: '蓝色星原：旅谣 · 地图助手 · Windows', kiboTitle: '沿着航线，\n记录每一次相遇。', kiboLead: '用 ok-kibo 查看位置和朝向，探索新芽山谷与弗利斯城邦，把异色与闪光奇波的坐标保存在本机。自动跑图会模拟键鼠，存在封号风险。',
     apEyebrow: '蓝色星原：旅谣 · 视觉自动化 · Windows', apTitle: '星原旅途，\n日常交给 ok-ap。',
     apLead: '基于 ok-script 的《蓝色星原：旅谣》图像识别自动化工具，支持一键日常、家园任务、小游戏与交互辅助。',
@@ -118,6 +119,7 @@ const copy = {
     dnaLead: 'Image-recognition automation for Duet Night Abyss with background dungeon farming, without reading game memory or modifying game files.',
     bd2Eyebrow: 'BrownDust II · PC automation · Windows', bd2Title: 'Leave BrownDust II routines\nto ok-bd2.',
     bd2Lead: 'Image-recognition automation for BrownDust II on PC: hunts, trading, map runs, and daily rewards in one click, without reading game memory or modifying game files.',
+    spEyebrow: 'Silver Palace · Windows assistant', spTitle: 'Silver Palace\ndaily assistant', spLead: 'Review daily tasks, set a stamina budget and queue café orders with ok-sp. Requires the Simplified Chinese game interface. The game prohibits automation and may ban accounts for using it.',
     kiboEyebrow: 'Azur Promilia · Map assistant · Windows', kiboTitle: 'Follow your route.\nRemember each sighting.', kiboLead: 'Track your position with ok-kibo and save rare Kibo coordinates locally. Optional route automation simulates input and carries a risk of account suspension.',
     apEyebrow: 'Azur Promilia · Visual automation · Windows', apTitle: 'Enjoy Azur Promilia.\nLeave the routine to ok-ap.',
     apLead: 'Image-recognition automation for Azur Promilia built with ok-script, covering daily routines, home tasks, minigames, and interaction assistance.',
@@ -185,6 +187,10 @@ const features = {
   'ok-end-field': {
     'zh-CN': [['✓','日常任务','自动完成送礼、据点兑换、委托奖励与日常领取。'],['◫','后台运行','游戏窗口置于后台时继续执行自动化任务。'],['◎','图像识别','通过 OCR 与模板识别定位界面和交互目标。'],['↗','自动战斗','进入战斗后自动执行技能循环并识别战斗状态。']],
     en: [['✓','Daily routines','Automate gifts, outpost exchanges, commissions, and daily rewards.'],['◫','Background operation','Keep automation running while the game window stays in the background.'],['◎','Image recognition','Use OCR and template matching to locate interfaces and targets.'],['↗','Auto combat','Run skill cycles and recognize combat state automatically.']]
+  },
+  'ok-sp': {
+    'zh-CN': [['✓','日常任务','查看城中漫游、月卡和阶段计划的领取状态。'],['◎','历练预算','按副本和难度设置体力上限，清体力默认关闭。'],['☕','咖啡工坊','分别设置连续制作与领取奖励，核对每次营业的消耗。'],['◫','窗口预览','单次检查画面识别结果，支持 16∶9 和 16∶10 窗口。']],
+    en: [['✓','Daily rewards','Review city activities, monthly rewards and milestone progress.'],['◎','Stamina limits','Choose a stage and difficulty, then set a cap. Spending is off by default.'],['☕','Café orders','Set repeat orders and reward collection separately.'],['◫','Window preview','Check recognition in a single preview for 16∶9 or 16∶10 windows.']]
   },
   'ok-kibo': {
     'zh-CN': [['◎','只读地图','从小地图截图识别位置和朝向，查看周围点位。'],['↗','路线探索','确认风险后沿两张地图的航线前进，可按段续跑。'],['☆','特殊奇波','在本机记录异色与闪光奇波坐标，可在发现后停止。'],['◫','跑图总结','按地图查看执行分段、跳过的航点和扫描覆盖。']],
@@ -858,7 +864,7 @@ function releaseDownloads(meta) {
   const china = find(/China-setup(?:-v?[\d.]+)?\.exe$/i, /China(?:-v?[\d.]+)?\.7z$/i);
   const global = find(/Global-setup(?:-v?[\d.]+)?\.exe$/i, /Global(?:-v?[\d.]+)?\.7z$/i);
   // Single-build releases (ok-manager) also list portable and updater packages; prefer the installer.
-  const installer = find(/-setup(?:-v?[\d.]+)?\.exe$/i, /\.exe$/i, /\.7z$/i);
+  const installer = find(/^ok-sp-win32-Standard-setup-v?[\d.]+-http-update\.exe$/i, /-setup(?:-v?[\d.]+)?\.exe$/i, /\.exe$/i, /\.7z$/i);
   const fallback = installer || meta.releaseUrl;
   return { china: china || global || fallback, global: global || china || fallback, hasChina: Boolean(china), hasGlobal: Boolean(global), single: Boolean(installer && !china && !global) };
 }
@@ -929,7 +935,8 @@ async function faqFromMarkdown(project, locale) {
 function marketingContent(project, locale) {
   const t = localeCopy(locale.code);
   const isFramework = project.type === 'framework';
-  const key = project.id === 'ok-kibo' ? 'kibo' : project.id === 'ok-ap' ? 'ap' : project.id === 'ok-onmyoji' ? 'onmyoji' : project.id === 'ok-nte' ? 'nte' : project.id === 'ok-star-resonance' ? 'star' : project.id === 'ok-kes' ? 'kes' : project.id === 'ok-end-field' ? 'end' : project.id === 'ok-gf2' ? 'gf2' : project.id === 'ok-duet-night-abyss' ? 'dna' : project.id === 'ok-bd2' ? 'bd2' : project.id === 'ok-manager' ? 'manager' : isFramework ? 'framework' : 'app';
+  const key = project.id === 'ok-sp' ? 'sp' :
+    project.id === 'ok-kibo' ? 'kibo' : project.id === 'ok-ap' ? 'ap' : project.id === 'ok-onmyoji' ? 'onmyoji' : project.id === 'ok-nte' ? 'nte' : project.id === 'ok-star-resonance' ? 'star' : project.id === 'ok-kes' ? 'kes' : project.id === 'ok-end-field' ? 'end' : project.id === 'ok-gf2' ? 'gf2' : project.id === 'ok-duet-night-abyss' ? 'dna' : project.id === 'ok-bd2' ? 'bd2' : project.id === 'ok-manager' ? 'manager' : isFramework ? 'framework' : 'app';
   const localized = name => t[name] || (locale.autoTranslated ? simplifiedToTraditional(copy['zh-CN'][name]) : copy.en[name]);
   const [titleA, titleB] = localized(`${key}Title`).split('\n');
   return { key, eyebrow: localized(`${key}Eyebrow`), titleA, titleB, lead: localized(`${key}Lead`) };
@@ -1087,7 +1094,7 @@ function documentShell({ title, description, project, locale, body, destination 
     '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: project.name, description, url: canonical,
     inLanguage: locale.code, applicationCategory: 'UtilitiesApplication', operatingSystem: 'Windows',
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-    license: project.license?.url || 'https://www.gnu.org/licenses/agpl-3.0.html',
+    license: project.license ? project.license.url : 'https://www.gnu.org/licenses/agpl-3.0.html',
     ...(project.state.meta?.release && project.state.meta.release !== '—' ? { softwareVersion: project.state.meta.release } : {}),
     ...(downloadUrl ? { downloadUrl } : {}),
     ...(socialImage ? { image: socialImage } : {}),
@@ -1127,7 +1134,7 @@ ${languageRouting}
   <link rel="icon" href="${asset('favicon.svg')}" type="image/svg+xml"><link rel="stylesheet" href="${asset(`site.css?v=${assetHashes.css}`)}">
   <script>try{document.documentElement.dataset.theme=localStorage.getItem('ok-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')}catch(e){}</script>
   </head><body>${header(project, locale, destination, currentUrl)}${tagMirrorChyanLinks(body)}
-  <footer class="site-footer"><div class="container footer-row"><span>${project.license ? `<a href="${escapeHtml(project.license.url)}">${escapeHtml(project.license.label)}</a>` : t.footer}</span><div class="footer-links"><a class="github-link" href="https://github.com/${project.github}">${githubIcon(project, currentUrl)}GitHub</a><a href="${allProjectsUrl}">${t.allProjects}</a></div></div></footer>
+  <footer class="site-footer"><div class="container footer-row"><span>${project.license?.url ? `<a href="${escapeHtml(project.license.url)}">${escapeHtml(project.license.label)}</a>` : project.license ? escapeHtml(project.name) : t.footer}</span><div class="footer-links"><a class="github-link" href="https://github.com/${project.github}">${githubIcon(project, currentUrl)}GitHub</a><a href="${allProjectsUrl}">${t.allProjects}</a></div></div></footer>
   <script src="${asset(`site.js?v=${assetHashes.js}`)}" defer></script></body></html>`;
 }
 
@@ -1202,7 +1209,7 @@ function landingPage(project, locale, meta, faq = null) {
   const mirrorSources = (meta.mirrors || []).map(link => `<a class="download-source" target="_blank" rel="noopener" href="${escapeHtml(link.url)}" data-download-source="mirror"><span class="download-source-icon mirror" aria-hidden="true">${escapeHtml([...link.label][0] || '↓')}</span><span class="download-source-text"><strong>${escapeHtml(link.label)}</strong><small>国内镜像 · 在新页面打开</small></span><span class="download-source-action" aria-hidden="true">↗</span></a>`).join('');
   // When the release carries a risk warning, the dialog opens on a confirmation
   // step and only reveals the download sources after the visitor accepts it.
-  const releaseWarning = meta.releaseWarning || (project.id === 'ok-kibo' ? project.fallbackMetadata.releaseWarning : '');
+  const releaseWarning = meta.releaseWarning || project.fallbackMetadata?.releaseWarning || '';
   const warningStep = releaseWarning ? `<div class="download-warning" data-download-warning role="alert">
         <div class="download-warning-body"><span class="download-warning-icon" aria-hidden="true">!</span><p>${releaseWarning.split('\n').map(escapeHtml).join('<br>')}</p></div>
         <div class="download-warning-actions"><button class="button" type="button" data-download-chooser-close>取消</button><button class="button primary" type="button" data-download-warning-confirm>我已了解风险，继续下载</button></div>
@@ -1328,12 +1335,13 @@ async function loadCommunityProjects() {
     .map(project => ({ name: project.name, github: project.github, iconUrl: project.state?.iconUrl, communityLinks: project.state?.communityLinks || [] }));
   const results = await Promise.all([...config.relatedProjects, ...unlisted].map(async item => {
     const localProject = config.projects.find(candidate => candidate.github === item.github);
+    const communityFile = localProject?.communityFile || 'community_links.yml';
     let text = null;
-    if (localProject?.state?.repoDir) text = await fs.readFile(path.join(localProject.state.repoDir, 'community_links.yml'), 'utf8').catch(() => null);
+    if (localProject?.state?.repoDir) text = await fs.readFile(path.join(localProject.state.repoDir, communityFile), 'utf8').catch(() => null);
     if (text === null) {
       let failed = false;
       for (const branch of [...new Set([item.defaultBranch, 'master', 'main'].filter(Boolean))]) {
-        const result = await fetchTextWithRetry(`https://raw.githubusercontent.com/${item.github}/${branch}/community_links.yml`);
+        const result = await fetchTextWithRetry(`https://raw.githubusercontent.com/${item.github}/${branch}/${communityFile}`);
         if (result.text !== undefined) { text = result.text; break; }
         failed ||= Boolean(result.failed);
       }
@@ -1343,7 +1351,7 @@ async function loadCommunityProjects() {
       }
     }
     let links;
-    try { links = parseCommunityLinks(text); } catch (error) { console.warn(`Invalid community_links.yml for ${item.name}: ${error.message}`); return null; }
+    try { links = parseCommunityLinks(text); } catch (error) { console.warn(`Invalid ${communityFile} for ${item.name}: ${error.message}`); return null; }
     // The YAML is authoritative for QQ groups; QQ channels and Discord fall back to
     // the links configured in projects.json (or found in the README) when it lists none.
     const configured = (type, kind) => {
@@ -1360,7 +1368,7 @@ async function loadCommunityProjects() {
       .sort((a, b) => (a.memberCount ?? Infinity) - (b.memberCount ?? Infinity));
     const id = (localProject?.id || item.name).toLowerCase();
     const aliases = uniqueTerms([item.name, item.github.split('/').at(-1), localProject?.name || ''].map(value => value.toLowerCase())).filter(alias => alias !== id);
-    return { item, id, aliases, links };
+    return { item, id, aliases, links, communityFile };
   }));
   return results.filter(Boolean);
 }
@@ -1391,7 +1399,7 @@ function communityPage(framework, locale, communityProjects) {
   }).join('');
   const panels = communityProjects.map((project, index) => {
     const groups = order.map(kind => group(kind, project.links[kind])).join('');
-    return `<section class="community-panel" role="tabpanel" id="community-panel-${project.id}" aria-labelledby="community-tab-${project.id}" data-community-panel="${escapeHtml(project.id)}"${index === 0 ? '' : ' hidden'}>${groups}<p class="community-source"><a class="github-link" href="https://github.com/${project.item.github}/blob/HEAD/community_links.yml">${githubIcon(framework, currentUrl)}${t.source} ↗</a></p></section>`;
+    return `<section class="community-panel" role="tabpanel" id="community-panel-${project.id}" aria-labelledby="community-tab-${project.id}" data-community-panel="${escapeHtml(project.id)}"${index === 0 ? '' : ' hidden'}>${groups}<p class="community-source"><a class="github-link" href="https://github.com/${project.item.github}/blob/HEAD/${project.communityFile}">${githubIcon(framework, currentUrl)}${t.source} ↗</a></p></section>`;
   }).join('');
   const content = communityProjects.length
     ? `<div class="community-picker"><span class="community-picker-label">${t.chooseProject}</span><div class="community-tabs" role="tablist" aria-label="${t.chooseProject}">${tabs}</div></div>${panels}`

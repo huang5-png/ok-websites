@@ -241,6 +241,23 @@ if (!/\.hero-framework h1[^}]*font-size:\s*clamp\(36px,\s*4\.5vw,\s*64px\)/.test
 if (!/\.faq-content[^}]*width:\s*100%[^}]*max-width:\s*none/.test(css) || !/<section class="section faq-section"><div class="container landing-container">/.test(wwLanding)) failures.push('FAQ does not share the feature-grid width.');
 if (!/\.faq-section \.section-head h2[^}]*color:\s*var\(--accent-strong\)[^}]*font-size:\s*clamp\(24px,\s*2\.4vw,\s*32px\)/.test(css) || !/\.faq-section \.faq-content > h2[^}]*font-size:\s*clamp\(20px,\s*2vw,\s*25px\)/.test(css)) failures.push('FAQ heading hierarchy is not visually distinct and compact.');
 const rootSitemap = await fs.readFile(path.join(root, 'sitemap.xml'), 'utf8');
+for (const [prefix, game] of [['', '白银之城'], ['en/', 'Silver Palace'], ['zh-TW/', '白銀之城']]) {
+  const route = `ok-sp/${prefix}`;
+  const landing = await fs.readFile(path.join(root, route, 'index.html'), 'utf8');
+  const docs = await fs.readFile(path.join(root, route, 'docs/index.html'), 'utf8');
+  if (!landing.includes(`<title>ok-sp — ${game}`) || !landing.includes('class="section faq-section"') ||
+      !landing.includes('community/?project=ok-sp') || !rootSitemap.includes(`https://ok-script.com/${route}`)) {
+    failures.push(`Missing OK-SP project details for ${route}`);
+  }
+  if (!/ok-sp-win32-Standard-setup-[\d.]+-http-update\.exe"/.test(landing) ||
+      (!prefix && !landing.includes('data-download-warning-confirm'))) failures.push(`Incorrect OK-SP installer or risk warning for ${route}`);
+  if (!docs.includes('ok-sp.exe') || !docs.includes('daily.webp') && !docs.includes('daily.png')) failures.push(`Missing OK-SP setup guide for ${route}`);
+  if (landing.includes('agpl-3.0.html') || docs.includes('AGPL')) failures.push(`Incorrect OK-SP license for ${route}`);
+}
+if (!rootChinese.includes('href="./ok-sp/"') ||
+    !/data-community-panel="ok-sp"[^]*?qm\.qq\.com\/q\/58wjnODNQI[^]*?Els00Qan\/ok-sp\/blob\/HEAD\/community\.yml/.test(communityChinese)) {
+  failures.push('Missing OK-SP project link or QQ feedback group.');
+}
 const kiboLicense = 'https://github.com/KaCarl19/ok-kibo/blob/main/LICENSE';
 for (const locale of ['', 'en/', 'zh-TW/']) {
   for (const section of ['', 'docs/']) {

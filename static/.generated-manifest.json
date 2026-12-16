@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-16T04:42:22.457Z",
+  "generatedAt": "2026-12-16T15:14:23.651Z",
   "projects": [
     {
       "id": "ok-script",
@@ -381,6 +381,62 @@
         ],
         "releaseWarning": "",
         "updated": "2026-12-16T03:03:56Z"
+      }
+    },
+    {
+      "id": "ok-sp",
+      "commit": "f3b6b4e94b3a8b6cac69e31d4fcd1b9aa6be49d6",
+      "updated": "2026-12-16T23:09:52+08:00",
+      "locales": [
+        "zh-CN",
+        "en",
+        "zh-TW"
+      ],
+      "meta": {
+        "stars": 8,
+        "forks": 0,
+        "description": "OK-SP 白银之城助手 · 基于窗口识别的 Windows 自动化工具，支持日常一条龙、历练、侦探行令、战斗辅助和小游戏。",
+        "release": "v0.2.0",
+        "releaseUrl": "https://github.com/Els00Qan/ok-sp/releases/tag/v0.2.0",
+        "pypiVersion": "v0.2.0",
+        "releaseAssets": [
+          {
+            "name": "ok-sp-win32-Standard-full-v0.2.0.zip",
+            "browser_download_url": "https://github.com/Els00Qan/ok-sp/releases/download/v0.2.0/ok-sp-win32-Standard-full-v0.2.0.zip",
+            "size": 292397836
+          },
+          {
+            "name": "ok-sp-win32-Standard-setup-0.2.0-http-update.exe",
+            "browser_download_url": "https://github.com/Els00Qan/ok-sp/releases/download/v0.2.0/ok-sp-win32-Standard-setup-0.2.0-http-update.exe",
+            "size": 186038884
+          },
+          {
+            "name": "ok-sp-win32-Standard-setup-0.2.0.exe",
+            "browser_download_url": "https://github.com/Els00Qan/ok-sp/releases/download/v0.2.0/ok-sp-win32-Standard-setup-0.2.0.exe",
+            "size": 197110389
+          },
+          {
+            "name": "ok-sp-win32-Standard-update.json",
+            "browser_download_url": "https://github.com/Els00Qan/ok-sp/releases/download/v0.2.0/ok-sp-win32-Standard-update.json",
+            "size": 446
+          }
+        ],
+        "mirrors": [
+          {
+            "label": "Mirror 酱 / MirrorChyan",
+            "url": "https://mirrorchyan.com/zh/projects?rid=ok-sp&source=okscriptcom"
+          },
+          {
+            "label": "百度网盘",
+            "url": "https://pan.baidu.com/s/1bZzuUSgGQz5lQwk7iECnAQ?pwd=xy6b"
+          },
+          {
+            "label": "夸克网盘",
+            "url": "https://pan.quark.cn/s/0c71b7b00bda"
+          }
+        ],
+        "releaseWarning": "",
+        "updated": "2026-12-16T15:09:56Z"
       }
     },
     {
