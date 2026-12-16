@@ -2,9 +2,10 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
+import sharp from 'sharp';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'static');
-const { projects } = JSON.parse(await fs.readFile(path.join(root, '..', 'projects.json'), 'utf8'));
+const { site, projects } = JSON.parse(await fs.readFile(path.join(root, '..', 'projects.json'), 'utf8'));
 const manifest = JSON.parse(await fs.readFile(path.join(root, '.generated-manifest.json'), 'utf8'));
 const sponsorByRepo = new Map(projects.map(project => [project.github, manifest.projects.find(entry => entry.id === project.id)?.sponsorUrl]));
 let failures = [];
@@ -38,6 +39,13 @@ for (const rel of mustExist) {
 }
 
 const files = await walk(root); const htmlFiles = files.filter(file => file.endsWith('.html'));
+for (const project of projects) {
+  const thumbnail = path.join(root, 'assets/social', `${project.id}.jpg`);
+  const { format, width, height } = await sharp(thumbnail).metadata();
+  if (format !== 'jpeg' || width !== 320 || height !== 320 || (await fs.stat(thumbnail)).size > 24 * 1024) {
+    failures.push(`Expected a 320×320 chat icon under 24 KiB for ${project.id}`);
+  }
+}
 for (const file of htmlFiles) {
   const html = await fs.readFile(file, 'utf8');
   if (!/<html lang="[^"]+"/.test(html)) failures.push(`Missing language: ${path.relative(root, file)}`);
@@ -47,6 +55,18 @@ for (const file of htmlFiles) {
   const socialImage = html.match(/<meta property="og:image" content="https?:\/\/[^"/]+(\/assets\/social\/[^"?#]+\.png)"/)?.[1];
   if (!socialImage || !/<meta name="twitter:image"/.test(html) || !/og:image:width" content="1200"/.test(html)) failures.push(`Missing share image metadata: ${path.relative(root, file)}`);
   else await fs.access(path.join(root, socialImage.replace(/^\//, ''))).catch(() => failures.push(`Missing share image file: ${socialImage}`));
+  const relative = path.relative(root, file);
+  const project = projects.find(p => p.outputFolder === relative.split(path.sep)[0]) || projects.find(p => !p.outputFolder);
+  const thumbnail = new URL(`/assets/social/${project.id}.jpg`, site.url).href;
+  const firstImage = html.match(/<img\b[^>]*>/i)?.[0] || '';
+  const smallIcon = firstImage.match(/srcset="([^"]+) 1x"/)?.[1];
+  if (html.match(/property="og:image" content="([^"]+)"/)?.[1] !== thumbnail ||
+      !html.includes(`itemprop="image" content="${thumbnail}"`) || !html.includes(`rel="image_src" href="${thumbnail}"`) ||
+      !html.includes('itemprop="name"') || !html.includes('itemprop="description"') || !firstImage.includes(`src="${thumbnail}"`)) {
+    failures.push(`Incorrect chat preview metadata: ${relative}`);
+  }
+  if (!smallIcon?.includes('/assets/project-icons/')) failures.push(`Missing lightweight header icon: ${relative}`);
+  else await fs.access(diskTarget(smallIcon, file)).catch(() => failures.push(`Broken header icon: ${relative}`));
   const structuredData = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)?.[1];
   if (!structuredData) failures.push(`Missing structured data: ${path.relative(root, file)}`);
   else { try { JSON.parse(structuredData); } catch { failures.push(`Invalid structured data: ${path.relative(root, file)}`); } }

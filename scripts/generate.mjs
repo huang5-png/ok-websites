@@ -823,9 +823,14 @@ async function markdownToHtml(markdown, context) {
 function projectIcon(project, viewingProject, currentUrl, className = 'dropdown-option-icon', { lazy = false } = {}) {
   const related = config.relatedProjects.find(item => item.github === project.github);
   const iconUrl = project.state?.iconUrl || related?.iconUrl;
-  return iconUrl
-    ? `<span class="${className}"><img src="${relativeAssetUrl(viewingProject, currentUrl, iconUrl)}" alt="" width="27" height="27"${lazy ? ' loading="lazy"' : ''} decoding="async"></span>`
-    : `<span class="${className} brand-mark" aria-hidden="true"></span>`;
+  if (!iconUrl) return `<span class="${className} brand-mark" aria-hidden="true"></span>`;
+  const icon = relativeAssetUrl(viewingProject, currentUrl, iconUrl);
+  // First-image link readers see the JPEG. Browsers select the small navigation
+  // icon from srcset, so a normal visit doesn't fetch a separate share image.
+  const source = className === 'dropdown-current-icon'
+    ? `src="${project.state.shareIcon}" srcset="${icon} 1x"`
+    : `src="${icon}"`;
+  return `<span class="${className}"><img ${source} alt="" width="27" height="27"${lazy ? ' loading="lazy"' : ''} decoding="async"></span>`;
 }
 
 function projectSwitcher(project, locale, currentUrl) {
@@ -1007,24 +1012,45 @@ function plainTextSummary(markdown, fallback, project, locale) {
   return `${excerpt}${suffix}`;
 }
 
-async function saveSocialImage(project, locale) {
-  const marketing = marketingContent(project, locale);
-  const fileName = `${project.id}-${locale.code.toLowerCase()}.png`;
+async function saveShareImages(project) {
   const folder = path.join(staticDir, 'assets', 'social');
-  const output = path.join(folder, fileName);
   await fs.mkdir(folder, { recursive: true });
-  const subtitle = marketing.eyebrow.replace(/\s*·\s*/g, '  •  ');
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
-    <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#111827"/><stop offset="0.55" stop-color="#172554"/><stop offset="1" stop-color="#0f766e"/></linearGradient><linearGradient id="line"><stop stop-color="#67e8f9"/><stop offset="1" stop-color="#a78bfa"/></linearGradient></defs>
-    <rect width="1200" height="630" fill="url(#bg)"/><circle cx="1080" cy="80" r="260" fill="#ffffff" opacity=".035"/><circle cx="1040" cy="590" r="340" fill="#22d3ee" opacity=".045"/>
-    <rect x="74" y="76" width="12" height="478" rx="6" fill="url(#line)"/>
-    <text x="126" y="250" fill="#f8fafc" font-family="Arial, 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="78" font-weight="700">${escapeHtml(project.name)}</text>
-    <text x="128" y="332" fill="#a5f3fc" font-family="Arial, 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="32">${escapeHtml(subtitle)}</text>
-    <text x="128" y="504" fill="#cbd5e1" font-family="Arial, sans-serif" font-size="28">${escapeHtml(project.github)}  ·  GitHub</text>
-    <text x="1072" y="516" text-anchor="end" fill="#e2e8f0" font-family="Arial, sans-serif" font-size="30" font-weight="700">OK</text>
-  </svg>`;
-  await sharp(Buffer.from(svg)).png({ palette: true, dither: 0, colours: 128, compressionLevel: 9, effort: 10 }).toFile(output);
-  return `${new URL(projectOrigin(project)).origin}/assets/social/${fileName}`;
+  const source = project.icon
+    ? path.join(project.state.repoDir, project.icon)
+    : path.join(staticDir, project.siteIcon || '/assets/project-icons/ok-script.svg');
+  const icon = await sharp(source, { density: 192 })
+    .resize(288, 288, { fit: 'contain', background: '#0000' })
+    .extend({ top: 16, right: 16, bottom: 16, left: 16, background: '#eff5ff' })
+    .flatten({ background: '#eff5ff' }).png().toBuffer();
+
+  // Share one thumbnail across all languages and articles for this project.
+  const name = `${project.id}.jpg`;
+  await sharp(icon).jpeg({ quality: 68, mozjpeg: true }).toFile(path.join(folder, name));
+  project.state.shareIcon = new URL(`/assets/social/${name}`, config.site.url).href;
+  const mask = Buffer.from('<svg width="320" height="320"><rect width="320" height="320" rx="72"/></svg>');
+  const tile = await sharp(icon).ensureAlpha().composite([{ input: mask, blend: 'dest-in' }]).png().toBuffer();
+  project.state.socialImages = Object.fromEntries(await Promise.all(project.locales.map(async locale => {
+    const file = `${project.id}-${locale.code.toLowerCase()}.png`;
+    const [subject, ...details] = marketingContent(project, locale).eyebrow.split(/\s*·\s*/);
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" font-family="Arial, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+      <defs>
+        <linearGradient id="bg" x2="100%" y2="80%"><stop stop-color="#0b1224"/><stop offset=".6" stop-color="#192957"/><stop offset="1" stop-color="#09565c"/></linearGradient>
+        <linearGradient id="accent"><stop stop-color="#62e7d5"/><stop offset="1" stop-color="#999cff"/></linearGradient>
+      </defs>
+      <rect width="1200" height="630" fill="url(#bg)"/>
+      <g fill="none" stroke="#86e9fa" stroke-opacity=".16">
+        <circle cx="950" cy="315" r="222"/><circle cx="950" cy="315" r="285"/><circle cx="950" cy="315" r="350"/>
+      </g>
+      <rect x="80" y="82" width="70" height="8" rx="4" fill="url(#accent)"/>
+      <text x="78" y="252" fill="#fff" font-size="${project.name.length > 12 ? 56 : 84}" font-weight="700">${escapeHtml(project.name)}</text>
+      <text x="80" y="339" fill="#92f2e6" font-size="43" font-weight="600">${escapeHtml(subject)}</text>
+      <text x="81" y="400" fill="#d4e4f8" font-size="30">${escapeHtml(details.join('  ·  '))}</text>
+      <text x="80" y="550" fill="#b9c9e5" font-size="28" letter-spacing="1.5">${escapeHtml(new URL(config.site.url).hostname)}</text>
+    </svg>`;
+    await sharp(Buffer.from(svg)).composite([{ input: tile, left: 790, top: 155 }])
+      .png({ palette: true, dither: 0, colours: 128, compressionLevel: 9, effort: 10 }).toFile(path.join(folder, file));
+    return [locale.code, new URL(`/assets/social/${file}`, config.site.url).href];
+  })));
 }
 
 function header(project, locale, destination = 'landing', currentUrl = landingUrl(project, locale)) {
@@ -1073,6 +1099,7 @@ function documentShell({ title, description, project, locale, body, destination 
     : '';
   const keywords = seoKeywords(project, locale, destination);
   const socialImage = project.state.socialImages?.[locale.code] || project.state.socialImages?.en || Object.values(project.state.socialImages || {})[0];
+  const shareIcon = escapeHtml(project.state.shareIcon);
   const breadcrumbSchema = breadcrumbs?.length ? {
     '@type': 'BreadcrumbList',
     itemListElement: breadcrumbs.map((crumb, index) => ({
@@ -1122,11 +1149,14 @@ function documentShell({ title, description, project, locale, body, destination 
     structuredDataValue = pageStructuredData;
   }
   const structuredData = JSON.stringify(structuredDataValue).replace(/</g, '\\u003c');
-  return `<!doctype html><html lang="${locale.code}" data-theme="light"><head>
+  return `<!doctype html><html lang="${locale.code}" data-theme="light" itemscope itemtype="https://schema.org/WebPage"><head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
   <title>${escapeHtml(title)}</title><meta name="description" content="${escapeHtml(description)}"><meta name="keywords" content="${escapeHtml(keywords)}"><meta name="author" content="${escapeHtml(project.github.split('/')[0])}">
+  <meta itemprop="name" content="${escapeHtml(title)}"><meta itemprop="image" content="${shareIcon}"><link rel="image_src" href="${shareIcon}">
   <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1"><meta name="googlebot" content="index,follow"><link rel="canonical" href="${escapeHtml(canonical)}">${alternateLinks}
-  <meta property="og:type" content="${pageType}"><meta property="og:site_name" content="${escapeHtml(config.site.name)}"><meta property="og:locale" content="${escapeHtml(locale.code.replace('-', '_'))}">${alternateLocales}<meta property="og:title" content="${escapeHtml(title)}"><meta property="og:description" content="${escapeHtml(description)}"><meta property="og:url" content="${escapeHtml(canonical)}">${socialImage ? `<meta property="og:image" content="${escapeHtml(socialImage)}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="${escapeHtml(`${project.name} — ${marketingContent(project, locale).eyebrow}`)}">` : ''}
+  <meta property="og:type" content="${pageType}"><meta property="og:site_name" content="${escapeHtml(config.site.name)}"><meta property="og:locale" content="${escapeHtml(locale.code.replace('-', '_'))}">${alternateLocales}<meta property="og:title" content="${escapeHtml(title)}"><meta property="og:description" content="${escapeHtml(description)}" itemprop="description"><meta property="og:url" content="${escapeHtml(canonical)}">
+  <meta property="og:image" content="${shareIcon}"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="320"><meta property="og:image:height" content="320"><meta property="og:image:alt" content="${escapeHtml(project.name)}">
+  ${socialImage ? `<meta property="og:image" content="${escapeHtml(socialImage)}"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="${escapeHtml(`${project.name} — ${marketingContent(project, locale).eyebrow}`)}">` : ''}
   <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${escapeHtml(title)}"><meta name="twitter:description" content="${escapeHtml(description)}">${socialImage ? `<meta name="twitter:image" content="${escapeHtml(socialImage)}"><meta name="twitter:image:alt" content="${escapeHtml(`${project.name} — ${marketingContent(project, locale).eyebrow}`)}">` : ''}
   <script type="application/ld+json">${structuredData}</script>
 ${languageRouting}
@@ -1466,7 +1496,7 @@ async function prepareProject(project) {
 async function generateProject(project) {
   const meta = await githubMetadata(project, project.state);
   project.state.meta = meta;
-  project.state.socialImages = Object.fromEntries(await Promise.all(project.locales.map(async locale => [locale.code, await saveSocialImage(project, locale)])));
+  await saveShareImages(project);
   for (const locale of project.locales) {
     const sourceLocale = locale.generatedFrom ? project.locales.find(item => item.code === locale.generatedFrom) : locale;
     const faq = await faqFromMarkdown(project, locale);
