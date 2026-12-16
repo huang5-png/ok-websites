@@ -171,9 +171,12 @@ const nteMirrors = [...nteChinese.matchAll(/href="([^"]+)" data-download-source=
 const nteMirrorLabels = new Set(nteMirrors.map(([, , label]) => label));
 if (!nteMirrors.length || nteMirrors.length !== nteMirrorLabels.size || nteMirrors.some(([, url]) => /mirrorchyan\.com\/[^/]*\/get-start/.test(url))) failures.push('ok-nte download chooser has missing or duplicate mirrors, or links to the MirrorChyan setup guide.');
 
-for (const { id, outputFolder, netdiskMirrors } of projects.filter(project => project.netdiskMirrors?.length)) {
+for (const { id, outputFolder, netdiskMirrors = [] } of projects.filter(project => project.type === 'application')) {
   const html = await fs.readFile(path.join(root, outputFolder, 'index.html'), 'utf8');
   const chooser = html.match(/<dialog class="download-dialog"[\s\S]*?<\/dialog>/)?.[0] || '';
+  if (id !== 'ok-ww' && (html.includes('data-download-warning') || !chooser.includes('data-download-sources>'))) {
+    failures.push(`${id} should show download sources immediately without a confirmation.`);
+  }
   const links = [...chooser.matchAll(/href="([^"]+)" data-download-source="mirror">[^]*?<strong>([^<]+)<\/strong>/g)];
   for (const { url, label } of netdiskMirrors) {
     const host = new URL(url).hostname;
@@ -249,8 +252,7 @@ for (const [prefix, game] of [['', '白银之城'], ['en/', 'Silver Palace'], ['
       !landing.includes('community/?project=ok-sp') || !rootSitemap.includes(`https://ok-script.com/${route}`)) {
     failures.push(`Missing OK-SP project details for ${route}`);
   }
-  if (!/ok-sp-win32-Standard-setup-[\d.]+-http-update\.exe"/.test(landing) ||
-      (!prefix && !landing.includes('data-download-warning-confirm'))) failures.push(`Incorrect OK-SP installer or risk warning for ${route}`);
+  if (!/ok-sp-win32-Standard-setup-[\d.]+-http-update\.exe"/.test(landing)) failures.push(`Incorrect OK-SP installer for ${route}`);
   if (!docs.includes('ok-sp.exe') || !docs.includes('daily.webp') && !docs.includes('daily.png')) failures.push(`Missing OK-SP setup guide for ${route}`);
   if (landing.includes('agpl-3.0.html') || docs.includes('AGPL')) failures.push(`Incorrect OK-SP license for ${route}`);
 }

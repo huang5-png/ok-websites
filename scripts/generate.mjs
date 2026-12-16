@@ -412,8 +412,7 @@ function extractReleaseMirrors(body = '') {
     .filter((item, index, all) => all.findIndex(other => other.url === item.url) === index);
 }
 
-// Release notes open with a risk warning (e.g. "**使用本工具存在封号风险…**") before
-// the first heading; Simplified Chinese visitors must confirm it before downloading.
+// ok-ww puts its download warning before the first release heading.
 function extractReleaseWarning(body = '') {
   const intro = body.split(/^\s*#{1,6}\s/m)[0];
   return intro.split(/\r?\n/)
@@ -1207,18 +1206,19 @@ function landingPage(project, locale, meta, faq = null) {
     return `<a class="download-source" target="_blank" rel="noopener" href="${escapeHtml(source.url)}" data-download-source="github"><span class="download-source-icon">${githubIcon(project, currentUrl)}</span><span class="download-source-text"><strong>${source.label}</strong><small>${escapeHtml(detail)}</small></span><span class="download-source-action" aria-hidden="true">↓</span></a>`;
   }).join('');
   const mirrorSources = (meta.mirrors || []).map(link => `<a class="download-source" target="_blank" rel="noopener" href="${escapeHtml(link.url)}" data-download-source="mirror"><span class="download-source-icon mirror" aria-hidden="true">${escapeHtml([...link.label][0] || '↓')}</span><span class="download-source-text"><strong>${escapeHtml(link.label)}</strong><small>国内镜像 · 在新页面打开</small></span><span class="download-source-action" aria-hidden="true">↗</span></a>`).join('');
-  // When the release carries a risk warning, the dialog opens on a confirmation
-  // step and only reveals the download sources after the visitor accepts it.
-  const releaseWarning = meta.releaseWarning || project.fallbackMetadata?.releaseWarning || '';
-  const warningStep = releaseWarning ? `<div class="download-warning" data-download-warning role="alert">
+  // Only ok-ww asks for confirmation before showing download sources.
+  const releaseWarning = project.id === 'ok-ww'
+    ? meta.releaseWarning || project.fallbackMetadata?.releaseWarning || ''
+    : '';
+  const warningStep = releaseWarning ? `
+      <div class="download-warning" data-download-warning role="alert">
         <div class="download-warning-body"><span class="download-warning-icon" aria-hidden="true">!</span><p>${releaseWarning.split('\n').map(escapeHtml).join('<br>')}</p></div>
         <div class="download-warning-actions"><button class="button" type="button" data-download-chooser-close>取消</button><button class="button primary" type="button" data-download-warning-confirm>我已了解风险，继续下载</button></div>
       </div>` : '';
   const sourceChooser = `<div class="download-chooser" data-download-chooser data-download-guide="${escapeHtml(t.downloadGuide)}"${releaseWarning ? ` data-download-warning-text="${escapeHtml(releaseWarning)}"` : ''}>
     <button class="button primary download-open" type="button" data-download-chooser-open aria-haspopup="dialog">${t.download}<strong>${escapeHtml(meta.release)}</strong><span aria-hidden="true">↓</span></button>
     <dialog class="download-dialog" aria-labelledby="download-dialog-title-${project.id}">
-      <div class="download-dialog-head"><div><h2 id="download-dialog-title-${project.id}" data-sources-title="选择下载渠道">${releaseWarning ? '下载前请确认' : '选择下载渠道'}</h2><p>${escapeHtml(project.name)} <strong>${escapeHtml(meta.release)}</strong> · 各渠道内容相同，选择访问最快的即可</p></div><button class="download-dialog-close" type="button" data-download-chooser-close aria-label="关闭">×</button></div>
-      ${warningStep}
+      <div class="download-dialog-head"><div><h2 id="download-dialog-title-${project.id}" data-sources-title="选择下载渠道">${releaseWarning ? '下载前请确认' : '选择下载渠道'}</h2><p>${escapeHtml(project.name)} <strong>${escapeHtml(meta.release)}</strong> · 各渠道内容相同，选择访问最快的即可</p></div><button class="download-dialog-close" type="button" data-download-chooser-close aria-label="关闭">×</button></div>${warningStep}
       <div class="download-sources" data-download-sources${releaseWarning ? ' hidden' : ''}>
       ${mirrorSources ? `<div class="download-source-group"><h3>国内镜像</h3>${mirrorSources}</div>` : ''}
       <div class="download-source-group"><h3>GitHub 直接下载</h3>${githubSources}</div>

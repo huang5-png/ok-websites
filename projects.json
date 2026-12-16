@@ -235,7 +235,6 @@
         "forks": 0,
         "release": "v0.2.0",
         "releaseUrl": "https://github.com/Els00Qan/ok-sp/releases/tag/v0.2.0",
-        "releaseWarning": "《白银之城》禁止第三方辅助工具和模拟操作，使用可能导致账号受限或封禁。请遵守游戏规则，勿在游戏中使用自动化功能。",
         "releaseAssets": [
           { "name": "ok-sp-win32-Standard-setup-0.2.0-http-update.exe", "browser_download_url": "https://github.com/Els00Qan/ok-sp/releases/download/v0.2.0/ok-sp-win32-Standard-setup-0.2.0-http-update.exe" }
         ],
@@ -274,7 +273,6 @@
         "forks": 2,
         "release": "v1.0.8",
         "releaseUrl": "https://github.com/KaCarl19/ok-kibo/releases/tag/v1.0.8",
-        "releaseWarning": "自动跑图会模拟键鼠，可能违反游戏规则并导致封号。只看地图无需开启跑图。",
         "releaseAssets": [
           { "name": "ok-kibo-win32-China-setup-1.0.8.exe", "browser_download_url": "https://github.com/KaCarl19/ok-kibo/releases/download/v1.0.8/ok-kibo-win32-China-setup-1.0.8.exe" },
           { "name": "ok-kibo-win32-Global-setup-1.0.8.exe", "browser_download_url": "https://github.com/KaCarl19/ok-kibo/releases/download/v1.0.8/ok-kibo-win32-Global-setup-1.0.8.exe" }
