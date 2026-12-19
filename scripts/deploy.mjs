@@ -28,7 +28,8 @@ if (!/^\/[a-zA-Z0-9/_-]+$/.test(config.remotePath) || config.remotePath.split('/
 const release = new Date().toISOString().replace(/[-:.TZ]/g, '').slice(0, 14);
 const temp = await fs.mkdtemp(path.join(os.tmpdir(), 'ok-websites-'));
 const archive = path.join(temp, 'site.tar.gz');
-await exec('tar', ['-czf', archive, '-C', path.join(root, 'static'), '.']);
+// Name the archive relative to its folder: GNU tar reads "C:\..." as a remote host:path.
+await exec('tar', ['-czf', path.basename(archive), '-C', path.join(root, 'static'), '.'], { cwd: temp });
 
 const fingerprint = raw => `SHA256:${crypto.createHash('sha256').update(raw).digest('base64').replace(/=+$/, '')}`;
 const connection = new Client();
