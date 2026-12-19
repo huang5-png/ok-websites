@@ -442,6 +442,7 @@
       { "type": "qq", "label": "QQ 1105569444", "url": "https://qm.qq.com/q/bIiSLoUTVS" },
       { "type": "qq-channel", "label": "QQ 频道", "url": "https://pd.qq.com/s/djmm6l44y" },
       { "type": "discord", "label": "Discord", "url": "https://discord.gg/vVyCatEBgA" }
-    ] }
+    ] },
+    {"name":"ok-yrzx","gameName":{"zh-CN":"异人之下","zh-TW":"異人之下","en":"Under One Person"},"description":{"zh-CN":"《异人之下》日常自动化：WGC/OCR识别、修身/研武之路、自动编队战斗、活跃度与赛季通行证领奖（非官方社区项目）","zh-TW":"《異人之下》日常自動化：WGC/OCR識別、修身/研武之路、自動編隊戰鬥、活躍度與賽季通行證領獎（非官方社群專案）","en":"Unofficial community automation for Under One Person PC: WGC/OCR, cultivation and training dungeons, auto combat, daily rewards and season pass."},"url":"https://github.com/huang5-png/ok-yrzx","github":"huang5-png/ok-yrzx","status":"community"}
   ]
 }
