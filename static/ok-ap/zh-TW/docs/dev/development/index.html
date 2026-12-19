@@ -7,7 +7,7 @@
   <meta property="og:image" content="https://ok-script.com/assets/social/ok-ap.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="320"><meta property="og:image:height" content="320"><meta property="og:image:alt" content="ok-ap">
   <meta property="og:image" content="https://ok-script.com/assets/social/ok-ap-zh-tw.png"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="ok-ap — 藍色星原：旅謠 · 視覺自動化 · Windows">
   <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="開發指南 · 开发 · ok-ap · 繁體中文"><meta name="twitter:description" content="本專案基於 ok-script。應用配置集中在 src/config.py ，任務與 Tab 均在此註冊。 Python 模組 — ok-ap 繁體中文文件"><meta name="twitter:image" content="https://ok-script.com/assets/social/ok-ap-zh-tw.png"><meta name="twitter:image:alt" content="ok-ap — 藍色星原：旅謠 · 視覺自動化 · Windows">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"開發指南 · 开发 · ok-ap · 繁體中文","description":"本專案基於 ok-script。應用配置集中在 src/config.py ，任務與 Tab 均在此註冊。 Python 模組 — ok-ap 繁體中文文件","url":"https://ok-script.com/ok-ap/zh-TW/docs/dev/development/","inLanguage":"zh-TW","dateModified":"2026-12-13T17:18:59+08:00","image":"https://ok-script.com/assets/social/ok-ap-zh-tw.png","author":{"@type":"Organization","name":"ok-ap","url":"https://github.com/longer-sausage/ok-ap"},"isPartOf":{"@type":"WebSite","name":"OK Automation","url":"https://ok-script.com"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ok-ap","item":"https://ok-script.com/ok-ap/zh-TW/"},{"@type":"ListItem","position":2,"name":"文件","item":"https://ok-script.com/ok-ap/zh-TW/docs/"},{"@type":"ListItem","position":3,"name":"開發指南","item":"https://ok-script.com/ok-ap/zh-TW/docs/dev/development/"}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"開發指南 · 开发 · ok-ap · 繁體中文","description":"本專案基於 ok-script。應用配置集中在 src/config.py ，任務與 Tab 均在此註冊。 Python 模組 — ok-ap 繁體中文文件","url":"https://ok-script.com/ok-ap/zh-TW/docs/dev/development/","inLanguage":"zh-TW","dateModified":"2026-12-18T17:13:43+08:00","image":"https://ok-script.com/assets/social/ok-ap-zh-tw.png","author":{"@type":"Organization","name":"ok-ap","url":"https://github.com/longer-sausage/ok-ap"},"isPartOf":{"@type":"WebSite","name":"OK Automation","url":"https://ok-script.com"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ok-ap","item":"https://ok-script.com/ok-ap/zh-TW/"},{"@type":"ListItem","position":2,"name":"文件","item":"https://ok-script.com/ok-ap/zh-TW/docs/"},{"@type":"ListItem","position":3,"name":"開發指南","item":"https://ok-script.com/ok-ap/zh-TW/docs/dev/development/"}]}]}</script>
 
   <link rel="icon" href="../../../../../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../../../../assets/site.css?v=df803d22ad">
   <script>try{document.documentElement.dataset.theme=localStorage.getItem('ok-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')}catch(e){}</script>
@@ -30,12 +30,12 @@
       <button class="icon-button" type="button" data-theme-toggle aria-label="切換明暗模式" title="切換明暗模式">◐</button>
       <button class="icon-button menu-button" type="button" data-menu aria-label="開啟選單" aria-expanded="false">☰</button>
     </div>
-  </nav></header><main id="main" class="docs-layout"><aside class="docs-sidebar"><h2>文件目錄</h2><nav class="docs-nav" aria-label="文件目錄"><a href="../../">專案首頁</a><a href="../../workshop/">創意工坊</a><a href="../quickstart/">快速上手</a><a href="./" class="active" aria-current="page">開發指南</a><a href="../action_lifecycle/">Action 生命週期</a><a href="../jenga_judgment/">祖贊卡之梯判定分析</a></nav></aside><article class="docs-main"><div class="breadcrumb"><a href="../../../">ok-ap</a><span>/</span><span>文件</span></div><div class="markdown-body"><h1 id="開發指南-development">開發指南（DEVELOPMENT）</h1>
+  </nav></header><main id="main" class="docs-layout"><aside class="docs-sidebar"><h2>文件目錄</h2><nav class="docs-nav" aria-label="文件目錄"><a href="../../">專案首頁</a><a href="../../workshop/">創意工坊</a><a href="../quickstart/">快速上手</a><a href="./" class="active" aria-current="page">開發指南</a><a href="../super_queue/">超級佇列</a><a href="../screen_loops/">截圖狀態迴圈</a><a href="../jenga_judgment/">祖贊卡之梯判定分析</a></nav></aside><article class="docs-main"><div class="breadcrumb"><a href="../../../">ok-ap</a><span>/</span><span>文件</span></div><div class="markdown-body"><h1 id="開發指南-development">開發指南（DEVELOPMENT）</h1>
 <h2 id="架構">架構</h2>
 <p>本專案基於 <a href="https://github.com/ok-oldking/ok-script">ok-script</a>。應用配置集中在 <code>src/config.py</code>，任務與 Tab 均在此註冊。</p>
 <p>Python 模組檔案統一用 <code>snake_case.py</code>，<code>tests/</code> 中的測試檔案用 <code>test_*.py</code>；
 類名保持 <code>PascalCase</code>。</p>
-<p><strong>框架版本鎖定 <code>ok-script==3.0.23</code></strong>（<code>pyproject.toml</code> + <code>uv.lock</code> 為唯一來源）。</p>
+<p><strong>框架版本鎖定 <code>ok-script==3.0.27</code></strong>（<code>pyproject.toml</code> + <code>uv.lock</code> 為唯一來源）。</p>
 <h3 id="目錄職責">目錄職責</h3>
 <table>
 <thead>
@@ -46,11 +46,15 @@
 </thead>
 <tbody><tr>
 <td><code>main.py</code> / <code>main_debug.py</code></td>
-<td>正式和除錯入口。框架通過 <code>src/globals.py</code> 的 <code>my_app</code> 鉤子安裝專案補丁，CLI 共用此入口</td>
+<td>正式和除錯入口。框架通過 <code>src/globals.py</code> 的 <code>my_app</code> 鉤子安裝其餘啟動補丁，CLI 共用此入口</td>
 </tr>
 <tr>
 <td><code>src/config.py</code></td>
-<td>ok-script 應用配置：視窗、OCR、模板匹配、任務與 Tab 註冊</td>
+<td>在框架初始化前安裝視窗捕獲和時間戳補丁，配置視窗、OCR、模板匹配、任務與 Tab</td>
+</tr>
+<tr>
+<td><code>cloud/browser.py</code></td>
+<td>雲遊戲專用瀏覽器會話，預設使用 Edge，支援指定 Chromium 核心瀏覽器。複用框架 WebRTC 取幀，在瀏覽器事件迴圈內啟動和關閉專案的 Playwright 驅動</td>
 </tr>
 <tr>
 <td><code>src/core/base_game_task.py</code></td>
@@ -58,7 +62,7 @@
 </tr>
 <tr>
 <td><code>src/core/base_mixin/runtime_mixin.py</code></td>
-<td>通用能力庫：解析度對映、點選驗證、YOLO 檢測、畫面穩定判定、鍵鼠</td>
+<td>通用能力庫，負責解析度對映、單幀識別、識別器繫結和鍵鼠輸入</td>
 </tr>
 <tr>
 <td><code>src/core/base_mixin/map_mixin.py</code></td>
@@ -66,11 +70,11 @@
 </tr>
 <tr>
 <td><code>src/core/base_mixin/framework_override_mixin.py</code></td>
-<td>用&quot;同名覆寫 + <code>super()</code>&quot;擴充套件框架方法（不復制框架程式碼）</td>
+<td>用同名覆寫擴充套件框架方法，複用 <code>super()</code> 做模板和座標分派。鍵鼠輸入透傳裝置拒絕訊號，保留校驗、除錯框和場景快取重置</td>
 </tr>
 <tr>
 <td><code>src/core/detector/</code></td>
-<td><strong>識別層</strong>：把四類識別源（模板 / YOLO / OCR / 按鈕）歸一成統一判據 <code>Hit</code> / <code>Detector</code>，供 Action 生命週期編排使用</td>
+<td><strong>識別層</strong>：把四類識別源（模板 / YOLO / OCR / 按鈕）歸一成統一判據 <code>Hit</code> / <code>Detector</code>，供截圖狀態迴圈逐幀呼叫</td>
 </tr>
 <tr>
 <td><code>src/core/config_migration.py</code></td>
@@ -81,12 +85,20 @@
 <td>定位遊戲視窗，手動截圖前後核對捕獲目標，僅在子會話內處理截圖焦點</td>
 </tr>
 <tr>
+<td><code>src/core/gathering.py</code></td>
+<td>自動收集和路線收集共用的 F 提示定位、選中行圖示與名稱檢查</td>
+</tr>
+<tr>
 <td><code>src/core/user_data.py</code></td>
 <td>角色模板、戰鬥方案、路線及其排程配置、路線方案、賬號覆蓋、按鍵對映和日常彙總的持久化路徑</td>
 </tr>
 <tr>
 <td><code>src/core/local_meta.py</code></td>
 <td>路線與戰鬥方案共用的靜態名稱讀取、臨時 Python 包載入和清理</td>
+</tr>
+<tr>
+<td><code>src/account/</code></td>
+<td><code>store.py</code> 管理賬號登錄檔與配置覆蓋，<code>context.py</code> 生成賬號快照，<code>override_mixin.py</code> 將快照繫結到當前執行的任務，<code>login.py</code> 負責遊戲登入頁的賬號切換和核對</td>
 </tr>
 <tr>
 <td><code>src/char/</code></td>
@@ -133,12 +145,20 @@
 <td>一次性任務</td>
 </tr>
 <tr>
-<td><code>src/tasks/home_orders/</code></td>
-<td>家園訂單看板、材料來源和製作佇列的識別與導航，整單材料預留和多建築排產</td>
+<td><code>src/home/</code></td>
+<td><a href="https://github.com/longer-sausage/ok-ap/blob/a99b7000f4887d6b6a3eaef1130757a243e2be7c/docs/dev/home_refactor.md">家園操作與排程</a>。收菜、孵化、背包、建築導航、生產面板、庫存快照、物品規劃、批次排程、裝備鍛造和共用 OCR。每次執行由宿主任務提供取幀、輸入和活躍時間</td>
+</tr>
+<tr>
+<td><code>src/home/orders/</code></td>
+<td>訂單看板識別、需求讀取和交單確認</td>
+</tr>
+<tr>
+<td><code>src/super_queue/</code></td>
+<td><a href="../super_queue/">超級佇列</a>的方案、日曆、定時與冷卻記錄和本次執行的排程狀態。遊戲呼叫與任務配置隔離放在 <code>src/tasks/</code></td>
 </tr>
 <tr>
 <td><code>src/route/</code></td>
-<td>路線與執行方案儲存、分段錄製、導航回放、每條路線的配置載入與排程器（含刷閃）</td>
+<td>路線與執行方案儲存、分段錄製、導航回放、每條路線的配置載入與排程器（刷閃、收集）</td>
 </tr>
 <tr>
 <td><code>src/patrol/</code></td>
@@ -157,16 +177,16 @@
 <td>多步驟任務的編排（四態統計、失敗標記、分賬號輪次、彙總報告）</td>
 </tr>
 <tr>
-<td><code>src/tasks/account/</code></td>
-<td>賬號作用域配置儲存</td>
+<td><code>src/tasks/account_session.py</code></td>
+<td>解析家園終端賬號歸屬，切號前檢查家園請求並標記庫存過期</td>
 </tr>
 <tr>
 <td><code>src/gui/</code></td>
-<td>按鍵對映設定、賬號配置、角色管理、戰鬥方案、路線管理和創意工坊頁。工坊的網路請求、打包和安裝由後臺執行緒處理，介面執行緒更新控制元件</td>
+<td>按鍵對映設定、賬號配置、角色管理、戰鬥方案、家園終端、路線管理和創意工坊頁。工坊的網路請求、打包和安裝由後臺執行緒處理，介面執行緒更新控制元件</td>
 </tr>
 <tr>
 <td><code>src/workshop/</code></td>
-<td><a href="../../workshop/">創意工坊</a>的包校驗、地圖預覽、HTTP 客戶端與釋出簽名驗證、安裝事務、回退和執行時信任記錄</td>
+<td><a href="../../workshop/">創意工坊</a>的包校驗、地圖預覽、HTTP 客戶端與釋出簽名驗證、安裝事務、回退、撤銷檢查和執行時快照</td>
 </tr>
 <tr>
 <td><code>src/patches/</code></td>
@@ -175,6 +195,50 @@
 <tr>
 <td><code>src/data/feature_list.py</code></td>
 <td>模板名列舉（<strong>由標註自動生成</strong>，程式碼裡不要寫裸字串模板名）</td>
+</tr>
+<tr>
+<td><code>src/data/home_buildings.py</code></td>
+<td>家園建築列舉、遊戲 ID、模板索引和礦場預覽圖</td>
+</tr>
+<tr>
+<td><code>src/data/home_recipe_ids.py</code></td>
+<td>提取工具和配方索引共用的配置鍵與遊戲 ID</td>
+</tr>
+<tr>
+<td><code>src/data/home_recipes.py</code></td>
+<td>家園配方、原料、產物與基礎生產時間的模型，完整配方表和按建築索引的已適配配方</td>
+</tr>
+<tr>
+<td><code>src/data/home_orders.py</code></td>
+<td>背包物品、訂單需求、按產物和建築查詢的配方索引</td>
+</tr>
+<tr>
+<td><code>src/data/home_forging.py</code></td>
+<td>鍛造鋪 132 件目標裝備與候選配方優先順序模型、部位/套裝/品質三級級聯選項、左對齊難度槽位和原料槽重排</td>
+</tr>
+<tr>
+<td><code>src/image/home_buildings.py</code></td>
+<td>建築模板編解碼、管理列表和詳情頁的單幀識別、翻頁遮擋檢查</td>
+</tr>
+<tr>
+<td><code>src/image/home_items.py</code></td>
+<td>家園物品紋理快取、圖示匹配、礦場預覽圖和畫面縮放</td>
+</tr>
+<tr>
+<td><code>src/image/home_recipes.py</code></td>
+<td>生產卡片、已選產物、同圖配方的原料、選料彈窗和缺料紅字的單幀識別</td>
+</tr>
+<tr>
+<td><code>src/image/home_forge.py</code></td>
+<td>鍛造鋪套裝豎卡、左對齊難度膠囊、4 格原料與紅字及數量控制元件防呆的單幀識別</td>
+</tr>
+<tr>
+<td><code>src/image/home_inventory.py</code>、<code>src/image/home_order_board.py</code></td>
+<td>背包常規分類與裝備 5 部位子頁籤、單目標裝備雙掩碼匹配與重疊行去重、訂單行與卡片的單幀識別</td>
+</tr>
+<tr>
+<td><code>src/image/home_hatch.py</code></td>
+<td>孵化樁的蛋格位置、特殊標誌、佔用與選中狀態、捲軸和星結卡用量區域</td>
 </tr>
 <tr>
 <td><code>src/data/lang/</code></td>
@@ -187,6 +251,22 @@
 <tr>
 <td><code>assets/templates/</code></td>
 <td>隨應用釋出的拆分模板，每個 PNG 儲存一個標註區域</td>
+</tr>
+<tr>
+<td><code>assets/home/items/</code></td>
+<td>家園物品的無損 WebP 圖示，供配方、礦場預覽、背包和訂單共用</td>
+</tr>
+<tr>
+<td><code>assets/home/recipes/</code></td>
+<td>完整配方表（含基礎生產時間）</td>
+</tr>
+<tr>
+<td><code>assets/home/buildings/</code></td>
+<td>建築表和預計算二進位制模板</td>
+</tr>
+<tr>
+<td><code>assets/home/orders/</code></td>
+<td>訂單需求和背包物品索引</td>
 </tr>
 <tr>
 <td><code>assets/map/</code></td>
@@ -206,7 +286,19 @@
 </tr>
 <tr>
 <td><code>scripts/</code> <code>tools/</code></td>
-<td>語言同步、PO 修復、lang 型別樁生成、大地圖與傳送點提取（<code>tools/extract_maps.py</code>）等工具</td>
+<td>語言同步、PO 修復、lang 型別樁生成、更新 CDN 下載、地圖和家園資產提取等工具</td>
+</tr>
+<tr>
+<td><code>tools/extract_home.py</code></td>
+<td>家園資產統一入口，選擇區服、版本和輸出目錄，一次更新全部家園資產</td>
+</tr>
+<tr>
+<td><code>tools/home/</code></td>
+<td>家園表解析、建築和配方關聯、訂單和背包索引、紋理匯出與檔案釋出</td>
+</tr>
+<tr>
+<td><code>tools/sync_game_text.py</code></td>
+<td>按遊戲 ID 核對國服、日服和臺服文本，更新 gettext、地圖名稱和 OCR 迴歸樣本</td>
 </tr>
 <tr>
 <td><code>tests/</code></td>
@@ -216,7 +308,7 @@
 <h2 id="頁面導航與載入">頁面導航與載入</h2>
 <p>指令碼拉起遊戲後會先校驗首幀和解析度，再等待 <code>page_login</code>。
 <code>src/patches/start_login_page_patch.py</code> 在等待期間檢查資源更新彈窗。只有確認按鈕和
-彈窗正文同時匹配才點選。遊戲已經開啟時，也會檢查裝置校驗的首幀是否有此彈窗。
+下載資源或因更新重啟遊戲的正文同時匹配才點選。遊戲已經開啟時，也會檢查裝置校驗的首幀是否有此彈窗。
 確認後持續等待登入頁出現，下載和校驗不佔用任務導航時間，使用者可以隨時取消啟動。
 同一彈窗仍在時，至少間隔 5 秒才重試確認。</p>
 <p>本機啟動檢查、後臺識別和手動截圖都允許視窗被遮擋，不會為了截圖啟用或恢復遊戲。請保持視窗未最小化。
@@ -227,7 +319,8 @@
 拖拽使用左鍵並移動系統游標。失焦時中斷後續拖拽，仍允許釋放已經按下的鍵和滑鼠按鈕。
 路線、音遊等呼叫 <code>send_key_down(..., activate=False)</code> 或被動轉向時
 只核對焦點，失焦返回 <code>False</code>。
-輸入恢復最小化視窗時會關閉該視窗原有的 WGC 會話，下次取幀重新建立。框架仍可能因最小化暫停任務。</p>
+輸入恢復最小化視窗時會重建該視窗的 WGC 會話。僅關閉舊會話會導致執行器的
+<code>connected()</code> 檢查失敗，無法繼續取幀。框架仍可能因最小化暫停任務。</p>
 <p>本機僅提供 <code>WGC</code> 和 <code>BitBlt_RenderFull</code>，預設優先 WGC。<code>src/config.py</code> 在框架篩選後端前安裝
 <code>src/patches/window_capture_patch.py</code>，升級 ok-script 時需複核兩個入口。</p>
 <ul>
@@ -243,8 +336,12 @@
 普通許可權下 WGC 也能取幀，RenderFull 對本次執行的遊戲返回錯誤 5，程式拒絕該幀。</p>
 <p>首次進入主介面時，導航等待主介面連續可見 1.5 秒，避免在每日登入彈窗出現前提前操作。
 兩次取幀間隔達到 1.5 秒時重新計時，防止漏掉兩幀之間的彈窗。
-小月卡通過卡框頂部的寶石識別。識別後點擊底部一次，等待“獲得”彈窗出現再關閉。
+小月卡通過卡框頂部的寶石識別。每幀先看“獲得”彈窗，彈窗仍在就重試關閉。僅當小月卡仍可見時才補點卡框底部。
 動畫自行結束時，導航也能直接識別“獲得”彈窗。等待期間沿用導航的總超時。</p>
+<p>“牽絆提升”可能遮住任意頁面。<a href="https://github.com/longer-sausage/ok-ap/blob/a99b7000f4887d6b6a3eaef1130757a243e2be7c/src/image/bond_level_up.py">識別器</a>檢查藍色等級條、
+新舊等級之間的雙箭頭和底部關閉提示的筆畫，不依賴區服文案、角色立繪或“前往檢視”按鈕。
+導航優先處理遮擋，只點底部空白處。新幀仍顯示同類彈窗時至少間隔 0.5 秒重試，
+關閉後重新識別當前頁面。超級佇列也會在<a href="../super_queue/#%E5%A4%B1%E8%B4%A5%E9%87%8D%E8%AF%95%E4%B8%8E%E8%B7%B3%E8%BF%87">成員異常後</a>檢查這種彈窗。</p>
 <p><code>src/patches/task_login_patch.py</code> 在執行器執行一次性任務前重置登入狀態，並按任務的
 <code>should_ensure_main_on_start()</code> 自動執行 <code>ensure_main()</code> 完成登入、領取小月卡並回到主介面。
 多賬戶日常（先在登入頁切號）與僅除錯當前畫面的測試任務可顯式關閉該前置步驟；
@@ -301,6 +398,12 @@ view = self.open_region_map(101000)  # 保持弗利斯城邦的区域地图打�
 <p><code>teleport_to(area_id, waypoint)</code> 接受區域內的傳送點整數 ID 或目錄中的完整名稱，呼叫方可用
 <code>src.data.game_map.map_catalog()[area_id].waypoints</code> 列舉。進入家園經主介面 H 和確認框，家園內的四個目的地通過實體路牌互動。
 普通跨圖傳送經 M、右下角世界地圖、區域入口、目標詳情卡與傳送按鈕。指令碼會在載入後重新測量玩家位置，核對目標場景和出生點。</p>
+<p>傳送迴圈在 65 秒活躍時間內逐幀核對目標。
+只有同一目的地和可用傳送按鈕或路牌仍可見時才重試，
+載入後停止補發，直至主介面連續可見 1 秒。
+期間取幀超時會重置連續計時，路線仍檢查每張有效畫面中的閃游標記。移動時取幀失敗仍會中止導航。
+從地圖返回時通常等待 9 秒。若識別到載入頁，指令碼會繼續等待傳送完成，期間不按 Esc。
+等待到達超時丟擲 <code>MapArrivalTimeout</code>。</p>
 <p>拖圖時，指令碼記錄傳送點到可點選區域的最短距離。
 距離比上次記錄縮短至少 8 畫素（按 1080p 等比換算）時，重新計算 18 秒的等待時間。
 來回拖動或持續丟失地形定位不會延長等待。單次定位最多用 90 秒，暫停時間不計。
@@ -311,12 +414,223 @@ view = self.open_region_map(101000)  # 保持弗利斯城邦的区域地图打�
 <code>MapLocalizationError</code>（可見地形或箭頭不足）。三者均繼承 <code>MapUnavailableError</code>。
 入口缺失、按鈕被遮擋、無法靠近路牌或落點核對失敗時也會丟擲
 <code>MapUnavailableError</code>。</p>
+<h3 id="從更新-cdn-提取地圖和家園資產">從更新 CDN 提取地圖和家園資產</h3>
+<p>地圖和家園資產提取工具共用 <code>tools/game_cdn.py</code> 下載 PC 熱更新資源，由 <code>tools/game_assets.py</code>
+解析清單、配置表和紋理。生成時不需要安裝遊戲，應用執行時只讀倉庫中的生成結果。
+預設使用 <code>RELEASES</code> 中鎖定的國服資源，<code>--server jp</code> 選擇日服，<code>--server tw</code> 選擇臺服。
+地圖和家園每次各從一個區服提取。三個區服分別使用 <code>chs</code>、<code>jp</code>、<code>cht</code> 語言表。
+臺服 PC 的字串池、配置表和紋理清單均鎖定為 <code>3384957</code>，清單字首為 <code>0release</code>。
+同包的 <code>en</code> 表含帶 <code>[AI]</code> 標記的文本，繁中同步只讀取 <code>cht</code>。
+字串池和配置表共用 <code>--version</code>。若同次更新的紋理清單 <code>default_package</code> 單獨編號，
+用 <code>--texture-version</code> 一起指定。試用未鎖定的表版本時，省略紋理號會按表版本查詢紋理，
+缺包時會報錯。工具不會自動追蹤新版本或回退到舊包。</p>
+<p>12 月 17 日的日服客戶端使用表 <code>35107086</code> 和紋理 <code>3510739</code>。
+國服表已更新到 <code>35102511</code>。因國服本次紋理號尚未確認，顯式鎖定國服 <code>3403586</code>。
+家園和地圖引用的 619 個紋理資源在新表中都能按原路徑定位，
+且與新版日服對應資源的 SHA-256 逐項一致。
+此核對只覆蓋專案用到的資源。</p>
+<p>清單按對應的 <code>.hash</code> 校驗，按需下載包含所選資源的 <code>.r</code> 包，核對檔案大小、CRC 和切片。
+快取位於 <code>cache/game_cdn/&lt;区服&gt;/&lt;实际包版本&gt;/&lt;包名&gt;/</code>，可用 <code>--cache</code> 改位置。
+清單缺失或資源校驗持續失敗時，先確認區服和版本。要複查新版本，先用
+<code>--version</code> 和單獨的 <code>--output</code> 目錄試匯出，核對產物後再更新 <code>RELEASES</code> 和迴歸測試。</p>
 <p>在倉庫根目錄執行 <code>uv run --locked python tools/extract_maps.py</code>
-可重新生成地圖資源。<code>--server jp</code> 選擇日服，
+可重新生成地圖資源。
 <code>--area-ids 200000</code> 可只更新指定區域。提取器按瓦片轉換亮度並縮小到最長邊 1536
 畫素，傳送點和投影繼續使用原圖的 8192 或 2048 畫素座標。
 <code>--verify-overlay tmp/map-preview</code> 可生成開發用座標核對圖。
-中、日文區域和點位名稱的 OCR 對照儲存在 <code>assets/lang/map_names.json</code>。</p>
+臺服預設輸出到 <code>&lt;缓存目录&gt;/tw/&lt;表版本&gt;/map/</code>。國服和日服沿用 <code>assets/map/</code>，
+試提取日服地圖時可用 <code>--output tmp/map_jp</code> 保留專案中的簡中名稱。
+簡中、繁中和日文區域及點位名稱的 OCR 對照儲存在 <code>assets/lang/map_names.json</code>。
+更新各服譯名只需<a href="#%E5%90%8C%E6%AD%A5%E6%B8%B8%E6%88%8F%E6%96%87%E6%9C%AC">同步遊戲文本</a>，無需下載紋理。</p>
+<h4 id="家園配方和家園終端">家園配方和家園終端</h4>
+<p>在倉庫根目錄執行以下命令即可更新 <code>assets/home/</code> 下的配方、建築、訂單和物品圖示。
+首次提取時可以從空目錄開始。提交時一起檢查四個子目錄的改動。</p>
+<pre><code class="language-powershell">uv run --locked python tools/extract_home.py
+</code></pre>
+<p>國服預設寫入專案目錄。日服和臺服預設寫入 <code>&lt;缓存目录&gt;/&lt;区服&gt;/&lt;表版本&gt;/home/</code>，保留家園終端用作
+gettext 原文的中文名稱。<code>--output</code> 指定四個子目錄的共同父目錄，<code>--csv</code> 可另存配方清單。
+以下命令演示匯出國服核對資料、試提取日服和臺服資產以及執行迴歸測試。</p>
+<pre><code class="language-powershell">uv run --locked python tools/extract_home.py --output tmp/home_cn --csv tmp/home_recipes.csv
+uv run --locked python tools/extract_home.py --server jp `
+    --version 35107086 --texture-version 3510739 --output tmp/home_jp
+uv run --locked python tools/extract_home.py --server tw
+uv run --locked python tools/extract_maps.py --server tw
+uv run --locked python -m unittest discover -s tests -p &quot;test_extract*.py&quot;
+uv run --locked python -m unittest discover -s tests -p &quot;test_home*.py&quot;
+</code></pre>
+<p>整批更新共用一個 <code>GameResources</code>。訂單直接使用本輪生成的配方，舊索引只用於識別可清理的檔案。
+各模組的分工如下。</p>
+<table>
+<thead>
+<tr>
+<th><code>tools/home/</code> 模組</th>
+<th>職責</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>tables.py</code></td>
+<td>按 ID 索引配置表，解析獎勵、物品、原始圖示路徑和本地化名稱</td>
+</tr>
+<tr>
+<td><code>buildings.py</code></td>
+<td>關聯管理頁建築、工作動畫、礦場預覽和生產組</td>
+</tr>
+<tr>
+<td><code>recipes.py</code></td>
+<td>按生產組生成普通配方、品質分支、鍛造掉落和基礎生產時間，匯出 CSV</td>
+</tr>
+<tr>
+<td><code>orders.py</code></td>
+<td>彙總訂單需求和背包物品</td>
+</tr>
+<tr>
+<td><code>textures.py</code></td>
+<td>去重並匯出物品圖示，檢查圖集尺寸和每幀透明通道，編譯建築模板並回讀驗證</td>
+</tr>
+<tr>
+<td><code>output.py</code></td>
+<td>追蹤各索引引用的檔案，釋出已校驗的產物，清理失效引用，寫入失敗時回滾</td>
+</tr>
+</tbody></table>
+<p>所有圖示和模板在臨時目錄中生成並通過解碼校驗後，才會替換內容有變化的檔案。
+僅清理舊錶引用且已無任何表使用的資源。</p>
+<ul>
+<li><code>items/</code> 按原始紋理名存放家園物品圖示，同一紋理只匯出一份。
+配方和背包的 <code>icon</code>、礦場的 <code>preview_icon</code> 都只儲存檔名，
+執行時通過 <code>ITEM_DIR</code> 定位。</li>
+<li><code>buildings/buildings.json</code> 按遊戲 ID 收錄整張 <code>home_building</code> 表，包括沒有生產配方的建築。
+通過 <code>home_building_group.type</code> 關聯 <code>home_building_type</code>，
+僅為 <code>homeManageTab</code> 非零的建築提取圖片。
+<code>buildingPixelIcon</code> 指向靜態圖。<code>frameTexture</code> 通過 <code>frame_texture</code> 取得動畫圖集、列數、行數和有效幀數。
+兩者在記憶體中合成 <code>buildings/templates/&lt;摘要&gt;.bin</code>，建築表的 <code>template</code> 和 <code>animation_frames</code>
+分別記錄模板檔名和有效動畫幀數。共用外觀的建築只生成一份模板。
+生產建築另存生產型別、生產組、卡片佈局和分類頁籤。
+採集建築從 <code>home_building_homecollection</code> 讀取採集方案。若建築貼圖重複，
+再按 <code>home_building_collectionplan.products</code> 的第一項查 <code>products_collection.dropShow</code>，
+將對應物品的圖示檔名寫入 <code>preview_icon</code>。</li>
+<li><code>recipes/recipes.json</code> 中的 <code>recipes</code> 由遊戲的 <code>products</code> 表生成。
+<code>RECIPE_IDS</code> 中的配方圖示和礦場預覽圖去重後匯出到 <code>items/</code>。
+同一 <code>products_multi_quality</code> 組按最小生產 ID 合併，
+<code>outputs</code> 保留每條原始 <code>product_id</code>、品質、物品型別、ID、名稱和數量。
+無產出的佔位行單列在 <code>skipped_empty_product_rows</code>。</li>
+<li><code>groups</code> 通過 <code>home_building_production.groupId</code> 關聯 <code>home_building</code>，一條配方可以有多棟建築。
+<code>portable</code> 對應 <code>isQuickProduct</code>。組 0 沒有可確認的生產建築，保留空列表。</li>
+<li><code>ingredients</code> 中每項都是一項需求。單一原料直接記錄數量，<code>options</code> 表示可選原料，
+分別來自 <code>products_material_group</code> 和 <code>food_material_group</code>。料理另存原料品質和
+<code>affects_quality</code>，區分是否參與成品品質計算。</li>
+<li><code>forging_recipes</code> 來自遊戲的 <code>accessory_product</code> 表，儲存鍛造鋪套裝卡面 <code>icon</code>，
+併為 <code>ingredients</code>（常規材料與元素微粒）、<code>targeting_cost</code>（定向材料，如織造圖譜）和
+<code>possible_outputs</code>（展開巢狀掉落表所得裝備，含部位 <code>slot</code>、品質 <code>rarity</code>、
+套裝 <code>set_id</code>/<code>set_name</code> 與萬分比掉率 <code>weight_bps</code>）分別匯出物品 <code>icon</code> 到 <code>items/</code>。
+兩類配方均以 <code>seconds</code> 記錄單次基礎生產秒數
+（<code>accessory_product</code> 的分鐘耗時換算為秒）。<code>batch_limit</code> 記錄單次生產上限（<code>numberLimit</code>），
+<code>satiety_cost</code> 記錄飽腹值消耗（<code>satietyScore</code>）。同組各品質的這三項數值必須一致。</li>
+</ul>
+<p>普通配方按 <code>recipe_id</code> 查詢 <code>RECIPES_BY_ID</code>，鍛造配方單獨查詢 <code>FORGING_RECIPES_BY_ID</code>。
+兩個來源表各自編號。物品用 <code>(item_type, item_id)</code> 唯一標識，不同配方可以產出同一物品。</p>
+<ul>
+<li><code>HomeRecipe</code> 表示一張配方卡，包含生產建築、分類頁籤、原料需求和可能的品質版本。</li>
+<li><code>ingredients</code> 中的每個 <code>IngredientSlot</code> 都必須滿足。固定原料也表示為只有一個選項的槽位。
+每個選項是一個 <code>Ingredient</code>，保留所需物品、數量和品質。</li>
+<li><code>products</code> 中的每個 <code>Product</code> 表示一種產物，保留產量、品質和來源行 <code>product_id</code>。
+同一卡片的多個品質對應不同結果，不能把各品質的數量相加。
+例如金麥麵粉的配方 ID 是 400101。
+優質金麥麵粉的生產行 ID 是 400102，物品 ID 是 1400102。
+磨坊每次產出 1 份，金麥麵包的一組原料需要 6 份麵粉。</li>
+<li><code>ForgingRecipe</code> 儲存套裝卡面 <code>icon</code>，<code>possible_products</code> 只記錄可能掉落的裝備。
+定向鍛造的 <code>targeting_cost</code> 和日常鍛造所需的 <code>ingredients</code> 分開計算；
+載入時兩張配方表共用 <code>(item_type, item_id)</code> 單例，原料、元素微粒、定向材料與掉落裝備的
+<code>Item.icon</code> 均可直接讀取。<code>FORGING_RECIPES_BY_ID</code> 不進入 <code>RECIPES_BY_BUILDING</code>
+與家園終端的 <code>ITEM_RECIPES</code>。</li>
+</ul>
+<p>程式碼中統一用 <code>HomeBuilding</code> 指代已知家園建築。<code>HomeBuilding.from_id(20231)</code> 和
+<code>HomeBuilding(&quot;workshop&quot;)</code> 都返回 <code>HomeBuilding.WORKSHOP</code>。介面顯示名取自
+<code>display_name</code>，交給 gettext 翻譯。引用建築的配置只寫入 <code>.value</code>，它是列舉成員名的小寫形式。
+不要隨意重新命名已有成員。</p>
+<h5>家園訂單和背包</h5>
+<ul>
+<li><code>orders/orders.json</code> 從 <code>home_exchange_order</code>、<code>home_exchange_item</code>、
+<code>common_item</code> 以及本輪普通與鍛造配方生成，一併收錄鍛造原料與定向材料等可入包常規物品
+（如織造圖譜），保留訂單等級與需求、背包物品 ID、分類、星級、品質和圖示。
+背包物品複用同版本配方、鍛造和礦場預覽圖示，其餘物品圖示補充到 <code>items/</code>。
+更新資料時執行家園訂單迴歸，檢查所有中高階需求的產物和圖示。</li>
+<li>一次性任務和家園終端的「更新背包庫存」共用 <code>HomeInventoryTask</code>，一鍵收集後掃描背包，核對入包量、應用補貨規則並繼續製作。</li>
+<li><code>HomeInventory(task).scan()</code> 從選單開啟背包，返回以常規物品 ID 為鍵的 <code>Counter</code>，不會訪問「裝備」分類。
+未持有的物品查得 0。預設掃描配方、訂單、家園出售涉及的可入包物品，以及材料和食材分類（含種子）。
+傳入 ID 集合時只訪問相關分類，只對命中格子的數量做批次識別。
+滾動重疊按 ID 去重，同圖的作物和食材按星級或品質條區分，兩個相同圖示的羅盤通過詳情標題區分。</li>
+<li><code>HomeInventory(task).count_equipment(target)</code> 獨立進入背包「裝備」分類，
+僅開啟目標裝備所屬的單個部位子頁籤（武器、上裝、下裝、頭飾、手飾，無「全部」子頁籤），
+用 <code>94×94</code> 雙掩碼匹配目標圖示，低置信度命中還要與同部位其他圖示比對，並按相鄰頁網格區域性塊最大差跳過滾動重疊行，
+統計不可堆疊的同名裝備總件數。</li>
+<li>看板每行最多四張。首次檢視缺料的中高階訂單時，按等級、數量和圖示確定所需物品。普通訂單隻檢查可提交狀態。交單後先確認總數減少，再繼續下一單。</li>
+<li><code>HomeOrderTask</code> 開始時呼叫 <code>claim_home(task)</code>。<code>BoardScan</code> 只返回缺料訂單和提交數。需要補產、處理待辦或檢查補貨規則時，共用這次收集並掃描一次背包。按能完成的整單預留已有物品，向家園終端請求淨缺口。回看板時複核提交按鈕，達到計劃單數即停。</li>
+<li><code>TerminalState.snapshot</code> 只接收完整背包掃描結果。物品變化取相鄰快照的有符號差值。預留、點選開工、讀到完成槽位和交單均不改寫庫存。交單使快照過期，下一次需要使用時再更新。元素微粒屬於貨幣，在元素石爐選料頁單獨核對。</li>
+</ul>
+<h5>家園建築識別與生產</h5>
+<p>遊戲新增建築時，在 <code>src/data/home_buildings.py</code> 補充對應遊戲 ID 並重新提取資源。
+提取工具把靜態圖和每個有效動畫幀縮放到 62×56，逐畫素儲存三個 BGR 通道的總和（uint16）
+及穩定性權重（float32），用 zlib 壓縮。權重取決於各幀中的不透明程度和顏色變化，火花等動態區域的權重較低。
+模板頭按小端序記錄版本 <code>HBT1</code>、寬高、含靜態圖的樣本數和源素材摘要。
+摘要取版本、幀尺寸及各幀 BGRA 畫素的 SHA-256 前 16 位元組。改變預處理演算法或檔案佈局時，
+同步更新 <code>src/image/home_buildings.py</code> 的 <code>_VERSION</code> 並重新提取。
+執行時按模板載入一次，校驗檔案頭、解壓長度和數值範圍，恢復平均顏色並快取用於匹配的輪廓和權重。</p>
+<p>二進位制模板無法還原動畫。逐幀迴歸直接從 <code>cache/game_cdn/</code> 讀取國服資源包，只在記憶體中解碼。
+測試期間不會下載資源。缺少快取時，依賴原始幀的用例會跳過，先執行上面的國服提取命令即可補齊。
+實機截圖、遮擋物干擾和模板完整性測試始終使用倉庫中的資源。</p>
+<p>家園的 <code>Page</code> 導航只保留家園主頁和訂單。
+領取已孵化的奇波、自動孵蛋、家園訂單、家園終端和裝備製作
+都通過 <code>BuildingNavigator</code> 進入建築管理。
+已在列表時直接掃描。仍在家園主頁就重試管理入口，仍在生產詳情就重試返回。
+詳情面板尚未完全消失時，列表頁籤可能已經出現。等卡片間的紙面露出後再識別和點選。
+列表按列定位，根據可見區域核對區域性明暗和顏色，避免奇波和收穫圖示主導結果。
+普通生產、裝備製作和採集的詳情頁分別有自己的建築位置。
+手動請求、自動補貨和訂單共用 <code>ProductionPanel.start_batch()</code> 核驗配方、選料、數量和新增槽位。
+點選前持久化待核對數量，確認後標記為製作中。批次入包前不重複開工。
+同一輪能並行的槽位統一收集和掃描。詳見<a href="https://github.com/longer-sausage/ok-ap/blob/a99b7000f4887d6b6a3eaef1130757a243e2be7c/docs/dev/home_refactor.md">家園操作與排程</a>。</p>
+<p>生產任務在同一幀核對建築和佇列。工作臺與防具臺共用貼圖，詳情頁按生產型別區分佈局。
+風銅、閃錫、鏡鐵、空鐵礦場也共用貼圖，列表只能定位候選格，詳情頁還要核對採集清單的首項。
+收穫圖示有時顯示副產物，無法據此判斷礦種。</p>
+<p>終端「道具」頁指定星級時按常規背包物品 ID 下單。<code>ITEM_RECIPES</code> 關聯可生產的常規物品和配方，不同星級各佔一項。
+<code>TERMINAL_RECIPES</code> 另為多星級配方提供高、低品質優先兩種請求。
+<code>FOOD_PRIORITIES</code> 記錄遊戲選料方向，<code>output_ids</code> 將請求對映到可核銷的實際成品。
+不限星級的請求鍵不進入背包、庫存差值或看板。選料和核銷規則見<a href="https://github.com/longer-sausage/ok-ap/blob/a99b7000f4887d6b6a3eaef1130757a243e2be7c/docs/dev/home_refactor.md#%E9%A3%9F%E7%89%A9%E6%98%9F%E7%BA%A7%E4%B8%8E%E9%80%89%E6%96%99">家園終端</a>。
+<code>CRAFTS_BY_BUILDING</code> 按建築和配方 ID 去重，供生產面板核對候選卡片。
+從 <code>RECIPES_BY_ID</code> 提取配方時請檢查建築對映、頁籤、品質控制元件、每次產量和物品譯名。
+同圖物品需要額外核對星級或原料。鍛造掉落和建築等其他型別不進入 <code>ITEM_RECIPES</code>。</p>
+<p>終端「裝備」頁使用 <code>src/data/home_forging.py</code> 的
+<code>EQUIPMENT_TARGETS_BY_ID</code>、<code>EQUIPMENT_OPTION_GROUPS</code> 與 <code>FORGING_RECIPES</code>
+（不併入 <code>RECIPES_BY_BUILDING</code>，常規 <code>HomeInventory.scan()</code> 也不掃描裝備頁；
+遞迴級聯下拉編輯器 <code>GroupedDropDownEditor</code> 仍保留在
+<code>src/patches/cascade_dropdown_patch.py</code> 供通用多級分組配置使用），
+提供全部 132 件可鍛造裝備的部位與套裝/品質聯動篩選、拼音搜尋和
+新增製作數量 <code>+N</code> 下單。
+點選終端「製作」啟動 <code>HomeProductionTask</code> → <code>TerminalRunner.run()</code> 後，
+若僅存在裝備請求則直接跳過常規五頁籤背包掃描進入裝備鍛造階段
+（超級佇列的 <code>TerminalRunner.advance()</code> 僅處理常規道具波次）。
+<code>ForgeRunner</code>（<code>src/home/forge.py</code>）先呼叫 <code>claim_home</code> 在家園主介面一鍵收取已完成建築產物，
+再呼叫 <code>HomeInventory.count_equipment</code> 盤點背包對應部位子頁籤中的件數，
+鎖定起始基準 <code>baseline</code>。之後按相鄰兩次盤點的正增量累計 <code>done</code>，
+持久化最近一次盤點數 <code>current</code>。
+新增入包量 <code>done</code> 已滿請求數量 <code>quantity</code> 時直接完成並從 <code>equip_requests</code>
+移除（全程不進入建築管理或鍛造鋪）。
+未滿時進入鍛造鋪核驗空閒槽位穩定，按候選配方優先順序
+（掉率降序、元素微粒消耗升序、難度升序）選擇配方。
+<code>ForgePanel</code> 針對鍛造鋪 206 畫素豎卡網格、左對齊難度膠囊、左多選一右固定的 4 格原料槽及數量控制元件防呆
+（攔截未解鎖時的「前往委託」且不消耗定向織造圖譜；配方未解鎖或缺料時自動回退下一候選配方），
+每波按空閒槽位排產後先按半程預計耗時休眠，再在面板只讀觀察槽位完成態
+（適配奇波工作加速，絕不在鍛造鋪內點籃子領獎），
+本波全部就緒後立即退回 <code>page_home</code> 經 <code>claim_home</code> 一鍵收取並回背包對應部位重數，
+通過 <code>on_progress</code> 即時寫回 <code>TerminalStore</code> 的 <code>equip_stock</code> 與 <code>equip_requests</code>，不做獲得彈窗圖示識別。
+第一次收取前將常規庫存標為過期。每批單獨掃描與訂單預留重疊的原料，按當前選料的可支配量限制開工數量。
+點選前先持久化「批次待核對」，確認空槽減少後才改為「製作中」。未確認的批次需在終端人工核對後續跑。</p>
+<p>配方和礦場預覽圖統一為 252×252 RGBA 無損 WebP。提取時啟用 <code>exact=True</code>，
+並用 OpenCV 與源圖逐畫素比對，確保全透明畫素的 RGB 也不會改變。
+識別時按遊戲畫面高度統一縮放。
+1080p 下緊湊卡、寬卡和右側成品圖分別為 78、116 和 144 畫素。
+兩種星律羅盤共用一張圖，工作室中還要核對原料才能確認選擇。
+物品圖和二進位制建築模板由提取工具維護。建築管理入口、頁籤、佇列和領取按鈕等控制元件仍按內建模板流程維護。
+<code>tests/fixtures/home_recipes.json</code> 只記錄原始整屏截圖上各卡片的預期中心位置，用於迴歸測試。</p>
 <h3 id="彩色顯示地圖">彩色顯示地圖</h3>
 <p><code>src/data/map_images.py</code> 按區域選擇社群地圖，每次直接下載一張無標記的 WebP 全圖。
 新增來源時，在 <code>_sources</code> 中按優先順序提供圖片地址，並核對整圖範圍、方向和主要地形。
@@ -328,9 +642,11 @@ view = self.open_region_map(101000)  # 保持弗利斯城邦的区域地图打�
 定位始終使用隨程式分發的灰度參考圖，顯示時按原圖投影範圍縮放社群圖片。</p>
 <h2 id="使用者資料與實機配隊">使用者資料與實機配隊</h2>
 <h3 id="巡遊排程器">巡遊排程器</h3>
-<p><code>RunPatrolTask</code> 從 <code>user_data/patrol/&lt;目录&gt;/</code> 載入一條巡遊。編輯器只讀資料，首次建立時複製
+<p><code>SuperQueueTask</code> 從 <code>user_data/patrol/&lt;目录&gt;/</code> 載入一條巡遊。編輯器只讀資料，首次建立時複製
 <code>src/patrol/default_meta.py</code>。每次執行重新載入該目錄的 <code>meta.py</code>，支援同包相對匯入。
-工坊版本從已核對信任的同一份臨時副本載入程式碼和資料。需要長期儲存的結果寫到作品目錄外。</p>
+工坊版本載入前會核對安裝登記和撤銷狀態。
+本地檔案有改動時，客戶端自動複查包結構和 Python 語法。
+程式碼和資料從同一份臨時副本載入。需要長期儲存的結果寫到作品目錄外。</p>
 <p><code>patrol.json</code> 使用版本 1，支援單起點和多子路線兩種相容格式。
 單起點格式在頂層宣告整數地圖 ID <code>area</code>、傳送點 ID <code>waypoint</code>、
 可選 <code>start_height</code> 與 <code>points</code>；
@@ -344,9 +660,9 @@ view = self.open_region_map(101000)  # 保持弗利斯城邦的区域地图打�
 起點和途徑點均支援 −1000 到 1000 米，0 表示保持高度。
 全程、子路線和單點均可攜帶 <code>options</code> 物件。編輯、調序、合併和分享會保留這些引數。
 在「巡遊管理」中可直接新增、匯入、調序、重新命名、刪除子路線，或將多條巡遊合併為一條新巡遊。</p>
-<p>「巡遊佇列」按順序執行一遍，每項獨立載入排程器並輸出報告。管理頁單獨啟動時保留已配佇列。
-巡遊佇列方案存放在 <code>user_data/configs/patrol_plans.json</code>。
-跨圖巡遊報告除總覽 <code>map.png</code> 外，還會為每張地圖單獨輸出 <code>map_&lt;area_id&gt;.png</code>。</p>
+<p>巡遊作為超級佇列成員執行，每項獨立載入排程器並輸出報告。管理頁可單獨試跑。
+舊 <code>user_data/configs/patrol_plans.json</code> 只用於匯入。</p>
+<p>跨圖巡遊報告除總覽 <code>map.png</code> 外，還會為每張地圖單獨輸出 <code>map_&lt;area_id&gt;.png</code>。</p>
 <pre><code class="language-json">{
   &quot;version&quot;: 1,
   &quot;name&quot;: &quot;悬停示例&quot;,
@@ -416,7 +732,7 @@ META = {&quot;name&quot;: &quot;悬停巡游&quot;, &quot;scheduler&quot;: Surve
 </tr>
 <tr>
 <td><code>on_frame(frame)</code></td>
-<td>每次定位成功且允許操作時呼叫。預設輪換 1、2、3，間隔由 <code>switch_interval</code> 控制。已有的 <code>plan.options[&quot;switch_interval&quot;]</code> 優先。接近停靠點和升降時延後切人，避免切換動畫干擾松鍵。覆蓋可替換動作，呼叫 <code>super()</code> 可保留切人。移動中應快速返回</td>
+<td>每次定位成功且允許操作時呼叫。預設按隊伍槽位輪換，重試時從頭像欄確認已切人再推進。間隔由 <code>switch_interval</code> 控制。已有的 <code>plan.options[&quot;switch_interval&quot;]</code> 優先。接近停靠點和升降時延後切人，避免切換動畫干擾松鍵。覆蓋可替換動作，呼叫 <code>super()</code> 可保留切人。移動中應快速返回</td>
 </tr>
 <tr>
 <td><code>on_point(index, point)</code></td>
@@ -441,22 +757,32 @@ META = {&quot;name&quot;: &quot;悬停巡游&quot;, &quot;scheduler&quot;: Surve
 </tbody></table>
 <p>升降按 <code>ascent_speed</code>、<code>descent_speed</code>（米/秒）估算，<code>cruise_speed</code> 是水平速度初值。
 <code>coast_seconds</code> 用於按實測速度提前鬆開方向鍵，預設預留 0.7 秒滑行。
-每次停穩後重新定位，偏差超過 2 米會再次接近。
+預設 <code>arrival_radius = 6.0</code> 米，同時用於水平減速和停穩後的到點複核。可在排程器子類中調整為正數。
+水平接近最多嘗試三次，每次松鍵後重新定位。
+遇到 <code>RoutePathBlocked</code> 時，每個點最多額外爬升一次，約 8 米。
+水平導航異常退出或近距離調整時，通過連續的小地圖定位判斷是否仍在滑行。
+確認滑行且能讀出鏡頭方向時，短按反向鍵制動，再複核是否停穩。任務取消時只釋放按鍵。
+升降和 <code>on_point</code> 在水平接近成功後各執行一次。升降中首次失去定位時松鍵，
+確認停穩且偏移不超過 3.2 米後，僅補剩餘升降時間。
+傳送落點仍需在 3 米內，主介面等待超時
+（<code>MapArrivalTimeout</code>）或區域地圖定位失敗時可用小地圖複核。臨時傳送錯誤最多重試一次。</p>
+<p>預設 <code>run()</code> 逐點發布進度。手動跳過可在當前點結束時生效，定時插隊只發生在子路線之間。
+同一次執行中，讓位時通過 <code>queue_context</code> 傳遞下一條子路線的索引。
+停止或異常退出後重新啟動，管理頁和超級佇列都從第一條子路線起飛。
+每次通過 <code>local_package</code> 載入當前作品，覆蓋 <code>run()</code> 的策略自行管理執行順序。
+報告中的 <code>completed_segments</code> 記錄已完成點，軌跡、發現和耗時按每次執行獨立儲存。
 GUI 讀取任務釋出的 <code>Progress</code> 快照。地圖、報告和工坊預覽共用世界座標投影。
 執行結束後可通過 <code>task.progress.report</code> 取得報告目錄。</p>
 <h3 id="路線導航與型別擴充套件">路線導航與型別擴充套件</h3>
-<p>所有路線共用一次性任務 <code>RunRouteTask</code>。在「路線管理」中選中路線，
+<p>所有路線由 <code>SuperQueueTask</code> 接入遊戲執行器。在「路線管理」中選中路線，
 點選「開啟路線目錄」，即可找到 <strong><code>user_data/route/&lt;路线目录&gt;/meta.py</code></strong>。
 每條路線獨立配置，兩個同為 <code>shiny</code> 的目錄可以使用完全不同的排程器。</p>
-<p>任務啟動時固定「路線佇列」和「迴圈執行」設定。佇列按目錄名儲存順序，允許重複。每項開始時重新載入路線，建立獨立排程器，執行一次。預設在隊尾結束，開啟迴圈後才回到第一項。停止、發現閃光或無法恢復的異常會中止整個佇列。從路線管理啟動時只運行當前選擇一次，保留已儲存的任務配置。</p>
-<p><code>RunRouteTask.json</code> 中原有的「路線」字串在載入前轉換為「路線佇列」列表，
-空選擇轉換為空列表。迴圈預設關閉。佇列屬於本機任務配置，
-分享路線時無需修改 V3 檔案。</p>
-<p>「儲存方案」將當前設定寫入 <code>user_data/configs/route_plans.json</code>。
-每個方案名對應一個物件，<code>queue</code> 按順序儲存路線目錄名，<code>repeat</code> 儲存迴圈開關。
-「讀取方案」將兩項寫回任務配置並重新整理介面。重置任務或刪除路線後，
-已儲存的方案仍可讀取，缺失的目錄在原位置顯示為「不可用」。</p>
-<p>新建時從內建模板選擇型別，目前只有「刷閃」。
+<p>路線按目錄名引用。每項啟動時重新載入並建立獨立排程器。
+預設順序排程器在子路線之間讓位。覆蓋 <code>run()</code> 的策略自行決定何時讓位。
+管理頁試跑只執行當前路線一次。連續執行、插隊、冷卻和重試見<a href="../super_queue/">超級佇列實現說明</a>。</p>
+<p>新方案儲存到 <code>user_data/configs/super_queue_plans.json</code>。舊路線任務 JSON 和
+<code>user_data/configs/route_plans.json</code> 只供使用者主動匯入草稿。匯入不更改 V3 檔案和舊配置。</p>
+<p>新建時從內建模板選擇「刷閃」或「收集」，預設選擇「刷閃」。
 <code>RouteStore</code> 在新建或 V3 路線缺少 <code>meta.py</code> 時複製 <code>src/route/default_meta.py</code>，
 保留已有檔案。要恢復預設配置，可先將本路線的檔案改名備份，再重新開啟路線管理。
 若使用額外的包或資源，請把依賴一起放入路線目錄。</p>
@@ -490,10 +816,12 @@ META = {&quot;name&quot;: &quot;仅第一点&quot;, &quot;scheduler&quot;: First
 </code></pre>
 <p><strong>在同一條路線中切換型別。</strong> 也可把上例最後一行換成下面的對映。
 此時按 <code>route.json</code> 的 <code>type</code> 選擇排程器。</p>
-<pre><code class="language-python">from src.route.shiny_scheduler import ShinyScheduler
+<pre><code class="language-python">from src.route.collect_scheduler import CollectScheduler
+from src.route.shiny_scheduler import ShinyScheduler
 
 META = {
     &quot;shiny&quot;: {&quot;name&quot;: &quot;刷闪&quot;, &quot;scheduler&quot;: ShinyScheduler},
+    &quot;collect&quot;: {&quot;name&quot;: &quot;收集&quot;, &quot;scheduler&quot;: CollectScheduler},
     &quot;first&quot;: {&quot;name&quot;: &quot;仅第一点&quot;, &quot;scheduler&quot;: FirstPointScheduler},
 }
 </code></pre>
@@ -527,7 +855,8 @@ META = {&quot;name&quot;: &quot;到点等待&quot;, &quot;scheduler&quot;: WaitS
 排程器不再呼叫舊的 <code>should_repeat</code>。到點後返回 <code>NEXT</code> 繼續，
 <code>REJOIN</code> 在下一段重新定位，<code>STOP</code> 提前結束當前路線並交給佇列處理下一項。</p>
 <p>只有允許重做前面途徑點動作的型別才應開啟 <code>retry_blocked = True</code>，
-受阻後會從當前路線的起點重試。
+受阻後會從當前子路線的起點重試。佇列重試同樣服從路線的重試判斷。
+關閉重試時，自定義 <code>on_point</code> 呼叫前寫入未確認標記，子路線完成後才清除。中途失敗要核對動作結果，避免重複執行。
 用 <code>RouteStore.create(..., type_id=..., options=...)</code> 儲存路線引數，
 用 <code>save_segment(..., options=...)</code> 儲存終點引數。
 兩者都是 JSON 物件，重錄預設保留原引數。</p>
@@ -551,6 +880,19 @@ META = {&quot;name&quot;: &quot;到点等待&quot;, &quot;scheduler&quot;: WaitS
 回放按順序合併同方向的連續輸入，在升降期間核對小地圖位置，
 並用實機連續畫面的地標變化檢查長時間升降。已有的五項 V3 記錄沒有計時，
 回放會按取樣數估算懸停升降時間。地圖只提供水平座標，因此無法直接測量絕對高度。</p>
+<h4 id="固定路線收集">固定路線收集</h4>
+<p><code>src/route/collect_scheduler.py</code> 中的 <code>CollectScheduler</code> 複用
+<code>DefaultScheduler</code> 的傳送和分段導航。只有整條執行才會呼叫 <code>on_point</code>。
+到點先下坐騎，飛行路段還會用當前子路線的區域和終點確認落地。
+收集不註冊閃光檢測，也不呼叫索敵或戰鬥。每次按 F 前都用同一幀確認當前選中行。
+礦石的白色輪廓可能穿過 F。路線只在按鍵列內、且同一行有采集圖示時，
+才接受匹配分數在 0.55 到 0.8 之間的提示。多個候選行同時成立時暫停按鍵，等下一幀再判斷。
+路線支援全部採集類別，拾取時檢查各語言內建的非採集名稱，獨立於觸發任務的開關和自定義黑名單。</p>
+<p>主介面連續至少 3 幀、持續 0.75 秒沒有 F 才能放行。工具動作開始時提示就可能消失，
+砍樹和挖礦從最後一次按 F 起至少觀察 6 秒。撿蛋後等待最多 4 秒觀察延遲出現的獎勵頁。
+在已發出採集操作且主介面消失時，才檢查 <code>resource_gathering.gather_result</code> 並關閉匹配的獎勵頁。
+返回後重新確認主介面和 F 狀態。視窗失焦時停止輸入，無法確認的互動或遮擋不計入無提示時長。
+單點收集使用 <code>task.loop</code>，45 秒活躍時間內仍未完成則丟擲 <code>RouteNavigationError</code>。</p>
 <h4 id="固定路線刷閃">固定路線刷閃</h4>
 <p>沿路移動時，小地圖定位中斷超過 3 秒通常會報錯。若此時識別到登場演出的跳過按鈕，
 指令碼會保持移動鍵鬆開，最多等 60 秒，重新定位後繼續原路段。指令碼不會點選跳過。
@@ -559,7 +901,8 @@ META = {&quot;name&quot;: &quot;到点等待&quot;, &quot;scheduler&quot;: WaitS
 若讀不到騎乘提示，指令碼會在同一幀核對戰鬥畫面和步行普攻的滑鼠圖示。
 兩者同時可見即可確認已下坐騎，無需再按 T。仍能讀到飛行提示時，以飛行提示為準。</p>
 <p><code>src/route/shiny_scheduler.py</code> 中的 <code>ShinyScheduler</code> 負責刷閃。
-到點後下坐騎，從當前視角開始，每轉約 90° 按一次滑鼠中鍵，原地掃一圈。
+到點後下坐騎，從當前視角開始，每轉約 90° 用滑鼠中鍵索敵，原地掃一圈。
+小地圖朝向持續不變時補發轉向。出現鎖定或戰鬥畫面後停止轉向和索敵。
 索敵或戰後起飛時若主介面角色按鈕在亮色背景上漏識別，
 任務會在同一幀核對隊伍槽位、小地圖玩家箭頭和步行時的騎乘提示，再執行索敵或起飛。
 中立奇波身上出現帶紅暈的白色星標時，立即呼叫 <code>combat.combat_once()</code>。
@@ -575,7 +918,7 @@ META = {&quot;name&quot;: &quot;到点等待&quot;, &quot;scheduler&quot;: WaitS
 若戰鬥結束時仍在播放全屏技能演出，任務會在原地繼續檢查閃光，最多等 6 秒。
 大世界介面恢復後才轉鏡頭、索敵或離開途徑點。
 步行途中若鎖定鏡頭使角色持續偏離路線，回放會鬆開移動鍵，
-在新幀上再次確認鎖定星標後按一次中鍵解鎖，轉回路線繼續前進。追敵偏離起點後，
+只在新幀上仍見鎖定星標時按中鍵，確認解鎖後轉迴路線繼續前進。追敵偏離起點後，
 若下一段起飛前的步行座標均在起飛點 4 米內且沒有跳躍，角色從當前位置起飛，
 再接回錄製航線。當前位置距錄製起飛點超過 14 米時，坐騎會先後退抬升，
 再原地升高，以越過追敵時落下的巖臺。飛行中若朝向正確、短暫抬升仍被巖壁擋住，
@@ -587,14 +930,15 @@ META = {&quot;name&quot;: &quot;到点等待&quot;, &quot;scheduler&quot;: WaitS
 <p><strong>隨行奇波收回與切人策略。</strong> 到點確認下坐騎後，<code>ShinyScheduler._recall_kibo()</code>
 優先檢查目標鎖定和戰鬥畫面。發現目標時立即把當前幀交給索敵邏輯，不再等待召回。
 否則讀取右下角的 <code>map_ui.kibo_recall</code>（「喚回奇波」「喚回奇波」「キボを呼び戻す」），
-命中後按 Z，等待提示變為 <code>map_ui.kibo_summon</code>（「召出奇波」「キボを召喚」）。
+命中後按 Z，等待提示變為 <code>map_ui.kibo_summon</code>（「召出奇波」「召喚出奇波」「キボを召喚」）。
 4 秒內每次重試前都為按鍵和下一次識別預留時間。讀不到提示時靜默跳過，
 按鍵後提示一直不變才記錄超時警告，隨後繼續掃點。
 其它遊戲語言需要往 <code>assets/lang/map_ui.json</code> 補對應提示文字；
 補齊前用 <code>{&quot;pattern&quot;: &quot;(?!)&quot;}</code> 佔位，避免誤匹配。</p>
 <p>飛行途中輪流按 1/2/3 屬於路線策略，不放進通用任務。需要時複製下面這段到路線目錄的
 <code>meta.py</code>（或同目錄的 <code>my_scheduler.py</code>），再把 <code>META</code> 的 scheduler 換成它：</p>
-<pre><code class="language-python">from src.route.shiny_scheduler import ShinyScheduler
+<pre><code class="language-python">from src.combat.team_manager import TeamManager
+from src.route.shiny_scheduler import ShinyScheduler
 
 
 class ScanSwitchScheduler(ShinyScheduler):
@@ -602,7 +946,6 @@ class ScanSwitchScheduler(ShinyScheduler):
 
     def __init__(self, task, route):
         super().__init__(task, route)
-        self._slot = 0
         self._next_switch = 0.0
 
     def on_frame(self, frame):
@@ -612,31 +955,34 @@ class ScanSwitchScheduler(ShinyScheduler):
         now = self.task.active_time()
         if now &lt; self._next_switch:
             return
-        self._next_switch = now + self.switch_interval
-        if self.task._riding(frame) is not True:
+        visible, current, count = TeamManager.team_state(frame)
+        if not visible or count &lt; 2 or self.task._riding(frame) is not True:
             return
         # OCR 期间玩家可能切走窗口，发送按键前再次确认。
         if self.task.paused or not self.task._can_drive():
             return
-        self._slot = (self._slot + 1) % 3
-        self.task.send_key(str(self._slot + 1), down_time=0.05)
+        target = (current + 1) % count
+        self.task.send_key(str(target + 1), down_time=0.05)
+        self._next_switch = self.task.active_time() + self.switch_interval
 
 
 META = {&quot;shiny&quot;: {&quot;name&quot;: &quot;刷闪·扫描切人&quot;, &quot;scheduler&quot;: ScanSwitchScheduler}}
 </code></pre>
-<p>示例按 1.5 秒輪換，不判斷剎車和到點距離；到點前頻繁切人可能丟按鍵，
-需要時在 <code>on_frame</code> 裡結合定位結果自行限頻。</p>
+<p>示例複用路線迴圈提供的新幀，每隔至少 1.5 秒根據頭像欄裡的當前角色決定目標。
+吞按鍵後當前角色不變，下次仍選同一目標。接近停靠點時可結合定位結果延後切人。</p>
 <p>刷閃和巡遊通過 <code>src/image/kibo_hunt.py</code> 呼叫同一個閃光圖示檢測器。
 小地圖取 1080p 等效的 256×256 原幀裁區，野外遮住同一裁區後按長邊 960 等比檢測。
 檢測框映射回 960×540 座標系的右耳位置。
 巡遊據此換算地圖座標，刷閃在確認後暫停，由玩家接手捕捉。紅色鎖定星標由戰鬥邏輯獨立識別。
-OpenCV 定位後，線性 SVM 與部件輪廓共同初篩。
-OpenVINO 複核全部野外候選及小地圖存疑候選的 33×33 裁片，
-兩路共用 <code>assets/models/shiny/review.onnx</code>。圖示的外觀統計和分類引數分別存放在
+OpenCV 定位單個清晰圖示，在同一位置核對藍紫主體、粉耳和金色底座，再用線性 SVM 確認輪廓。
+圖示的外觀統計和分類引數分別存放在
 <code>assets/data/shiny_profiles.npz</code> 和 <code>assets/data/shiny_verifier.npz</code>。
-相鄰圖示按各自的中心分框，舊路線的 <code>yolo_detect(&quot;shiny&quot;)</code> 也使用此單幀實現。
-刷閃與巡遊各自維護 <code>ShinyConfirmation</code>。小地圖命中立即生效，野外需要最近三次掃描中至少兩次命中同一位置附近。
-詳見<a href="https://github.com/longer-sausage/ok-ap/blob/b985c4e6f448abf58522e4327afb99e61642b3bc/docs/dev/shiny.md">訓練、回放與標註約定</a>。</p>
+同一區域只保留最匹配的完整框，不拆分重疊圖示。CNN 僅用於離線對照。
+舊路線的 <code>yolo_detect(&quot;shiny&quot;)</code> 也使用此單幀實現。
+刷閃與巡遊各自維護 <code>ShinyConfirmation</code>。小地圖和野外分別確認，當前幀須與前兩次有效掃描之一在同一檢視命中，
+間隔不超過 0.65 秒。按 960×540 參考座標計算，
+右耳位移上限為小地圖 16 畫素、野外 48 畫素。
+詳見<a href="https://github.com/longer-sausage/ok-ap/blob/a99b7000f4887d6b6a3eaef1130757a243e2be7c/docs/dev/shiny.md">訓練、回放與標註約定</a>。</p>
 <h4 id="路線儲存格式-v3">路線儲存格式 V3</h4>
 <p><code>src/route/store.py</code> 只讀寫 V3。
 每條路線佔用 <code>user_data/route/</code> 下的一個目錄，目錄名是任務儲存的選擇。
@@ -676,9 +1022,26 @@ OpenVINO 複核全部野外候選及小地圖存疑候選的 33×33 裁片，
 <p>列表只讀路段首行，錄完第一段後以該段的 <code>start</code> 顯示實際起點。回放時核對首尾記錄與段頭座標、相鄰路段的銜接距離。整條執行在移動前校驗所有路段。重錄時核對前後段銜接，完整寫入後原子替換單段檔案。</p>
 <h3 id="角色模板與賬號資料">角色模板與賬號資料</h3>
 <p>只有本專案功能自行讀寫的持久化使用者資料放入 <code>./user_data/</code>。
-角色頭像和繫結在 <code>char/</code>，路線方案在 <code>configs/route_plans.json</code>，賬號覆蓋在
+角色頭像和繫結在 <code>char/</code>，超級佇列方案在 <code>configs/super_queue_plans.json</code>。舊的路線和巡遊方案只供手動匯入。
+超級佇列的正式執行和試跑各自從頭排程。正式執行在 <code>super_queue/timing.json</code> 儲存定時和冷卻記錄。
+試跑不讀寫這些記錄。執行進度、重試和讓位狀態只儲存在記憶體中。
+家園終端賬本在 <code>home/terminal.json</code>。賬號覆蓋在
 <code>configs/account_scoped_overrides.json</code>，日常任務生成的彙總在 <code>reports/</code>。首次訪問賬號覆蓋時，如果新檔案尚未建立，
 儲存層會遷入原先的 <code>./configs/account_scoped_overrides.json</code>。兩個檔案都存在時優先使用新檔案，舊檔案保留在原位。</p>
+<p><code>account_key</code> 將已登記的賬號名解析為穩定 ID，未登記的本機標籤按原值處理。賬號列表與登錄檔分開儲存，
+刪減列表不回收 ID。註冊和修改覆蓋時用程序內鎖和 <code>QLockFile</code> 保護讀取、合併和原子寫入。
+換綁終端時同時核對當前賬號和已儲存規則的歸屬，多個標識指向同一賬號時拒絕合併。</p>
+<p><code>src/account/</code> 不依賴任務入口、家園、超級佇列或 GUI。日常的 <code>AccountMixin</code> 在多賬號登入前呼叫
+<code>prepare_account_switch</code> 檢查家園請求並標記庫存過期。預設的 <code>login_flow</code> 呼叫
+<code>login_account(task, username)</code>，賬號列表和選中欄都唯一匹配時才允許點選登入。
+在同一賬號的登入頁仍可見時重試，看到登入完成標誌後才返回成功。核對失敗時停止後續輪次。
+多賬號日常結束後，宿主結束本次佇列。</p>
+<p><code>AccountScope</code> 在單賬號成員開始或每次登入核對成功後讀取一次覆蓋表。配置優先順序從高到低為
+佇列行引數、賬號覆蓋、任務配置、預設值。多賬號輪次從共同的任務配置和行引數出發，
+不繼承方案賬號或上一輪的覆蓋。賬號覆蓋不能改寫登入模式、賬號列表和全域性控制項。
+<code>use_account</code> 用 <code>ContextVar</code> 將配置檢視繫結到執行中的任務，結束、異常、取消或讓位都恢復上層檢視。
+框架持有的配置物件和 GUI 執行緒始終保留原值。巢狀任務通過 <code>DailyFeature</code> 複用同一個賬號快照，
+只讀取自己的配置鍵。新任務應直接讀取 <code>self.config</code>，無需替換 <code>get</code> 或向其他任務寫入賬號屬性。</p>
 <p>ok-script 維護安裝根目錄的 <code>configs/</code>（任務引數和介面設定）、<code>logs/</code>、
 <code>screenshots/</code>、<code>ok_tasks/</code> 和 <code>ok_import/</code>。
 任務引數的鍵遷移跟隨框架的 <code>Config.config_folder</code>。可再生成的主題圖示使用 <code>cache/icons/</code>。</p>
@@ -783,7 +1146,7 @@ OpenVINO 複核全部野外候選及小地圖存疑候選的 33×33 裁片，
 </tr>
 <tr>
 <td><code>cast_skill(key)</code>、<code>cast_skill_once(key, *, settle=0.35)</code></td>
-<td>兩者均使用角色的 <code>skill_ready</code> 判定。前者可重試並返回是否確認施放。後者最多發一次鍵，觀察後搖期間的圖示，返回 <code>SkillCastResult.NOT_SENT</code>、<code>SENT</code> 或 <code>CONFIRMED</code>。布林判斷和 <code>.sent</code> 都表示已發鍵，末音據此接續普攻，讓兩層 E 分別施放。</td>
+<td>兩者均使用角色的 <code>skill_ready</code> 判定。前者可重試並返回是否確認施放。後者在後端拒絕輸入時重新核對並補發，輸入送達後觀察後搖期間的圖示，返回 <code>SkillCastResult.NOT_SENT</code>、<code>SENT</code> 或 <code>CONFIRMED</code>。布林判斷和 <code>.sent</code> 都表示已發鍵，末音據此接續普攻，讓兩層 E 分別施放。</td>
 </tr>
 <tr>
 <td><code>normal_attack(count=1, *, interval=None, down_time=None)</code></td>
@@ -938,12 +1301,13 @@ HSV + 連通域識別頭尾，用高亮圓形與本輪學習的高通紋理找�
 避免相鄰 A/D 單鍵被遊戲合成為紫色雙鍵；重觸發時保留至少 15 ms 抬起態。
 長度和短/長分類通過多幀確認，單幀背景粘連或身體缺失不能改寫已確認的長按。
 演奏期間通過 <code>self.loop</code> 獨佔任務迴圈，定時等待可由停止事件打斷。</li>
-<li><code>src/patches/capture_timestamp_patch.py</code>：
-為 WGC 保留 <code>SystemRelativeTime</code>，100 ns 單位轉為
-與 <code>perf_counter</code> 一致的 QPC 秒數。時間戳在取幀鎖內與返回畫面配對，按呼叫執行緒儲存，
-避免截圖預覽覆蓋任務正在使用的觀測時間；取幀失敗時清除舊時間戳。
-補丁針對鎖定的 ok-script 3.0.23，升級時複核截圖生命週期；
-其它截圖方式使用截圖耗時的中點估計，無法保證相同的時序精度。</li>
+<li><code>src/patches/capture_timestamp_patch.py</code> 在本機和子會話首次連線前將
+<code>OK_WGC_BACKEND</code> 預設設為 <code>python</code>。在 <code>PythonWGCSession.convert_dx_frame</code>
+讀取 <code>SystemRelativeTime</code>，從 100 ns 單位換算為與 <code>perf_counter</code> 一致的 QPC 秒數。
+<code>WindowsGraphicsCaptureMethod._do_get_frame</code> 在取幀鎖內將時間戳與整幀配對，按呼叫執行緒儲存。
+預覽執行緒、區域讀取和 GPU 識別不覆蓋任務整幀的觀測時間，整幀取幀失敗時清除舊時間戳。
+顯式設定 <code>native</code> 或 <code>auto</code> 時沿用框架選擇。ok-script 3.0.27 的原生 WGC 未提供
+幀時間戳，音遊在此後端及其他無時間戳的後端使用截圖耗時的中點估計。</li>
 <li>停用、暫停、失焦、退出、截圖中斷和異常均清理持鍵；清理直接呼叫互動層，避免框架
 <code>check_enabled()</code> 在停用後阻止 key-up。看門執行緒只負責終止輸入，不截圖也不按新鍵。</li>
 <li><code>tests/test_auto_rhythm_task.py</code> 覆蓋真實截圖、640×360 到 4K、超寬屏/豎屏/視窗比例、
@@ -1042,7 +1406,7 @@ Good 接觸範圍內才可釋放，按投放/接觸固定步時間誤差與較�
 已排定的按鍵在暫停恢復、停用再啟用或截圖/互動物件更換後取消，避免舊預測繼續投放。
 成功放置後，新一塊需有消失重現、足夠橫移或雙幀成功判定的證據，
 且釋放後至少等待 0.8 秒，
-避免重複按鍵。判定輪詢已消耗消失畫面時，不再要求新塊遠離舊釋放座標。
+避免重複按鍵。同一取幀迴圈內連續核實結果，成功後允許新塊出現在舊釋放座標附近。
 Miss / 判定缺失後的重新接管仍需至少兩秒的新軌跡，不能立即再次放置。</li>
 <li>遊戲提示可按 <strong>F</strong> 或滑鼠左鍵，任務使用預設互動鍵 <strong>F</strong>。
 不照搬資料包 demo 的空格鍵、十層目標或 88 px/m；截圖包含 <code>0/20</code>、<code>2/20</code>、
@@ -1130,7 +1494,7 @@ TreasureBandDetector.hit_by_center_y(bands, 580)  # 钥匙 center_y 落在哪条
 <li><strong>校準結果是後續唯一的定位基準</strong>。開鎖階段不再重建座標，只用快取 bbox 做
 「鑰匙 Y 匹配」和「存在 / 消失判定」。</li>
 <li>穩定判定一律用連續狀態而非單幀：校準用「連續 N 幀佈局一致」，消失與完成確認用
-<code>wait_until(..., settle_time=...)</code>（複用框架，就是「條件持續成立一段時間」）。</li>
+<code>self.loop</code> 持續取幀，並用 <code>active_time()</code> 核對持續時長。</li>
 <li>點選失敗到上限後把該條帶移到隊尾，避免死磕一條；<code>active</code> 清空後還要做
 <strong>完成確認</strong>（<code>完成确认时长</code>），期間條帶重現就回 <code>UNLOCKING</code>。</li>
 <li>寶箱 UI 只作為「已退出介面」的<strong>輔助</strong>訊號，不能反過來阻塞結束，否則圖示常駐時
@@ -1151,8 +1515,8 @@ TreasureBandDetector.hit_by_center_y(bands, 580)  # 钥匙 center_y 落在哪条
 </ul>
 <p>入口掛在 <code>RuntimeMixin</code> 上：</p>
 <pre><code class="language-python">box = self.box_of_screen(0.575, 0.61, 0.64, 0.64)
-if result := self.find_button(box):  # 默认 = 深灰底 + 亮色文字
-    self.click(result)  # 结果可直接点击
+# 在截图状态循环中用当前帧检测深灰底、亮色文字的按钮
+result = self.find_button(box, frame=frame)
 
 # 直接传颜色
 self.find_button(box, text_hsv=((0, 0, 170), (180, 100, 255)))
@@ -1189,11 +1553,6 @@ self.find_button(box, thresholds=SKIP_BUTTON)
 <td><code>find_buttons(boxes, ...)</code></td>
 <td><code>Box | None</code></td>
 <td>多個候選 Box，返回首個命中</td>
-</tr>
-<tr>
-<td><code>wait_button(box, time_out=5, ...)</code></td>
-<td><code>Box | None</code></td>
-<td>以視覺狀態等待，不用固定延時</td>
 </tr>
 <tr>
 <td><code>analyze_button(box, ...)</code></td>
@@ -1242,68 +1601,7 @@ self.find_button(box, thresholds=SKIP_BUTTON)
 <li>所有閾值集中在 <code>ButtonThresholds</code>，用 <code>with_(...)</code> 生成改過的副本，不修改預設值。</li>
 <li>傳入的 Box 要<strong>貼合按鈕</strong>；Box 遠大於按鈕時文本帶相對過薄，會被形狀判定拒絕。</li>
 </ul>
-<p><strong>以視覺狀態等待</strong>用 <code>wait_button(box, time_out=5, ...)</code>，不要用固定延時。
-若還需要「等到 → 點選 → 驗證結果」的完整流程，見下一節的 <code>wait_action_result</code>。</p>
-<h2 id="action-生命週期-等條件-動作-驗證">Action 生命週期：等條件 → 動作 → 驗證</h2>
-<p>遊戲裡大量操作是同一個形狀：<strong>看到某個東西 → 動它 → 確認預期結果出現了</strong>。
-這類「識別 + 動作 + 再識別」的流程收斂成兩個 API：</p>
-<ul>
-<li><strong>識別層</strong> <code>src/core/detector/</code> —— 把模板 / YOLO / OCR / 按鈕四類識別源歸一成統一判據
-<code>Detector.detect(frame) -&gt; Hit | None</code>；</li>
-<li><strong>編排層</strong> <code>RuntimeMixin.wait_action_result</code> / <code>wait_expectation</code> —— 負責「何時執行動作、何時判定成功」。</li>
-</ul>
-<p>兩層正交：識別層只管「這一幀有沒有」，編排層只管「什麼時候做、做幾次」。</p>
-<pre><code class="language-python">from src.core.detector import TemplateDetector
-from src.data.feature_list import FeatureList
-
-# A≠C：看到宝箱图标 → 点击 → 等解锁界面出现
-self.wait_action_result(
-    condition=TemplateDetector(FeatureList.treasure_icon),  # A 前置条件
-    action=lambda hit: self.click(hit.box),  # 主 Action
-    expect=TemplateDetector(FeatureList.unlock_ui),  # C 预期结果
-    time_out=5,
-    expect_time_out=1.5,
-    max_attempts=2,
-)
-</code></pre>
-<table>
-<thead>
-<tr>
-<th>階段</th>
-<th>觸發條件</th>
-<th>行為</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>① 等條件</td>
-<td><code>condition</code> 不為 <code>None</code> 時</td>
-<td><code>condition</code> 在 <code>time_out</code> 內命中才繼續；為 <code>None</code> 時跳過等待直接進入階段 ②；未命中 → 返回 <code>False</code>（<code>raise_if_not_found=True</code> 則拋 <code>WaitFailedException</code>）</td>
-</tr>
-<tr>
-<td>② 動作 + 驗證</td>
-<td>條件命中或 <code>condition</code> 為 <code>None</code></td>
-<td><code>action(hit)</code> → <code>expect</code> 驗證；未通過則重試，最多 <code>max_attempts</code> 次</td>
-</tr>
-<tr>
-<td>③ 持續階段</td>
-<td>僅當給了 <code>while_condition</code> <strong>且</strong> <code>repeat_action</code></td>
-<td><code>while_condition</code> 持續命中就重複 <code>repeat_action</code>；<strong>未命中立即停止</strong>；每輪後繼續檢查 <code>expect</code>，命中即返回 <code>True</code></td>
-</tr>
-</tbody></table>
-<p>只等一個結果（只用到 C）則走 <code>wait_expectation</code>：</p>
-<pre><code class="language-python">hit = self.wait_expectation(TemplateDetector(FeatureList.main_ui), time_out=2.0)
-</code></pre>
-<p>三條最容易踩的契約：</p>
-<ul>
-<li><strong><code>expect=None</code> 表示「動作成功即返回」</strong> —— 呼叫方宣告該動作沒有可驗證的結果。</li>
-<li><strong><code>settle_time</code> 預設 0（命中一次即可）</strong>；非 0 的語義是「<strong>每次判定</strong>都要求連續成立夠時長」，
-而不是「總共等這麼久」—— 會顯著增加耗時，只在「等 UI 穩定下來再確認」時開啟。</li>
-<li><strong>條件命中與動作之間會重取一幀</strong>，防止會動的目標在 <code>settle_time</code> 期間位移。</li>
-</ul>
-<blockquote>
-<p>📖 <strong>完整參考見 <a href="../action_lifecycle/"><code>action_lifecycle.md</code></a></strong> —— 含全部識別器引數（<code>pick</code> 策略、
-<code>mask_function</code>、<code>use_find_one</code> 等）、組合器語義、典型用法配方與真實落地樣例。</p>
-</blockquote>
+<p>按鈕判據只負責讀取當前幀。檢測到按鈕後，在截圖迴圈中持續檢查目標狀態和按鈕是否仍可操作。</p>
 <h2 id="迴圈與重試規範-self-loop">迴圈與重試規範（<code>self.loop</code>）</h2>
 <p>在任務或 Mixin 中進行<strong>帶超時的輪詢、重試或多幀檢測</strong>時，
 <strong>嚴禁裸寫</strong> <code>while self.active_time() - start &lt; time_out:</code>、
@@ -1324,36 +1622,26 @@ self.wait_action_result(
 </ul>
 </li>
 </ol>
-<h3 id="標準用法模式">標準用法模式</h3>
-<ul>
-<li><p><strong>模式 A（最常用）：預設取幀，找到目標即 break，超時自動拋 TimeoutError</strong></p>
-<pre><code class="language-python">for frame in self.loop(time_out=10):
-    if target := self.find_one(FeatureList.some_btn, frame=frame):
-        self.click(target)
-        break
+<h3 id="輸入重試">輸入重試</h3>
+<p>所有輸入都可能丟失。滑鼠、鍵盤、組合鍵、文本、滾輪、拖拽和移動都必須依據新幀核驗效果。
+先判定目標，再核對當前頁面是否允許補發。提交類操作出現任一生效跡象時立即停止重發。
+任務層會保留底層明確拒絕的返回值。拒絕按下修飾鍵時中斷組合輸入。傳送未被拒絕仍需核對新幀。
+取消時必須能直接清理按鍵，釋放被明確拒絕時只在原裝置上補發，避免重複釋放共享對映。
+詳細規則和識別器引數見<a href="../screen_loops/">截圖狀態迴圈</a>。</p>
+<pre><code class="language-python">def open_panel(self):
+    next_input = 0.0
+    for frame in self.loop(time_out=10):
+        if frame is None or self.is_loading_screen(frame):
+            continue
+        if self._panel_ready(frame):
+            return
+        if self.active_time() &lt; next_input or not self._on_source_page(frame):
+            continue
+        if button := self.find_one(FeatureList.some_btn, frame=frame):
+            self.click(button)
+            next_input = self.active_time() + 0.4
+    # 仍未见目标时由 self.loop 抛出 TimeoutError
 </code></pre>
-</li>
-<li><p><strong>模式 B：超時後執行特定兜底或拋業務異常（WaitFailedException）</strong></p>
-<pre><code class="language-python">for frame in self.loop(time_out=10, raise_if_time_out=False):
-    if self._check_success(frame):
-        return
-raise WaitFailedException(&quot;操作超时&quot;)
-</code></pre>
-</li>
-<li><p><strong>模式 C：不需要自動取幀的時間控制迴圈</strong></p>
-<pre><code class="language-python">for _ in self.loop(time_out=10, yield_frame=False, raise_if_time_out=False):
-    if self.try_step():
-        return
-</code></pre>
-</li>
-<li><p><strong>模式 D：直接指定超時丟擲的異常型別或例項</strong></p>
-<pre><code class="language-python">for frame in self.loop(time_out=5, raise_if_time_out=WaitFailedException(&quot;未找到确认按钮&quot;)):
-    if confirm := self.find_confirm(frame=frame):
-        self.click(confirm)
-        break
-</code></pre>
-</li>
-</ul>
 <h2 id="輔助星結-可射擊光圈檢測與輔助任務">輔助星結：可射擊光圈檢測與輔助任務</h2>
 <p>星結時（智慧種族與奇波通過星結卡締結契約），游標指向目標會在螢幕中心出現一道
 彩色光圈作為可射擊標識：綠（100%）、金黃（48.3%）、橙紅（1.4%）對應不同命中機率。</p>
@@ -1513,15 +1801,62 @@ python scripts/lang_fill_missing.py
 # 修復 .po 中語言寫錯的條目
 python tools/repair_po_locales.py --apply
 </code></pre>
+<h3 id="同步游戏文本">同步游戏文本</h3>
+<p>在仓库根目录运行。默认核对三服，不修改项目文件。
+用 <code>--server cn</code>、<code>--server jp</code> 或 <code>--server tw</code> 选择一个区服。
+按需下载的字符串池和配置表保留在 <code>cache/game_cdn/</code>。</p>
+<pre><code class="language-powershell">uv run --locked python tools/sync_game_text.py
+uv run --locked python tools/sync_game_text.py --server jp --write
+uv run --locked python -m unittest discover -s tests -p test_game_text.py
+</code></pre>
+<p>第二条命令只写入日服数据。省略 <code>--server</code> 时，<code>--write</code> 会依次更新所有区服。
+试用新表时同时指定 <code>--server</code> 和 <code>--version</code>，确认后更新 <code>RELEASES</code> 并重新生成。</p>
+<p>国服提供项目使用的简中名称。工具按主表 ID 和字段取各服的语言表引用。
+<code>words</code> 按标题定位，保留完整的有符号文本 ID。
+缺少原文、装备引用变化或同一简中名对应不同译名时，先核对差异再同步。</p>
+<ul>
+<li>UI 名称写入 <code>i18n/&lt;语言&gt;/LC_MESSAGES/ok.po</code> 并编译 <code>ok.mo</code>。保留配置键和简中原文。
+配方和分品质成品分别对照。例如台服「奶香薯泥」的配方叫「乳香薯泥」，成品有「普通奶香薯泥」。
+日服种子商店选项去掉「普通の」，背包中的种子保留完整品质名。</li>
+<li>地区、普通传送点和家园路牌分别使用 <code>world_area</code>、<code>world_filter_mark</code> 和 <code>world_borthpos</code>。
+OCR 文件只自动写入 <code>assets/lang/map_names.json</code> 对应语言的 <code>string</code>。
+其他 OCR 规则逐语言核对，遇到不匹配时会指出模块和键名。
+手工修正规则时保留已验证的 OCR 字形。改动简中规则后重新运行 <code>tools/gen_lang_stubs.py</code>。</li>
+<li><code>tests/fixtures/{cn,jp,tw}_ocr.json</code> 记录版本及各服可见文本。动态提示填入示例数量和道具名，
+按键提示去除按键标签。更换星结卡和资源完整性检查是不能自动确认的反例。
+测试无需联网，本地有对应缓存时还会从原表重新核对名称和样本。</li>
+</ul>
+<h3 id="源千代活动入口">源千代活动入口</h3>
+<p>国服表 <code>35102511</code> 的 <code>game_events[60002]</code> 给出「刃鸣！狩猎盛典！」和序章任务
+<code>guideTaskId=900001</code>「开幕，狩猎盛典！」。文本同步工具按 <code>systemId</code> 核对
+<code>game_events_cul</code> 的角色 <code>104001</code>，并用活动名和任务名填入解锁提示。
+「花会缘结之约」与盛典共用列表图标，进入前需核对活动名所在行的选中状态。
+重置修行和离开盛典的弹窗也含活动名，均作为解锁提示的反例。</p>
+<p>国服资源包 <code>3403586</code> 的 <code>pageActivityScenarioMain</code> 中，<code>go_104001</code> 下的
+<code>btnStartCultivation</code> 包含直径 96 的圆钮和独立的重置键。画面缩放到 800×450 后，
+国服截图的启行圆心约为 (580, 289)，日服截图约为 (580, 319)。
+日服客户端切换简中后仍会沿用日服布局。
+<a href="https://github.com/longer-sausage/ok-ap/blob/a99b7000f4887d6b6a3eaef1130757a243e2be7c/src/image/chiyo.py">识别器</a>按当前帧定位圆钮，首次引导也复用该坐标。
+以下命令可复验两种布局和三服文本。</p>
+<pre><code class="language-powershell">uv run --locked python -m unittest tests.test_chiyo_task tests.test_game_text
+</code></pre>
 <h3 id="每日委托名称的来源">每日委托名称的来源</h3>
 <p>委托配置和账号覆盖保存国服关名。选关时，
 列表与详情标题都匹配该关已核实的各服名称，因此脚本界面和游戏可以使用不同语言。
 OCR 数据在 <code>assets/lang/commission.json</code>，下拉菜单的本地化名称在 gettext
 目录中。待核实的语言节点留空。</p>
 <ul>
-<li>日服 20 项均来自日服客户端版本 <code>3273853</code> 的 <code>dungeon_material</code> 表。
-多个难度共用一个关名，中日对应也经双语原文核对。
-参见<a href="https://github.com/KiboTL/text/blob/e2f4a7b7e076693e7c54ddc0cec5a2b29aaac31e/official/table/dungeon_material.jsonl">日服客户端原文镜像</a>和<a href="https://github.com/Airbone2107/AzurPromiliaVietnameseTranslation/blob/42d7e7792dcca08037278ceaeddc1cae3f776dc4/cn_jp_vi_corpus.json">中日对照语料</a>。</li>
+<li>「活动」单独走 F1 入口。「祖灵战歌」按 <code>ui_top_bar</code> 121 核对三服标题，
+国服和日服另核对 <code>game_events</code> 10001 的列表名。活动配置只保存活动名。
+从关卡详情读取选中章节、当前体力和单次消耗，到编队页再次核对章节。
+活动副本的目标行和开箱体力位置与普通委托不同。结算后须确认仍为同一章节、
+单次消耗相同且体力已下降，才能再次挑战。</li>
+<li>台服 20 项均按 <code>dungeon_material</code> 的关卡 ID 核对各难度。菜单显示「無懼的戰砧」「急熾之御」等原文，
+OCR 另外接受「急熾之禦」和「千錘百錬」等字形。</li>
+<li>国服 <code>35102511</code> 和日服 <code>35107086</code> 的 20 项均按 <code>dungeon_material</code> 的关卡 ID 核对各难度。
+日服 8 个武备关卡与 <a href="https://github.com/KiboTL/text/blob/e2f4a7b7e076693e7c54ddc0cec5a2b29aaac31e/official/table/dungeon_material.jsonl"><code>3273853</code> 版原文</a>存在差异。
+例如「长风之护」的菜单显示「大気の抱擁」，OCR 同时接受旧称「大気の護り」。
+两种名称都要求整行匹配，避免选中带难度的锻造配方。</li>
 <li>日服「千錘百錬」在小字号截图中会被 OCR 读成「千鍾百錬」。
 仅该关的匹配规则接受这个字形，菜单显示客户端原文。
 <a href="https://img.game8.jp/13279998/6dcb93730b4c3103ded4366ade9ba055.webp/original">Game8 日服选关截图</a></li>
@@ -1550,8 +1885,8 @@ uv run python main_debug.py    # Debug（更多日誌、overlay、熱過載）
 <li><p>发版流程：<code>.github/workflows/release.yml</code>，
 支持手动触发 <code>workflow_dispatch</code>（提供主版本/次版本/补丁版本递增选项，
 自动给主分支 HEAD 打 tag），也支持直接推送 tag（<code>v*</code>）。
-单个工作流全自动完成版本计算、打 tag、测试、同步更新仓库、
-用 pyappify 打包并发布 Release。</p>
+发布工作流自动计算版本、打 tag、同步更新仓库、用 pyappify 打包并发布 Release。
+提交到 <code>main</code> 的 PR 由 <code>.github/workflows/pr-test.yml</code> 运行单元测试，发布时不再重复运行。</p>
 </li>
 <li><p>更新仓库同步仍在 Windows 上运行：checkout 前为工作区及其父目录启用
 NTFS 大小写敏感。checkout 后通过 <code>GITHUB_ENV</code> 为后续 Git 子进程强制
@@ -1567,6 +1902,34 @@ NTFS 大小写敏感。checkout 后通过 <code>GITHUB_ENV</code> 为后续 Git 
 自动生成包含 16 / 24 / 32 / 48 / 64 / 128 / 256 像素尺寸的 <code>icons/icon.ico</code>，
 供 Windows 启动器 EXE 和安装包使用。更换图标时只需更新 PNG。</p>
 </li>
+<li><p>发布工作流按提交锁定 <code>pyappify-action v1.1.12</code>，<code>version</code> 指定启动器 <code>v2.0.1</code>，
+<code>app_version</code> 指定本次应用的 tag。Python 客户端由 <code>pyproject.toml</code> 和 <code>uv.lock</code>
+锁定为 <code>pyappify[standalone]==1.0.29</code>。升级时一起检查这三处版本。</p>
+</li>
+<li><p>每个地区发布四个文件。传统 Git 安装包保留原文件名。
+China 和 Global 的 Git 安装版分别通过 CNB 和 GitHub 更新。
+<code>package_update: true</code> 生成的 <code>*-http-update.exe</code> 和 <code>*-full-*.zip</code>
+共用各自地区的 <code>pyappify-package.json</code> 清单，支持应用内增量更新。
+GitHub Releases 必须保留 Action 生成的完整 ZIP 文件名和不带版本号的 <code>*-update.json</code>。
+更新器可通过 HTTP Range 从 ZIP 读取发生变化的文件，必要时回退到全量下载。
+构建任务检查索引与 ZIP 的版本、地区、文件名、大小和 SHA-256，校验 ZIP 的启动入口、
+更新脚本和清单。发布任务下载构建产物后再次核对全部文件的 SHA-256。</p>
+</li>
+<li><p><code>pyappify.yml</code> 的 <code>profiles[].update.sources</code> 控制 HTTP 更新源。
+China 支持 Mirror 酱和 GitHub，无 CDK 时可从 GitHub 下载。Global 只访问 GitHub。
+<code>mirrorchyan_release.yml</code> 参照
+<a href="https://github.com/ok-oldking/ok-wuthering-waves/blob/512112b7ca407f408ad379e3d9eaef0ea0d9d929/.github/workflows/mirrorchyan_uploading.yml">ok-ww 的上传工作流</a>
+向 <code>OK-AzurPromilia</code> 上传两份 China 资源。应用请求完整 ZIP 时不传 <code>os</code> 和 <code>arch</code>，
+网页安装包使用 <code>os=win</code>、<code>arch=x64</code>。首次切换时请与 Mirror 酱确认同一 RID 的两种资源映射，
+将网页的 Windows x64 下载指向 <code>stable-win-x64</code>。
+原 <code>stable-any-any</code> 通道将由 EXE 改为 ZIP。
+上传沿用仓库密钥 <code>MirrorChyanUploadToken</code>。</p>
+</li>
+<li><p><code>main.py</code> 通过 <code>pyappify.is_package_install()</code> 识别 HTTP 安装版和可更新的免安装版。
+从 CMD 启动时，若根目录缺少 EXE，客户端会校验清单中记录的启动器再恢复。
+切换更新方式时请安装到独立目录，保留原有 <code>configs/</code> 和 <code>user_data/</code>，
+避免在 Git 工作区覆盖解压。</p>
+</li>
 <li><p>发版串行执行，使用 <code>queue: max</code> 保留最多 100 个等待任务，后来的 tag 不会替换已有的排队任务。</p>
 </li>
 <li><p>手动发版会在 tag 注释中记录 <code>Release-Run</code>（当前工作流 run 的 URL）。
@@ -1574,7 +1937,7 @@ NTFS 大小写敏感。checkout 后通过 <code>GITHUB_ENV</code> 为后续 Git 
 重建时覆盖同名构建产物。</p>
 </li>
 <li><p><strong><code>requirements.txt</code> 是 <code>pyproject.toml</code> + <code>uv.lock</code> 的派生产物，不要手改</strong>。
-依赖变更后运行以下命令重新生成。CI 会用同一脚本的 <code>--check</code> 选项核对结果。</p>
+依赖变更后运行以下命令重新生成。PR 工作流会用同一脚本的 <code>--check</code> 选项核对结果。</p>
 <pre><code class="language-bash">uv run --locked python scripts/release/gen_release_requirements.py
 </code></pre>
 </li>
@@ -1584,6 +1947,6 @@ NTFS 大小写敏感。checkout 后通过 <code>GITHUB_ENV</code> 为后续 Git 
 <li>新增任務類必須註冊進 <code>src/config.py</code>，否則 UI 中不可見。</li>
 <li>任務/配置相關文件與程式碼同步更新。</li>
 </ul>
-</div><div class="page-meta"><a class="github-link" href="https://github.com/longer-sausage/ok-ap/blob/b985c4e6f448abf58522e4327afb99e61642b3bc/docs/dev/development.md"><img class="inline-icon" src="../../../../../assets/github-mark.svg" alt="" aria-hidden="true">在 GitHub 查看來源 ↗</a> · 頁面產生時間: 2026年12月16日</div></article><aside class="docs-toc"><h2>本頁內容</h2><nav class="toc-list"><a href="#架構" style="margin-left:0px">架構</a><a href="#目錄職責" style="margin-left:10px">目錄職責</a><a href="#頁面導航與載入" style="margin-left:0px">頁面導航與載入</a><a href="#地圖定位與傳送" style="margin-left:0px">地圖定位與傳送</a><a href="#彩色顯示地圖" style="margin-left:10px">彩色顯示地圖</a><a href="#使用者資料與實機配隊" style="margin-left:0px">使用者資料與實機配隊</a><a href="#巡遊排程器" style="margin-left:10px">巡遊排程器</a><a href="#路線導航與型別擴充套件" style="margin-left:10px">路線導航與型別擴充套件</a><a href="#角色模板與賬號資料" style="margin-left:10px">角色模板與賬號資料</a><a href="#戰鬥狀態與排程" style="margin-left:0px">戰鬥狀態與排程</a><a href="#自定義戰鬥後設資料" style="margin-left:10px">自定義戰鬥後設資料</a><a href="#自動收集" style="margin-left:0px">自動收集</a><a href="#小遊戲觸發任務" style="margin-left:0px">小遊戲觸發任務</a><a href="#花瓣音遊-自動演奏" style="margin-left:0px">花瓣音遊：自動演奏</a><a href="#祖贊卡之梯-自動放置圖騰" style="margin-left:0px">祖贊卡之梯：自動放置圖騰</a><a href="#寶箱開鎖-顏色帶檢測與開鎖任務" style="margin-left:0px">寶箱開鎖：顏色帶檢測與開鎖任務</a><a href="#檢測器-src-image-treasure-band-detector-py" style="margin-left:10px">檢測器 src/image/treasure_band_detector.py</a><a href="#存在性判定為什麼不用-find" style="margin-left:10px">存在性判定為什麼不用 find()</a><a href="#開鎖任務-src-tasks-trigger-treasure-unlock-task-py" style="margin-left:10px">開鎖任務 src/tasks/trigger/treasure_unlock_task.py</a><a href="#固定-box-按鈕檢測-中央文本帶-無-ocr" style="margin-left:0px">固定 Box 按鈕檢測（中央文本帶，無 OCR）</a><a href="#action-生命週期-等條件-動作-驗證" style="margin-left:0px">Action 生命週期：等條件 → 動作 → 驗證</a><a href="#迴圈與重試規範-self-loop" style="margin-left:0px">迴圈與重試規範（self.loop）</a><a href="#為什麼使用-self-loop" style="margin-left:10px">為什麼使用 self.loop</a><a href="#標準用法模式" style="margin-left:10px">標準用法模式</a><a href="#輔助星結-可射擊光圈檢測與輔助任務" style="margin-left:0px">輔助星結：可射擊光圈檢測與輔助任務</a><a href="#檢測器-src-image-glow-target-detector-py" style="margin-left:10px">檢測器 src/image/glow_target_detector.py</a><a href="#任务-src-tasks-trigger-star-link-assist-task-py" style="margin-left:10px">任务 src/tasks/trigger/star_link_assist_task.py</a><a href="#任务配置项的显示与隐藏" style="margin-left:0px">任务配置项的显示与隐藏</a><a href="#用-前缀隐藏调优项" style="margin-left:10px">用 _ 前缀隐藏调优项</a><a href="#调试任务只在-debug-模式露面" style="margin-left:10px">调试任务只在 debug 模式露面</a><a href="#配置键迁移" style="margin-left:0px">配置键迁移</a><a href="#i18n" style="margin-left:0px">i18n</a><a href="#每日委托名称的来源" style="margin-left:10px">每日委托名称的来源</a><a href="#测试" style="margin-left:0px">测试</a><a href="#运行" style="margin-left:0px">运行</a><a href="#发布" style="margin-left:0px">发布</a><a href="#目錄約定" style="margin-left:0px">目錄約定</a></nav></aside></main>
+</div><div class="page-meta"><a class="github-link" href="https://github.com/longer-sausage/ok-ap/blob/a99b7000f4887d6b6a3eaef1130757a243e2be7c/docs/dev/development.md"><img class="inline-icon" src="../../../../../assets/github-mark.svg" alt="" aria-hidden="true">在 GitHub 查看來源 ↗</a> · 頁面產生時間: 2026年12月19日</div></article><aside class="docs-toc"><h2>本頁內容</h2><nav class="toc-list"><a href="#架構" style="margin-left:0px">架構</a><a href="#目錄職責" style="margin-left:10px">目錄職責</a><a href="#頁面導航與載入" style="margin-left:0px">頁面導航與載入</a><a href="#地圖定位與傳送" style="margin-left:0px">地圖定位與傳送</a><a href="#從更新-cdn-提取地圖和家園資產" style="margin-left:10px">從更新 CDN 提取地圖和家園資產</a><a href="#彩色顯示地圖" style="margin-left:10px">彩色顯示地圖</a><a href="#使用者資料與實機配隊" style="margin-left:0px">使用者資料與實機配隊</a><a href="#巡遊排程器" style="margin-left:10px">巡遊排程器</a><a href="#路線導航與型別擴充套件" style="margin-left:10px">路線導航與型別擴充套件</a><a href="#角色模板與賬號資料" style="margin-left:10px">角色模板與賬號資料</a><a href="#戰鬥狀態與排程" style="margin-left:0px">戰鬥狀態與排程</a><a href="#自定義戰鬥後設資料" style="margin-left:10px">自定義戰鬥後設資料</a><a href="#自動收集" style="margin-left:0px">自動收集</a><a href="#小遊戲觸發任務" style="margin-left:0px">小遊戲觸發任務</a><a href="#花瓣音遊-自動演奏" style="margin-left:0px">花瓣音遊：自動演奏</a><a href="#祖贊卡之梯-自動放置圖騰" style="margin-left:0px">祖贊卡之梯：自動放置圖騰</a><a href="#寶箱開鎖-顏色帶檢測與開鎖任務" style="margin-left:0px">寶箱開鎖：顏色帶檢測與開鎖任務</a><a href="#檢測器-src-image-treasure-band-detector-py" style="margin-left:10px">檢測器 src/image/treasure_band_detector.py</a><a href="#存在性判定為什麼不用-find" style="margin-left:10px">存在性判定為什麼不用 find()</a><a href="#開鎖任務-src-tasks-trigger-treasure-unlock-task-py" style="margin-left:10px">開鎖任務 src/tasks/trigger/treasure_unlock_task.py</a><a href="#固定-box-按鈕檢測-中央文本帶-無-ocr" style="margin-left:0px">固定 Box 按鈕檢測（中央文本帶，無 OCR）</a><a href="#迴圈與重試規範-self-loop" style="margin-left:0px">迴圈與重試規範（self.loop）</a><a href="#為什麼使用-self-loop" style="margin-left:10px">為什麼使用 self.loop</a><a href="#輸入重試" style="margin-left:10px">輸入重試</a><a href="#輔助星結-可射擊光圈檢測與輔助任務" style="margin-left:0px">輔助星結：可射擊光圈檢測與輔助任務</a><a href="#檢測器-src-image-glow-target-detector-py" style="margin-left:10px">檢測器 src/image/glow_target_detector.py</a><a href="#任务-src-tasks-trigger-star-link-assist-task-py" style="margin-left:10px">任务 src/tasks/trigger/star_link_assist_task.py</a><a href="#任务配置项的显示与隐藏" style="margin-left:0px">任务配置项的显示与隐藏</a><a href="#用-前缀隐藏调优项" style="margin-left:10px">用 _ 前缀隐藏调优项</a><a href="#调试任务只在-debug-模式露面" style="margin-left:10px">调试任务只在 debug 模式露面</a><a href="#配置键迁移" style="margin-left:0px">配置键迁移</a><a href="#i18n" style="margin-left:0px">i18n</a><a href="#同步游戏文本" style="margin-left:10px">同步游戏文本</a><a href="#源千代活动入口" style="margin-left:10px">源千代活动入口</a><a href="#每日委托名称的来源" style="margin-left:10px">每日委托名称的来源</a><a href="#测试" style="margin-left:0px">测试</a><a href="#运行" style="margin-left:0px">运行</a><a href="#发布" style="margin-left:0px">发布</a><a href="#目錄約定" style="margin-left:0px">目錄約定</a></nav></aside></main>
   <footer class="site-footer"><div class="container footer-row"><span>以 AGPL-3.0 授權開源。文件由專案原始碼自動產生。</span><div class="footer-links"><a class="github-link" href="https://github.com/longer-sausage/ok-ap"><img class="inline-icon" src="../../../../../assets/github-mark.svg" alt="" aria-hidden="true">GitHub</a><a href="../../../../../zh-TW/">全部專案</a></div></div></footer>
   <script src="../../../../../assets/site.js?v=0be4bd0116" defer></script></body></html>

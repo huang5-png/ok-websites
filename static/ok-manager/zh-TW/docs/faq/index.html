@@ -7,7 +7,7 @@
   <meta property="og:image" content="https://ok-script.com/assets/social/ok-manager.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="320"><meta property="og:image:height" content="320"><meta property="og:image:alt" content="ok-manager">
   <meta property="og:image" content="https://ok-script.com/assets/social/ok-manager-zh-tw.png"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="ok-manager — OK腳本管家 · 多遊戲日常 · Windows">
   <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="常見問題 · 中文 · ok-manager · 繁體中文"><meta name="twitter:description" content="改用 Mirror醬 高速下載。它需要 CDK，同一個 CDK 適用於所有支援 Mirror醬 的專案，在「設定」中 — ok-manager 繁體中文文件"><meta name="twitter:image" content="https://ok-script.com/assets/social/ok-manager-zh-tw.png"><meta name="twitter:image:alt" content="ok-manager — OK腳本管家 · 多遊戲日常 · Windows">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"常見問題 · 中文 · ok-manager · 繁體中文","description":"改用 Mirror醬 高速下載。它需要 CDK，同一個 CDK 適用於所有支援 Mirror醬 的專案，在「設定」中 — ok-manager 繁體中文文件","url":"https://ok-script.com/ok-manager/zh-TW/docs/faq/","inLanguage":"zh-TW","dateModified":"2026-12-13T10:31:47+08:00","image":"https://ok-script.com/assets/social/ok-manager-zh-tw.png","author":{"@type":"Organization","name":"ok-manager","url":"https://github.com/ok-oldking/ok-manager"},"isPartOf":{"@type":"WebSite","name":"OK Automation","url":"https://ok-script.com"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ok-manager","item":"https://ok-script.com/ok-manager/zh-TW/"},{"@type":"ListItem","position":2,"name":"文件","item":"https://ok-script.com/ok-manager/zh-TW/docs/"},{"@type":"ListItem","position":3,"name":"常見問題","item":"https://ok-script.com/ok-manager/zh-TW/docs/faq/"}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"常見問題 · 中文 · ok-manager · 繁體中文","description":"改用 Mirror醬 高速下載。它需要 CDK，同一個 CDK 適用於所有支援 Mirror醬 的專案，在「設定」中 — ok-manager 繁體中文文件","url":"https://ok-script.com/ok-manager/zh-TW/docs/faq/","inLanguage":"zh-TW","dateModified":"2026-12-18T23:59:48+08:00","image":"https://ok-script.com/assets/social/ok-manager-zh-tw.png","author":{"@type":"Organization","name":"ok-manager","url":"https://github.com/ok-oldking/ok-manager"},"isPartOf":{"@type":"WebSite","name":"OK Automation","url":"https://ok-script.com"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ok-manager","item":"https://ok-script.com/ok-manager/zh-TW/"},{"@type":"ListItem","position":2,"name":"文件","item":"https://ok-script.com/ok-manager/zh-TW/docs/"},{"@type":"ListItem","position":3,"name":"常見問題","item":"https://ok-script.com/ok-manager/zh-TW/docs/faq/"}]}]}</script>
 
   <link rel="icon" href="../../../../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../../../assets/site.css?v=df803d22ad">
   <script>try{document.documentElement.dataset.theme=localStorage.getItem('ok-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')}catch(e){}</script>
@@ -63,8 +63,15 @@
 </ul>
 <h3 id="專案卡住了-佇列不往下走">專案卡住了，佇列不往下走？</h3>
 <p>在專案卡片底部的超時下拉框中設定執行超時（預設 1 小時）。超時後該專案會被結束並記為失敗，佇列繼續執行後面的專案。可以在「執行報告」中檢視卡住時的截圖。</p>
+<h3 id="子會話中的-maaend-啟動後一直沒有視窗怎麼辦">子會話中的 MaaEnd 啟動後一直沒有視窗怎麼辦？</h3>
+<p>管家在啟動 MaaEnd 自動任務前會檢查子會話工作列是否響應，最多等 30 秒。若啟動 3 分鐘後仍沒有主視窗，且本次程序的 <code>debug/mxu-tauri.log</code> 顯示主 WebView 建立尚未完成，管家會結束該任務並記錄失敗。證據不足時仍按專案超時設定處理。可等子會話桌面載入完畢後重試。若仍然卡住，請保留同一時段的管家匯出日誌和 MaaEnd 的上述日誌，分享前先檢查隱私資訊。</p>
+<h3 id="bettergi-一條龍已結束-為什麼還在等待">BetterGI 一條龍已結束，為什麼還在等待？</h3>
+<p>建議在實際使用的一條龍配置中將「完成後操作」設為「關閉遊戲和軟體」。若管家確認配置會保留 BetterGI，收到「一條龍和配置組任務結束」後會等待 30 秒，再結束仍在執行的程序樹，可能同時關閉遊戲。無法確認當前配置時，管家繼續等待程式退出或專案超時。明確的子任務失敗或每日獎勵未領取仍會記為失敗。</p>
+<p>如果 BetterGI 明確重試同一任務，之前那次執行異常仍會出現在日誌中，但不會單獨導致整輪失敗。最後一次嘗試仍報錯時，管家會保留失敗結果。</p>
 <h3 id="專案執行失敗了-去哪裡看原因">專案執行失敗了，去哪裡看原因？</h3>
 <p>在專案卡片上點選「執行報告」，或開啟「執行報告」頁檢視最近 7 天的記錄。「即時日誌」頁可以看到執行中的輸出。</p>
+<h3 id="絕區零一條龍退出碼為-0-為什麼報告顯示失敗">絕區零一條龍退出碼為 0，為什麼報告顯示失敗？</h3>
+<p>退出碼 0 表示啟動器正常退出。一條龍如果明確輸出「指令[ 一條龍 ] 執行失敗」，管理器會等它關完遊戲再將任務記為失敗。中途出現「未知畫面」並重試不會單獨觸發這個判定。若卡在月卡彈窗，可先手動領取，再重新執行。</p>
 <h3 id="今日已完成-是幾點重新整理">「今日已完成」是幾點重新整理？</h3>
 <p>預設每天 05:00（按電腦時間），可以在「設定」的「每日重新整理時間」中修改。</p>
 <h2 id="子會話">子會話</h2>
@@ -77,15 +84,23 @@
 <li>家庭版不能作為遠端桌面主機，連線失敗時建議升級到專業版。</li>
 <li>用 Windows 自帶的「遠端桌面連線」（mstsc）連線 <code>127.0.0.2</code>，用同一個賬戶登入。如果它也黑屏或斷開，就是 Windows 遠端桌面本身的問題，需要先解決它，子會話才能使用。</li>
 </ol>
+<h3 id="使用-uu-遠端時怎樣避免-mumu-被關閉">使用 UU 遠端時怎樣避免 MuMu 被關閉？</h3>
+<p>先登入子會話，再啟動 MuMu。MuMu 和 UU 遠端客戶端同時執行時，即使停用了 UU 自啟動，登入新子會話仍可能關閉 MuMu。手動登入時管家會先詢問，自動佇列會跳過這次登入並繼續執行其他目標。已登入的子會話可以繼續複用。管家不會關閉 UU 遠端。</p>
 <h3 id="不想用子會話-或者和其他軟體衝突">不想用子會話，或者和其他軟體衝突？</h3>
 <p>在專案卡片上把執行位置改為「主桌面」，專案就會像手動執行一樣在當前桌面執行。部分遠端控制軟體的虛擬顯示器可能和子會話衝突，這時也可以改用主桌面。</p>
 <h3 id="預覽畫面卡住-但執行報告顯示遊戲正常">預覽畫面卡住，但執行報告顯示遊戲正常？</h3>
-<p>在「子會話」頁的設定中關閉「直連畫面」，改用遠端桌面畫面。預覽隻影響你看到的畫面，不影響指令碼執行。</p>
+<p>「直連畫面」連續約 5 秒沒有更新時，預覽會自動顯示遠端桌面畫面。收到新畫面後，預覽會恢復直連。如果經常卡住，可以在「子會話」頁的設定中關閉「直連畫面」。切換預覽方式不影響指令碼執行。</p>
 <h3 id="在預覽裡移動滑鼠不能轉動遊戲視角">在預覽裡移動滑鼠不能轉動遊戲視角？</h3>
 <p>點選預覽標題欄上的「遊戲滑鼠」，滑鼠移動就會發送到子會話裡；按住 Alt 可以臨時釋放滑鼠。需要親自玩時，可以點選「全屏」。</p>
 <h3 id="遊戲很卡-或者只用了核顯">遊戲很卡，或者只用了核顯？</h3>
 <p>在「設定 → 遊戲顯示卡」中為所有已支援的遊戲一鍵指定獨立顯示卡，主桌面和子會話都生效。也可以在「子會話」頁降低幀率，減少 GPU 和 CPU 佔用。</p>
 <h2 id="其他">其他</h2>
+<h3 id="qq-機器人收不到通知怎麼辦">QQ 機器人收不到通知怎麼辦？</h3>
+<ol>
+<li>在 NapCat、LLOneBot 或 Lagrange 中開啟 OneBot v11 HTTP 服務。填寫完整服務地址，例如 <code>http://127.0.0.1:3000</code>，埠以實際配置為準。管理器會自動補上 <code>/send_msg</code>。</li>
+<li>如果服務啟用了訪問令牌，請填寫對應令牌。收件人填寫數字 QQ 號或群號，多個號碼用逗號分隔。此渠道不支援直接使用 QQ 開放平臺的應用憑據或 OpenID。</li>
+<li>點選「傳送測試」。如果返回內容異常，檢查埠是否指向 HTTP 服務。錯誤中的 <code>group_id #2</code> 表示群號列表中的第二項。</li>
+</ol>
 <h3 id="解除安裝專案會刪除什麼">解除安裝專案會刪除什麼？</h3>
 <p>會永久刪除該專案的安裝資料夾，包括裡面的配置，無法恢復。如果新增的是本地 Git 倉庫，則只從列表移除，不會刪除檔案。</p>
 <h3 id="可以切換語言和主題嗎">可以切換語言和主題嗎？</h3>
@@ -96,6 +111,6 @@
 <li>子會話裡的畫面或卡住問題，再附上「執行報告」中對應的截圖。</li>
 <li>上傳前請遮住賬號等個人資訊。</li>
 </ol>
-</div><div class="page-meta"><a class="github-link" href="https://github.com/ok-oldking/ok-manager/blob/143adde7970085aa642d840557d2f621cd338dfd/docs/faq.md"><img class="inline-icon" src="../../../../assets/github-mark.svg" alt="" aria-hidden="true">在 GitHub 查看來源 ↗</a> · 頁面產生時間: 2026年12月16日</div></article><aside class="docs-toc"><h2>本頁內容</h2><nav class="toc-list"><a href="#下載與更新" style="margin-left:0px">下載與更新</a><a href="#github-下載很慢怎麼辦" style="margin-left:10px">GitHub 下載很慢怎麼辦？</a><a href="#怎麼更新" style="margin-left:10px">怎麼更新？</a><a href="#為什麼需要管理員許可權" style="margin-left:10px">為什麼需要管理員許可權？</a><a href="#佇列與執行" style="margin-left:0px">佇列與執行</a><a href="#加入佇列後只打開了介面-不執行任務" style="margin-left:10px">加入佇列後只打開了介面，不執行任務？</a><a href="#專案卡住了-佇列不往下走" style="margin-left:10px">專案卡住了，佇列不往下走？</a><a href="#專案執行失敗了-去哪裡看原因" style="margin-left:10px">專案執行失敗了，去哪裡看原因？</a><a href="#今日已完成-是幾點重新整理" style="margin-left:10px">「今日已完成」是幾點重新整理？</a><a href="#子會話" style="margin-left:0px">子會話</a><a href="#連線失敗或黑屏後斷開怎麼辦" style="margin-left:10px">連線失敗或黑屏後斷開怎麼辦？</a><a href="#不想用子會話-或者和其他軟體衝突" style="margin-left:10px">不想用子會話，或者和其他軟體衝突？</a><a href="#預覽畫面卡住-但執行報告顯示遊戲正常" style="margin-left:10px">預覽畫面卡住，但執行報告顯示遊戲正常？</a><a href="#在預覽裡移動滑鼠不能轉動遊戲視角" style="margin-left:10px">在預覽裡移動滑鼠不能轉動遊戲視角？</a><a href="#遊戲很卡-或者只用了核顯" style="margin-left:10px">遊戲很卡，或者只用了核顯？</a><a href="#其他" style="margin-left:0px">其他</a><a href="#解除安裝專案會刪除什麼" style="margin-left:10px">解除安裝專案會刪除什麼？</a><a href="#可以切換語言和主題嗎" style="margin-left:10px">可以切換語言和主題嗎？</a><a href="#反饋問題時需要附帶什麼" style="margin-left:10px">反饋問題時需要附帶什麼？</a></nav></aside></main>
+</div><div class="page-meta"><a class="github-link" href="https://github.com/ok-oldking/ok-manager/blob/168094b128db67db7b77942280f136dbf8b3cc31/docs/faq.md"><img class="inline-icon" src="../../../../assets/github-mark.svg" alt="" aria-hidden="true">在 GitHub 查看來源 ↗</a> · 頁面產生時間: 2026年12月19日</div></article><aside class="docs-toc"><h2>本頁內容</h2><nav class="toc-list"><a href="#下載與更新" style="margin-left:0px">下載與更新</a><a href="#github-下載很慢怎麼辦" style="margin-left:10px">GitHub 下載很慢怎麼辦？</a><a href="#怎麼更新" style="margin-left:10px">怎麼更新？</a><a href="#為什麼需要管理員許可權" style="margin-left:10px">為什麼需要管理員許可權？</a><a href="#佇列與執行" style="margin-left:0px">佇列與執行</a><a href="#加入佇列後只打開了介面-不執行任務" style="margin-left:10px">加入佇列後只打開了介面，不執行任務？</a><a href="#專案卡住了-佇列不往下走" style="margin-left:10px">專案卡住了，佇列不往下走？</a><a href="#子會話中的-maaend-啟動後一直沒有視窗怎麼辦" style="margin-left:10px">子會話中的 MaaEnd 啟動後一直沒有視窗怎麼辦？</a><a href="#bettergi-一條龍已結束-為什麼還在等待" style="margin-left:10px">BetterGI 一條龍已結束，為什麼還在等待？</a><a href="#專案執行失敗了-去哪裡看原因" style="margin-left:10px">專案執行失敗了，去哪裡看原因？</a><a href="#絕區零一條龍退出碼為-0-為什麼報告顯示失敗" style="margin-left:10px">絕區零一條龍退出碼為 0，為什麼報告顯示失敗？</a><a href="#今日已完成-是幾點重新整理" style="margin-left:10px">「今日已完成」是幾點重新整理？</a><a href="#子會話" style="margin-left:0px">子會話</a><a href="#連線失敗或黑屏後斷開怎麼辦" style="margin-left:10px">連線失敗或黑屏後斷開怎麼辦？</a><a href="#使用-uu-遠端時怎樣避免-mumu-被關閉" style="margin-left:10px">使用 UU 遠端時怎樣避免 MuMu 被關閉？</a><a href="#不想用子會話-或者和其他軟體衝突" style="margin-left:10px">不想用子會話，或者和其他軟體衝突？</a><a href="#預覽畫面卡住-但執行報告顯示遊戲正常" style="margin-left:10px">預覽畫面卡住，但執行報告顯示遊戲正常？</a><a href="#在預覽裡移動滑鼠不能轉動遊戲視角" style="margin-left:10px">在預覽裡移動滑鼠不能轉動遊戲視角？</a><a href="#遊戲很卡-或者只用了核顯" style="margin-left:10px">遊戲很卡，或者只用了核顯？</a><a href="#其他" style="margin-left:0px">其他</a><a href="#qq-機器人收不到通知怎麼辦" style="margin-left:10px">QQ 機器人收不到通知怎麼辦？</a><a href="#解除安裝專案會刪除什麼" style="margin-left:10px">解除安裝專案會刪除什麼？</a><a href="#可以切換語言和主題嗎" style="margin-left:10px">可以切換語言和主題嗎？</a><a href="#反饋問題時需要附帶什麼" style="margin-left:10px">反饋問題時需要附帶什麼？</a></nav></aside></main>
   <footer class="site-footer"><div class="container footer-row"><span>以 AGPL-3.0 授權開源。文件由專案原始碼自動產生。</span><div class="footer-links"><a class="github-link" href="https://github.com/ok-oldking/ok-manager"><img class="inline-icon" src="../../../../assets/github-mark.svg" alt="" aria-hidden="true">GitHub</a><a href="../../../../zh-TW/">全部專案</a></div></div></footer>
   <script src="../../../../assets/site.js?v=0be4bd0116" defer></script></body></html>

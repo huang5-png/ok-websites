@@ -1,0 +1,385 @@
+<!doctype html><html lang="zh-TW" data-theme="light" itemscope itemtype="https://schema.org/WebPage"><head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+  <title>截圖狀態迴圈 · 开发 · ok-ap · 繁體中文</title><meta name="description" content="遊戲可以丟掉任意一次輸入，系統報告發送成功也可能看不到變化。 任務由當前畫面決定下一步。 所有帶超時的遊戲輪詢都走 — ok-ap 繁體中文文件"><meta name="keywords" content="ok-ap, okap, GitHub, longer-sausage/ok-ap, longer-sausage, 藍色星原：旅謠, 視覺自動化, Windows, 遊戲自動化, 電腦視覺, 圖像辨識, 開源軟體, Windows 自動化, documentation, 文件"><meta name="author" content="longer-sausage">
+  <meta itemprop="name" content="截圖狀態迴圈 · 开发 · ok-ap · 繁體中文"><meta itemprop="image" content="https://ok-script.com/assets/social/ok-ap.jpg"><link rel="image_src" href="https://ok-script.com/assets/social/ok-ap.jpg">
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1"><meta name="googlebot" content="index,follow"><link rel="canonical" href="https://ok-script.com/ok-ap/zh-TW/docs/dev/screen_loops/">
+  <meta property="og:type" content="article"><meta property="og:site_name" content="OK Automation"><meta property="og:locale" content="zh_TW"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:title" content="截圖狀態迴圈 · 开发 · ok-ap · 繁體中文"><meta property="og:description" content="遊戲可以丟掉任意一次輸入，系統報告發送成功也可能看不到變化。 任務由當前畫面決定下一步。 所有帶超時的遊戲輪詢都走 — ok-ap 繁體中文文件" itemprop="description"><meta property="og:url" content="https://ok-script.com/ok-ap/zh-TW/docs/dev/screen_loops/">
+  <meta property="og:image" content="https://ok-script.com/assets/social/ok-ap.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="320"><meta property="og:image:height" content="320"><meta property="og:image:alt" content="ok-ap">
+  <meta property="og:image" content="https://ok-script.com/assets/social/ok-ap-zh-tw.png"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="ok-ap — 藍色星原：旅謠 · 視覺自動化 · Windows">
+  <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="截圖狀態迴圈 · 开发 · ok-ap · 繁體中文"><meta name="twitter:description" content="遊戲可以丟掉任意一次輸入，系統報告發送成功也可能看不到變化。 任務由當前畫面決定下一步。 所有帶超時的遊戲輪詢都走 — ok-ap 繁體中文文件"><meta name="twitter:image" content="https://ok-script.com/assets/social/ok-ap-zh-tw.png"><meta name="twitter:image:alt" content="ok-ap — 藍色星原：旅謠 · 視覺自動化 · Windows">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"截圖狀態迴圈 · 开发 · ok-ap · 繁體中文","description":"遊戲可以丟掉任意一次輸入，系統報告發送成功也可能看不到變化。 任務由當前畫面決定下一步。 所有帶超時的遊戲輪詢都走 — ok-ap 繁體中文文件","url":"https://ok-script.com/ok-ap/zh-TW/docs/dev/screen_loops/","inLanguage":"zh-TW","dateModified":"2026-12-18T17:13:43+08:00","image":"https://ok-script.com/assets/social/ok-ap-zh-tw.png","author":{"@type":"Organization","name":"ok-ap","url":"https://github.com/longer-sausage/ok-ap"},"isPartOf":{"@type":"WebSite","name":"OK Automation","url":"https://ok-script.com"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ok-ap","item":"https://ok-script.com/ok-ap/zh-TW/"},{"@type":"ListItem","position":2,"name":"文件","item":"https://ok-script.com/ok-ap/zh-TW/docs/"},{"@type":"ListItem","position":3,"name":"截圖狀態迴圈","item":"https://ok-script.com/ok-ap/zh-TW/docs/dev/screen_loops/"}]}]}</script>
+
+  <link rel="icon" href="../../../../../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../../../../assets/site.css?v=df803d22ad">
+  <script>try{document.documentElement.dataset.theme=localStorage.getItem('ok-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')}catch(e){}</script>
+  </head><body><a class="skip-link" href="#main">跳到正文</a>
+  <header class="site-header"><nav class="container nav" aria-label="Primary">
+    <div class="custom-dropdown project-switcher" data-dropdown>
+    <button class="dropdown-trigger project-trigger" type="button" data-dropdown-trigger aria-haspopup="menu" aria-expanded="false"><span class="dropdown-current-icon"><img src="https://ok-script.com/assets/social/ok-ap.jpg" srcset="../../../../../assets/project-icons/ok-ap.webp 1x" alt="" width="27" height="27" decoding="async"></span><span>ok-ap</span><span class="dropdown-arrow" aria-hidden="true">⌄</span></button>
+    <div class="dropdown-menu project-menu" data-dropdown-menu role="menu" hidden><a class="dropdown-option" role="menuitem" href="../../../../../zh-TW/"><span class="dropdown-option-icon"><img src="../../../../../assets/project-icons/ok-script.svg" alt="" width="27" height="27" loading="lazy" decoding="async"></span><span>ok-script</span></a><a class="dropdown-option" role="menuitem" href="../../../../../ok-ww/zh-TW/"><span class="dropdown-option-icon"><img src="../../../../../assets/project-icons/ok-ww.webp" alt="" width="27" height="27" loading="lazy" decoding="async"></span><span>ok-ww</span></a><a class="dropdown-option" role="menuitem" href="../../../../../ok-manager/zh-TW/"><span class="dropdown-option-icon"><img src="../../../../../assets/project-icons/ok-manager.svg" alt="" width="27" height="27" loading="lazy" decoding="async"></span><span>ok-manager</span></a><a class="dropdown-option" role="menuitem" href="../../../../../ok-nte/zh-TW/"><span class="dropdown-option-icon"><img src="../../../../../assets/project-icons/ok-nte.webp" alt="" width="27" height="27" loading="lazy" decoding="async"></span><span>ok-nte</span></a><a class="dropdown-option" role="menuitem" href="../../../../../ok-star-resonance/zh-TW/"><span class="dropdown-option-icon"><img src="../../../../../assets/project-icons/ok-star-resonance.webp" alt="" width="27" height="27" loading="lazy" decoding="async"></span><span>ok-star-resonance</span></a><a class="dropdown-option" role="menuitem" href="../../../../../ok-end-field/zh-TW/"><span class="dropdown-option-icon"><img src="../../../../../assets/project-icons/ok-end-field.webp" alt="" width="27" height="27" loading="lazy" decoding="async"></span><span>ok-end-field</span></a><a class="dropdown-option" role="menuitem" href="../../../../../ok-onmyoji/zh-TW/"><span class="dropdown-option-icon"><img src="../../../../../assets/project-icons/ok-onmyoji.webp" alt="" width="27" height="27" loading="lazy" decoding="async"></span><span>ok-Onmyoji</span></a><a class="dropdown-option" role="menuitem" href="../../../../../ok-sp/zh-TW/"><span class="dropdown-option-icon"><img src="../../../../../assets/project-icons/ok-sp.webp" alt="" width="27" height="27" loading="lazy" decoding="async"></span><span>ok-sp</span></a><a class="dropdown-option" role="menuitem" href="../../../../../ok-kibo/zh-TW/"><span class="dropdown-option-icon"><img src="../../../../../assets/project-icons/ok-kibo.webp" alt="" width="27" height="27" loading="lazy" decoding="async"></span><span>ok-kibo</span></a><a class="dropdown-option" role="menuitem" href="../../../" aria-current="page"><span class="dropdown-option-icon"><img src="../../../../../assets/project-icons/ok-ap.webp" alt="" width="27" height="27" loading="lazy" decoding="async"></span><span>ok-ap</span></a><a class="dropdown-option" role="menuitem" href="../../../../../ok-gf2/zh-TW/"><span class="dropdown-option-icon"><img src="../../../../../assets/project-icons/ok-gf2.webp" alt="" width="27" height="27" loading="lazy" decoding="async"></span><span>ok-gf2</span></a><a class="dropdown-option" role="menuitem" href="../../../../../ok-duet-night-abyss/zh-TW/"><span class="dropdown-option-icon"><img src="../../../../../assets/project-icons/ok-duet-night-abyss.webp" alt="" width="27" height="27" loading="lazy" decoding="async"></span><span>ok-duet-night-abyss</span></a><a class="dropdown-option" role="menuitem" href="../../../../../ok-bd2/zh-TW/"><span class="dropdown-option-icon"><img src="../../../../../assets/project-icons/ok-bd2.webp" alt="" width="27" height="27" loading="lazy" decoding="async"></span><span>ok-bd2</span></a></div>
+  </div>
+    <div class="nav-links" data-nav-links>
+      <a href="../../" aria-current="page">文件</a>
+      <a href="../../../../../zh-TW/#projects">專案</a>
+      <a class="github-link" href="https://github.com/longer-sausage/ok-ap"><img class="inline-icon" src="../../../../../assets/github-mark.svg" alt="" aria-hidden="true">GitHub</a>
+    </div>
+    <div class="nav-actions">
+      <div class="custom-dropdown language-dropdown" data-dropdown>
+    <button class="dropdown-trigger language-trigger" type="button" data-dropdown-trigger aria-haspopup="menu" aria-expanded="false" aria-label="Language"><span class="language-symbol" aria-hidden="true">文</span><span>繁體中文</span><span class="dropdown-arrow" aria-hidden="true">⌄</span></button>
+    <div class="dropdown-menu language-menu" data-dropdown-menu role="menu" hidden><a class="dropdown-option language-option" role="menuitem" href="../../../../docs/" data-language-code="zh-CN"><span class="language-code">zh-CN</span><span>简体中文</span></a><a class="dropdown-option language-option" role="menuitem" href="../../" data-language-code="zh-TW" aria-current="page"><span class="language-code">zh-TW</span><span>繁體中文</span></a></div>
+  </div>
+      <button class="icon-button" type="button" data-theme-toggle aria-label="切換明暗模式" title="切換明暗模式">◐</button>
+      <button class="icon-button menu-button" type="button" data-menu aria-label="開啟選單" aria-expanded="false">☰</button>
+    </div>
+  </nav></header><main id="main" class="docs-layout"><aside class="docs-sidebar"><h2>文件目錄</h2><nav class="docs-nav" aria-label="文件目錄"><a href="../../">專案首頁</a><a href="../../workshop/">創意工坊</a><a href="../quickstart/">快速上手</a><a href="../development/">開發指南</a><a href="../super_queue/">超級佇列</a><a href="./" class="active" aria-current="page">截圖狀態迴圈</a><a href="../jenga_judgment/">祖贊卡之梯判定分析</a></nav></aside><article class="docs-main"><div class="breadcrumb"><a href="../../../">ok-ap</a><span>/</span><span>文件</span></div><div class="markdown-body"><h1 id="截圖狀態迴圈">截圖狀態迴圈</h1>
+<p>遊戲可以丟掉任意一次輸入，系統報告發送成功也可能看不到變化。
+任務由當前畫面決定下一步。
+所有帶超時的遊戲輪詢都走 <code>BaseGameTask.loop</code>，每幀檢測可以直接使用模板、OCR、按鈕、顏色、位置或文末的識別器。</p>
+<h2 id="頁面切換">頁面切換</h2>
+<pre><code class="language-python">def open_panel(self):
+    next_input = 0.0
+    for frame in self.loop(time_out=10):
+        if frame is None or self.is_loading_screen(frame):
+            continue
+        if self._panel_ready(frame):
+            return
+        if self.active_time() &lt; next_input or not self._on_source_page(frame):
+            continue
+        if button := self.find_one(FeatureList.some_btn, frame=frame):
+            self.click(button)
+            next_input = self.active_time() + 0.4
+    # 仍未见目标时由 self.loop 抛出 TimeoutError
+</code></pre>
+<p><code>_panel_ready</code> 和 <code>_on_source_page</code> 代表該業務的兩個畫面判據。
+對快捷鍵可用同樣的結構，在確認原頁面後呼叫 <code>self.send_key</code>。
+每次迭代將同一張 <code>frame</code> 傳給本輪所有判據。
+目標和原按鈕同時可見時優先處理目標。
+彈窗遮擋時只處理彈窗，下一輪重新定位下層控制元件。</p>
+<p><code>self.loop</code> 預設自動取幀、按活躍時間超時並檢查佇列取消。
+可設定 <code>raise_if_time_out=False</code>，在迴圈結束後丟擲具體業務異常。
+選擇 <code>yield_frame=False</code> 時，由內層迴圈負責取幀，或僅用於與畫面無關的計時。
+<code>sleep</code> 和冷卻時間只用於限制輸入速率。</p>
+<h2 id="不同輸入如何補發">不同輸入如何補發</h2>
+<table>
+<thead>
+<tr>
+<th>場景</th>
+<th>新幀上需要核對的事實</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>登入、返回、傳送</td>
+<td>原頁面入口仍可辨認才補發。進入載入後停止向舊頁面輸入，繼續核驗目的地。</td>
+</tr>
+<tr>
+<td>核取方塊、騎乘、鎖定</td>
+<td>當前狀態明確與目標相反才切換。未知狀態不切換。</td>
+</tr>
+<tr>
+<td>數字輸入、數量增減</td>
+<td>讀回字段，核對目標數量、上下限和材料。重新填寫前恢復到可替換整個欄位的狀態。</td>
+</tr>
+<tr>
+<td>滾輪、拖拽、移動</td>
+<td>比較同一列表的畫面或位置變化。丟一次滾輪不能判定已到底。長按在取消、失焦、超時或異常時仍須鬆開。</td>
+</tr>
+<tr>
+<td>限時按鍵、連擊</td>
+<td>重新識別時機和可用性。只在有效視窗內補發，避免補按上一輪的按鍵。</td>
+</tr>
+<tr>
+<td>購買、提交、生產</td>
+<td>先核對物件和消耗，按業務要求只記一次待核對。原提交條件仍完整成立時才節流補發。數量、槽位或頁面已變化就停止補發。結果不明時保留現場，禁止重新提交整個批次。</td>
+</tr>
+</tbody></table>
+<h2 id="驗證">驗證</h2>
+<p>用截圖序列或測試替身讓前幾次輸入被吞，穿插空幀、載入和不同頁面。
+檢查每次輸入都來自對應新幀，抵達目標後沒有多餘操作。
+測試還應覆蓋開始時目標已達、原頁面一直不變、一次提交發生延遲、按下期間取消等情形。
+可參考 <code>tests/test_account_login.py</code>、<code>tests/test_routes.py</code> 和 <code>tests/test_detectors.py</code>。</p>
+<h2 id="單幀識別器">單幀識別器</h2>
+<h3 id="hit-統一命中表示"><code>Hit</code>：統一命中表示</h3>
+<p>四類識別源原始返回值各不相同（<code>Box | None</code> / <code>list[Box]</code> / …），統一歸一成 <code>Hit</code>：</p>
+<pre><code class="language-python">@dataclass
+class Hit:
+    box: Box  # 可直接 click() 的目标框（唯一必需字段）
+    confidence: float = 1.0
+    source: str = &quot;&quot;  # 识别源标识，见 SOURCE_* 常量
+    text: str = &quot;&quot;  # OCR 命中文本；非 OCR 源为空串
+    raw: object = None  # 原始结果对象，见下
+    metrics: dict = field(default_factory=dict)
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>欄位</th>
+<th>說明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>box</code></td>
+<td>唯一必需。幀座標，可直接 <code>click()</code> / <code>draw_boxes()</code></td>
+</tr>
+<tr>
+<td><code>confidence</code></td>
+<td>0~1；未知時 1.0</td>
+</tr>
+<tr>
+<td><code>source</code></td>
+<td><code>SOURCE_TEMPLATE</code> / <code>SOURCE_YOLO</code> / <code>SOURCE_OCR</code> / <code>SOURCE_BUTTON</code> / <code>SOURCE_PREDICATE</code>；取反判據為原判據名</td>
+</tr>
+<tr>
+<td><code>text</code></td>
+<td>OCR 命中的文字，可直接用於日誌或分支判斷</td>
+</tr>
+<tr>
+<td><code>raw</code></td>
+<td>原始結果：OCR 是 <code>list[Box]</code>，模板/按鈕是 <code>Box</code>。<strong>需要識別器特有欄位時從這裡取</strong>，避免歸一化時丟資訊</td>
+</tr>
+<tr>
+<td><code>metrics</code></td>
+<td>預留的指標字典</td>
+</tr>
+</tbody></table>
+<p><code>Hit.__bool__</code> 恆為 <code>True</code> —— 未命中時 <code>detect()</code> 返回的是 <code>None</code>，不是空 Hit。
+所以 <code>if hit:</code> 是可靠的。</p>
+<pre><code class="language-python">detector = self._resolve_detector(TemplateDetector(FeatureList.main_ui))
+if hit := detector.detect(frame):
+    self.log_debug(f&quot;主界面标志位于 {hit.box}&quot;)
+</code></pre>
+<h3 id="五個介面卡-含全部引數">五個介面卡（含全部引數）</h3>
+<h4 id="templatedetector-模板匹配"><code>TemplateDetector</code> —— 模板匹配</h4>
+<p>包裝 <code>find_feature</code> / <code>find_one</code>。</p>
+<pre><code class="language-python">TemplateDetector(
+    feature,  # 必填。FeatureList 成员或字符串
+    box=None,  # 搜索区域。None 时沿用 coco 标注位置 ±variance
+    horizontal_variance=0.0,
+    vertical_variance=0.0,
+    threshold=0,  # 匹配阈值；0 = 框架默认
+    target_height=0,  # 目标缩放高度；0 = 不缩放
+    mask_function=None,  # 掩膜函数，如 make_hsv_isolator(...)
+    use_gray_scale=False,
+    canny_lower=0,
+    canny_higher=0,
+    name=None,  # 判据名；缺省用特征名
+    use_find_one=False,  # True 走 find_one，False 走 find_feature
+)
+</code></pre>
+<p>⚠️ <strong><code>box</code> 的預設行為是陷阱</strong>：<code>find_feature</code> 不傳 box 時只搜 coco 標註位置 ± variance
+（<code>DEFAULT_VARIANCE = 0.05</code>）。<strong>會移動的圖示必須顯式傳 <code>box</code></strong>，否則永遠搜不到。</p>
+<p>⚠️ <strong><code>horizontal_variance</code> / <code>vertical_variance</code> 只在使用 <code>find_feature</code> 時生效</strong>：
+傳 0 會在呼叫處被替換為 <code>DEFAULT_VARIANCE</code>（<code>0.05</code>），即「用預設方差」而不是「零方差」；
+走 <code>use_find_one=True</code> 時兩個引數原樣透傳（0 就是 0）。</p>
+<p><code>use_find_one</code> 的選擇：</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th><code>find_feature</code>（預設）</th>
+<th><code>find_one</code></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>特徵列表</td>
+<td>❌ 不支援</td>
+<td>✅ 任一命中即可</td>
+</tr>
+<tr>
+<td>幀快取</td>
+<td>✅ 支援 <code>Frame</code> 物件</td>
+<td>—</td>
+</tr>
+</tbody></table>
+<h4 id="yolodetector-yolo-檢測"><code>YoloDetector</code> —— YOLO 檢測</h4>
+<p>包裝 <code>yolo_detect</code>。</p>
+<pre><code class="language-python">YoloDetector(
+    name,  # 必填。目标名或名称列表
+    box=None,  # 裁剪区域；同时作为 pick=&quot;center&quot; 的中心基准
+    conf=0.7,  # 置信度阈值
+    model_key=None,  # 指定模型键；None 时由框架按首个 name 解析
+    pick=PICK_MAX_CONF,  # 多候选选择策略
+    task_name=None,  # 判据名；缺省由 name 推导（多个用 _ 连接）
+)
+</code></pre>
+<p><code>pick</code> 策略（<code>PICK_*</code> 常量）：</p>
+<table>
+<thead>
+<tr>
+<th>常量</th>
+<th>值</th>
+<th>語義</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>PICK_MAX_CONF</code></td>
+<td><code>max_conf</code></td>
+<td><strong>預設</strong>。置信度最高</td>
+</tr>
+<tr>
+<td><code>PICK_FIRST</code></td>
+<td><code>first</code></td>
+<td>框架返回順序的第一個（<code>yolo_detect</code> 按 conf 降序，故接近 max_conf）</td>
+</tr>
+<tr>
+<td><code>PICK_CENTER</code></td>
+<td><code>center</code></td>
+<td>離搜尋區域中心最近；無 box 時退化到畫面中心</td>
+</tr>
+<tr>
+<td><code>PICK_LEFTMOST</code></td>
+<td><code>leftmost</code></td>
+<td>最左（<code>min(b.x)</code>）</td>
+</tr>
+<tr>
+<td><code>PICK_TOPMOST</code></td>
+<td><code>topmost</code></td>
+<td>最上（<code>min(b.y)</code>）</td>
+</tr>
+</tbody></table>
+<p>非法 <code>pick</code> 在<strong>構造時</strong>即拋 <code>ValueError</code>，不會靜默取錯候選。</p>
+<h4 id="ocrdetector-ocr-文本匹配"><code>OcrDetector</code> —— OCR 文本匹配</h4>
+<p>包裝 <code>ocr</code>。</p>
+<pre><code class="language-python">OcrDetector(
+    match,  # 必填。文本 / 列表 / 正则 / 正则列表
+    box=None,  # 识别区域；与 x/y/to_x/to_y 二选一
+    x=0,
+    y=0,
+    to_x=1,
+    to_y=1,  # 相对区域坐标
+    threshold=0,  # OCR 置信度；0 = 框架默认
+    lib=&quot;default&quot;,  # OCR 引擎名
+    target_height=0,  # 识别前缩放高度
+    pick=PICK_FIRST,  # 多候选选择策略
+    name=None,  # 判据名；缺省用 match 的可读形式
+)
+</code></pre>
+<p>⚠️ <strong>OCR 的 <code>pick</code> 預設是 <code>PICK_FIRST</code>，與 YOLO 的 <code>PICK_MAX_CONF</code> 不同</strong>。
+原因是 <code>ocr()</code> 返回的是<strong>按 y 排序</strong>的列表（<code>ok/task/task.py:818</code>），
+所以 <code>first</code> 實際含義是「最上面那個」。這個差異是刻意的。</p>
+<p><code>pick</code> 支援的策略與 YOLO 相同（<code>first</code> / <code>max_conf</code> / <code>center</code> / <code>leftmost</code> / <code>topmost</code>）。</p>
+<p><code>box</code> 與相對座標等價，後者更短：</p>
+<pre><code class="language-python">OcrDetector(&quot;确认&quot;, box=self.box_of_screen(0.55, 0.58, 0.68, 0.66))
+OcrDetector(&quot;确认&quot;, x=0.55, y=0.58, to_x=0.68, to_y=0.66)  # 等价
+</code></pre>
+<p>命中時 <code>Hit.text</code> 帶出識別到的文字：</p>
+<pre><code class="language-python">detector = self._resolve_detector(OcrDetector(&quot;确认&quot;, box=area))
+if hit := detector.detect(frame):
+    self.log_info(f&quot;识别到「{hit.text}」&quot;)
+</code></pre>
+<p>⚠️ <strong><code>ocr()</code> 內部自帶除錯框</strong>（<code>emit_draw_box(&quot;ocr&quot;+name, ...)</code>），
+使用 OCR 判據時無需重複繪製。</p>
+<h4 id="buttondetectoradapter-固定-box-按鈕檢測"><code>ButtonDetectorAdapter</code> —— 固定 Box 按鈕檢測</h4>
+<p>包裝 <code>find_button</code>（中央文本帶，無 OCR）。</p>
+<pre><code class="language-python">ButtonDetectorAdapter(
+    box,  # 必填。按钮区域，必须贴合按钮
+    thresholds=None,  # ButtonThresholds 完整阈值
+    text_hsv=None,  # 文字颜色区间
+    backdrop_hsv=None,  # 底色区间；传入即默认开启底色校验
+    require_backdrop=None,  # 显式指定是否校验底色
+    name=&quot;button&quot;,
+)
+</code></pre>
+<p>⚠️ <strong><code>box</code> 必須貼合按鈕</strong>——Box 遠大於按鈕時文本帶相對過薄，會被形狀判定拒絕。</p>
+<p>用法見 <code>development.md</code> 的「固定 Box 按鈕檢測」一節（含 <code>ButtonThresholds</code> 預設）。</p>
+<h4 id="predicatedetector-任意判據兜底"><code>PredicateDetector</code> —— 任意判據兜底</h4>
+<p>把一段自有邏輯包成判據。</p>
+<pre><code class="language-python">PredicateDetector(
+    predicate,  # 必填。frame -&gt; Box | Hit | bool | None
+    box=None,  # predicate 只返回布尔时，用它提供点击目标
+    name=&quot;predicate&quot;,
+    source=SOURCE_PREDICATE,
+)
+</code></pre>
+<p>呼叫方的返回值決定行為：</p>
+<table>
+<thead>
+<tr>
+<th>predicate 返回</th>
+<th>結果</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>Hit</code></td>
+<td>原樣返回</td>
+</tr>
+<tr>
+<td><code>Box</code></td>
+<td>包成 Hit</td>
+</tr>
+<tr>
+<td><code>True</code>（且給了 <code>box</code>）</td>
+<td>用 <code>box</code> 造 Hit</td>
+</tr>
+<tr>
+<td><code>True</code>（未給 <code>box</code>）</td>
+<td><strong>返回 None</strong> —— 沒有可點的座標</td>
+</tr>
+<tr>
+<td><code>False</code> / <code>None</code></td>
+<td>返回 None</td>
+</tr>
+</tbody></table>
+<p>這也是寫「條帶還在不在」這類<strong>自定義判定</strong>的入口：</p>
+<pre><code class="language-python">PredicateDetector(
+    lambda frame: not self._band_present(frame, band),
+    box=band,
+    name=f&quot;band_gone_y{band.y}&quot;,
+)
+</code></pre>
+<h3 id="三個組合器">三個組合器</h3>
+<table>
+<thead>
+<tr>
+<th>組合器</th>
+<th>簽名</th>
+<th>語義</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>MultiBoxDetector</code></td>
+<td><code>(detectors, name=None)</code></td>
+<td>按序取<strong>首個命中</strong>。<code>detectors</code> 為空拋 <code>ValueError</code></td>
+</tr>
+<tr>
+<td><code>FirstHitDetector</code></td>
+<td>同上</td>
+<td><code>MultiBoxDetector</code> 的語義別名（多個不同目標的優先順序選擇時更可讀）</td>
+</tr>
+<tr>
+<td><code>InvertedDetector</code></td>
+<td><code>(detector, box=None, name=None)</code></td>
+<td>取反：原判據<strong>未</strong>命中即為命中</td>
+</tr>
+<tr>
+<td><code>BlindPointDetector</code></td>
+<td><code>(x, y, name=&quot;blind_point&quot;)</code></td>
+<td>恆命中，返回指定座標</td>
+</tr>
+</tbody></table>
+<p><code>BlindPointDetector</code> 只提供座標。必須另外在同一幀確認來源頁面和可操作狀態，不能用它證明目標存在。</p>
+<p><strong><code>MultiBoxDetector</code> 可混用不同識別源</strong>，按列表順序回退，第一個命中即返回：</p>
+<pre><code class="language-python">MultiBoxDetector(
+    [
+        TemplateDetector(FeatureList.treasure_icon),  # 先试模板
+        YoloDetector(&quot;chest&quot;, box=roi, conf=0.7),  # 再试 YOLO
+        OcrDetector(&quot;开启&quot;, box=text_area),  # 最后试 OCR
+    ],
+    name=&quot;entry&quot;,
+)
+</code></pre>
+<p>⚠️ <strong><code>InvertedDetector</code> 必須顯式給 <code>box</code></strong>——點選目標無法從取反判據推出。
+未給 <code>box</code> 時<strong>永不命中</strong>（返回 <code>None</code>）。</p>
+<p>⚠️ 取反命中時 <code>Hit.source</code> 是<strong>原判據名</strong>（如 <code>not_band_gone</code>），
+因為 <code>source</code> 只在 <code>Hit</code> 上、detector 本身不持有它。</p>
+<p><code>FirstHitDetector</code> 與 <code>MultiBoxDetector</code> 行為完全相同，選哪個只看可讀性：</p>
+<ul>
+<li>判據是「同一目標的多個區域」→ <code>MultiBoxDetector</code></li>
+<li>判據是「多個不同目標的優先順序選擇」→ <code>FirstHitDetector</code></li>
+</ul>
+<h3 id="宿主繫結">宿主繫結</h3>
+<p>在進入迴圈前用 <code>self._resolve_detector(detector)</code> 繫結宿主，它會遞迴繫結組合器中的判據。
+迴圈內呼叫 <code>detector.detect(frame)</code> 獲取這一幀的命中。
+自定義判據遵守 <code>detect(frame) -&gt; Hit | None</code> 協議。
+<code>detect_with_scroll</code> 自動繫結判據，呼叫方通過 <code>visible</code> 核驗列表仍在當前頁面。</p>
+</div><div class="page-meta"><a class="github-link" href="https://github.com/longer-sausage/ok-ap/blob/a99b7000f4887d6b6a3eaef1130757a243e2be7c/docs/dev/screen_loops.md"><img class="inline-icon" src="../../../../../assets/github-mark.svg" alt="" aria-hidden="true">在 GitHub 查看來源 ↗</a> · 頁面產生時間: 2026年12月19日</div></article><aside class="docs-toc"><h2>本頁內容</h2><nav class="toc-list"><a href="#頁面切換" style="margin-left:0px">頁面切換</a><a href="#不同輸入如何補發" style="margin-left:0px">不同輸入如何補發</a><a href="#驗證" style="margin-left:0px">驗證</a><a href="#單幀識別器" style="margin-left:0px">單幀識別器</a><a href="#hit-統一命中表示" style="margin-left:10px">Hit：統一命中表示</a><a href="#五個介面卡-含全部引數" style="margin-left:10px">五個介面卡（含全部引數）</a><a href="#三個組合器" style="margin-left:10px">三個組合器</a><a href="#宿主繫結" style="margin-left:10px">宿主繫結</a></nav></aside></main>
+  <footer class="site-footer"><div class="container footer-row"><span>以 AGPL-3.0 授權開源。文件由專案原始碼自動產生。</span><div class="footer-links"><a class="github-link" href="https://github.com/longer-sausage/ok-ap"><img class="inline-icon" src="../../../../../assets/github-mark.svg" alt="" aria-hidden="true">GitHub</a><a href="../../../../../zh-TW/">全部專案</a></div></div></footer>
+  <script src="../../../../../assets/site.js?v=0be4bd0116" defer></script></body></html>

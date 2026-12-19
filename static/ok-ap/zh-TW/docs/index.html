@@ -7,7 +7,7 @@
   <meta property="og:image" content="https://ok-script.com/assets/social/ok-ap.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="320"><meta property="og:image:height" content="320"><meta property="og:image:alt" content="ok-ap">
   <meta property="og:image" content="https://ok-script.com/assets/social/ok-ap-zh-tw.png"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="ok-ap — 藍色星原：旅謠 · 視覺自動化 · Windows">
   <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="專案首頁 · ok-ap · 繁體中文"><meta name="twitter:description" content="面向《藍色星原：旅謠》（Azur Promilia）的遊戲自動化專案，基於 ok-script 開發。 專案已接入實機自動化支 — ok-ap 繁體中文文件"><meta name="twitter:image" content="https://ok-script.com/assets/social/ok-ap-zh-tw.png"><meta name="twitter:image:alt" content="ok-ap — 藍色星原：旅謠 · 視覺自動化 · Windows">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"專案首頁 · ok-ap · 繁體中文","description":"面向《藍色星原：旅謠》（Azur Promilia）的遊戲自動化專案，基於 ok-script 開發。 專案已接入實機自動化支 — ok-ap 繁體中文文件","url":"https://ok-script.com/ok-ap/zh-TW/docs/","inLanguage":"zh-TW","dateModified":"2026-12-13T17:18:59+08:00","image":"https://ok-script.com/assets/social/ok-ap-zh-tw.png","author":{"@type":"Organization","name":"ok-ap","url":"https://github.com/longer-sausage/ok-ap"},"isPartOf":{"@type":"WebSite","name":"OK Automation","url":"https://ok-script.com"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ok-ap","item":"https://ok-script.com/ok-ap/zh-TW/"},{"@type":"ListItem","position":2,"name":"文件","item":"https://ok-script.com/ok-ap/zh-TW/docs/"}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"專案首頁 · ok-ap · 繁體中文","description":"面向《藍色星原：旅謠》（Azur Promilia）的遊戲自動化專案，基於 ok-script 開發。 專案已接入實機自動化支 — ok-ap 繁體中文文件","url":"https://ok-script.com/ok-ap/zh-TW/docs/","inLanguage":"zh-TW","dateModified":"2026-12-18T17:13:43+08:00","image":"https://ok-script.com/assets/social/ok-ap-zh-tw.png","author":{"@type":"Organization","name":"ok-ap","url":"https://github.com/longer-sausage/ok-ap"},"isPartOf":{"@type":"WebSite","name":"OK Automation","url":"https://ok-script.com"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ok-ap","item":"https://ok-script.com/ok-ap/zh-TW/"},{"@type":"ListItem","position":2,"name":"文件","item":"https://ok-script.com/ok-ap/zh-TW/docs/"}]}]}</script>
 
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../../assets/site.css?v=df803d22ad">
   <script>try{document.documentElement.dataset.theme=localStorage.getItem('ok-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')}catch(e){}</script>
@@ -30,26 +30,191 @@
       <button class="icon-button" type="button" data-theme-toggle aria-label="切換明暗模式" title="切換明暗模式">◐</button>
       <button class="icon-button menu-button" type="button" data-menu aria-label="開啟選單" aria-expanded="false">☰</button>
     </div>
-  </nav></header><main id="main" class="docs-layout"><aside class="docs-sidebar"><h2>文件目錄</h2><nav class="docs-nav" aria-label="文件目錄"><a href="./" class="active" aria-current="page">專案首頁</a><a href="./workshop/">創意工坊</a><a href="./dev/quickstart/">快速上手</a><a href="./dev/development/">開發指南</a><a href="./dev/action_lifecycle/">Action 生命週期</a><a href="./dev/jenga_judgment/">祖贊卡之梯判定分析</a></nav></aside><article class="docs-main"><div class="breadcrumb"><a href="../">ok-ap</a><span>/</span><span>文件</span></div><div class="markdown-body"><h1 id="ok-ap-專案文件">ok-ap 專案文件</h1>
+  </nav></header><main id="main" class="docs-layout"><aside class="docs-sidebar"><h2>文件目錄</h2><nav class="docs-nav" aria-label="文件目錄"><a href="./" class="active" aria-current="page">專案首頁</a><a href="./workshop/">創意工坊</a><a href="./dev/quickstart/">快速上手</a><a href="./dev/development/">開發指南</a><a href="./dev/super_queue/">超級佇列</a><a href="./dev/screen_loops/">截圖狀態迴圈</a><a href="./dev/jenga_judgment/">祖贊卡之梯判定分析</a></nav></aside><article class="docs-main"><div class="breadcrumb"><a href="../">ok-ap</a><span>/</span><span>文件</span></div><div class="markdown-body"><h1 id="ok-ap-專案文件">ok-ap 專案文件</h1>
 <p>面向《藍色星原：旅謠》（Azur Promilia）的遊戲自動化專案，基於 <a href="https://ok-script.com/">ok-script</a> 開發。</p>
 <h2 id="功能概覽">功能概覽</h2>
 <p>專案已接入實機自動化支援，涵蓋日常流程、小遊戲玩法接管與輔助功能：</p>
-<p><strong>一次性日常任務 (<code>src/tasks/onetime/</code>)</strong></p>
+<h3 id="超級佇列">超級佇列</h3>
+<p><strong>先試跑再常駐。</strong> 開啟「超級佇列」，在「迴圈佇列」點「新增成員」。
+選擇路線、巡遊、終端下單或已註冊的一次性任務。可重複新增同一目標，每一行單獨設定。
+「試跑一輪」只跑迴圈成員一次，不觸發定時表和隨隊製作。試跑會真實執行所選操作，包含下單、購買等。
+「啟動」會持續執行。「暫停」保留當前進度，點「繼續」接著執行。
+<strong>停止後再啟動會從頭排程當前方案</strong>，保留定時記錄和冷卻時間。可以直接編輯或換方案。重新開啟程式也需要手動啟動。</p>
+<ul>
+<li><strong>迴圈佇列</strong>從上到下輪轉。比如依次新增巡遊、終端下單、收集路線。
+下單成員有未完成請求時會跳過，避免每輪重複加量。</li>
+<li><strong>定時佇列</strong>支援一次、每日、每週和固定間隔。間隔以指定日期和時刻為錨點。
+觸發時刻按「佇列設定」的時區解釋，執行記錄按系統本地時間顯示。
+暫停或休眠跨過多個時刻，只考慮最近一次，預設允許遲到 600 秒。
+遲到按整秒計算，設為 0 時仍可在觸發當秒啟動。
+同一成員還在執行時，跨過的觸發點會合並。
+例如每分鐘執行一次，10:00 開始、10:01:05 結束，下一次是 10:02。
+定時任務開始時就會記下這次觸發。即使中途停止，重新啟動也不會重跑同一時刻。
+例如每日 08:00 的任務已經啟動，08:05 重開佇列時會等到次日 08:00。</li>
+<li><strong>執行策略</strong>可選開始或結束後冷卻、無進展超時、重試次數和耗盡後暫停。
+冷卻只限制新執行，停止期間也計時。試跑不受正式佇列冷卻限制，也不會改變正式佇列的時間記錄。
+一次性任務的「引數覆蓋」填寫 JSON 物件，比如 <code>{&quot;提交普通订单&quot;: true}</code>。
+只覆蓋該行的引數。輸入框留空沿用任務設定。</li>
+<li><strong>隨隊製作</strong>在新方案中預設開啟，已有請求會在迴圈中安排製作。可在「佇列設定」中關閉。
+預計下一次合併查包還要等超過 120 秒時，指令碼先離開家園。閾值可改為 0。
+到期回來檢查槽位和背包，未完成會重新預約。只有一份指令碼操作遊戲，建築在遊戲內同時生產。
+缺料時保留請求，等待 60 秒再查庫存。期間已經完成盤點時複用最新結果。</li>
+</ul>
+<p><strong>插隊順序。</strong> 已到期的回訪（Promise）優先於定時任務，定時任務優先於迴圈任務。
+預設路線和巡遊只在子路線之間讓位。若只有一條子路線，到期的任務要等整項結束。
+巡遊逐點更新地圖，手動「跳過當前」可在當前點完成後生效。單賬號日常完成當前子任務後讓位。
+插隊結束後，原任務從下一步繼續。普通任務或接管整個流程的自定義指令碼可能要等到執行結束。
+「跳過當前」同樣需要等到安全位置。已經開工的批次仍需核對。</p>
+<p><strong>儲存與遷移。</strong> 點「儲存方案」為草稿命名，執行中修改的草稿下次啟動生效。
+重新開啟程式時，超級佇列會載入上次成功讀取或儲存的方案。未儲存的修改不會保留。
+如果找不到該方案或無法讀取，頁面會顯示「新方案」。
+「匯入舊方案」讀取本機舊的路線、巡遊選擇和命名方案，保留順序和重複項，原檔案不變。
+無效檔案、損壞的方案和空行會跳過並提示，其他有效成員仍可匯入。請重新指定標有 ⚠ 的目標。舊版兩個一次性任務已移除。
+原先呼叫它們的快捷方式或 Windows 計劃任務不會啟動新佇列。
+管理頁仍能單獨試跑所選路線或巡遊。</p>
+<p><strong>檢視執行情況。</strong> 在「執行狀態」檢視各成員的狀態、下次執行時間和失敗原因。
+定時成員和設了冷卻的迴圈成員按方案、賬號和行分別記錄時間。重新開啟方案後，列表會顯示上次開始時間。
+調整順序或修改備註會保留記錄，複製出來的新行單獨計時。
+「最近記錄」顯示本次執行的最近 60 條事件，下次啟動時清空。
+停止佇列不會撤銷已經完成的購買、交付或製作。家園的請求、在制批次和訂單預留儲存在「家園終端」。
+發現閃光、按鍵釋放失敗或交付結果不明時，請先檢查遊戲。</p>
+<p><strong>賬號設定。</strong> 「賬號標識」可填寫「賬號配置」中的賬號名或已有的本機標識。
+登記過的賬號名和對應 ID 共用配置。
+填寫標識不會自動登入遊戲，程式無法驗證遊戲內的真實 UID。
+終端只儲存一份本機賬本。
+切換遊戲賬號後，在「佇列設定」填寫新的「賬號標識」，勾選「同時重新繫結家園終端」並確認。
+只有全新的空賬本可以自動繫結。已有庫存、規則或待辦的未繫結賬本也需要確認歸屬。
+換綁前需先處理終端中的製作請求、在制批次和訂單預留。換綁會清除庫存記錄。補貨規則按賬號隔離，切回時恢復該賬號的規則。
+請重新執行「更新背包庫存」，並儲存修改後的方案。</p>
+<p><strong>多賬號日常。</strong> 在「賬號配置」登記賬號並編輯各任務的引數。在「一鍵日常」開啟「多賬戶模式」後，
+「賬號列表」決定實際登入順序，每個賬號執行一次。要停止登入某個賬號，請從「一鍵日常」的列表移除它。
+從「賬號配置」的列表移除賬號會保留本機 ID、引數和補貨規則，重新登記同名賬號時可以繼續使用。
+開啟「多賬戶獨立配置」後，各輪只讀取本賬號的設定。
+單獨加入佇列的「家園每日」也會把方案賬號傳給孵蛋和買種子。佇列行的引數優先，其次是賬號設定、任務設定和預設值。</p>
+<p>從遊戲登入頁或登入記錄頁開始。若仍在遊戲內，請按提示在 120 秒內返回登入頁。
+指令碼會核對登入列表和選中後的賬號，匹配不唯一或切換失敗時停止。
+切號前需先處理家園裡未完成的訂單和製作。切號後庫存需要重新盤點。
+多賬號日常結束時，遊戲停留在最後登入的賬號，當前佇列隨之結束。
+下次可以直接啟動佇列。要在其他賬號使用終端時，按上面的賬號設定換綁。</p>
+<h3 id="自動源千代活動">自動源千代活動</h3>
+<p>從遊戲主介面、活動列表或狩獵盛典主頁啟動一次性任務 <strong>自動源千代活動</strong>。
+指令碼通過 F1 進入活動，查詢「刃鳴！狩獵盛典！」，並處理首次開啟時的引導和劇情。
+任務會跳過活動劇情，按圖鑑中缺少的結局安排修行、賣藝、遊歷和出征。
+一輪有 12 天和 3 次出征，滿足遊戲條件時會使用快速結算。每輪結束後重新核對結局圖鑑、
+結局獎勵和兩頁大會任務。重新執行會讀取遊戲內進度，已領完時直接結束。</p>
+<p>活動內會使用狩獵點提升初始屬性、資金、專注、賣藝收入和協助益友等級，
+使用本輪尤尼購買料理、甜品、器材和修行道具，以及支付高階狩獵的保證金。
+器材餘款在下一次出征後扣除。
+大會任務最多提供 6,500 枚碎片，兌換商店裡的物品留給玩家自行選購。
+指令碼不會覆蓋試煉存檔，也不會確認放棄當前修行。</p>
+<p>「心眼」需要先達成前四個結局，並等遊戲內倒計時結束。等待期間任務會用已開放的路線
+繼續衝分。試煉總分由結局評分和實戰分組成，指令碼會先用可用的高分記錄挑戰試煉，
+再根據任務頁的領取狀態決定是否繼續修行。試煉和單次結局各有一項 20,000 分獎勵，
+兩者不能互相替代。開放後再次執行，指令碼會優先修行心眼，目標是在選擇結局前達到
+S 級（800 點），達成「萬物為劍」並領取五結局獎勵。即使活動主頁沒有紅點，
+任務也會開啟結局獎勵頁核對領取狀態，並在日誌中區分「等待心眼開放」和「全部領取」。
+每次執行最多 2 小時，暫停時間不計入。若停在未識別的頁面，請檢視任務日誌和截圖。</p>
+<h3 id="家園終端">家園終端</h3>
+<p>在「一次性任務」中執行 <strong>更新背包庫存</strong>，或在「家園終端」點選同名按鈕。
+兩個入口啟動同一個任務，都可以檢視和停止本次更新。
+指令碼先一鍵收集家園，再掃描常規背包（不掃描裝備頁）。
+首次掃描建立常規道具庫存基準。
+開啟頁面、切換標籤和搜尋只讀本地資料。</p>
+<ul>
+<li><strong>道具</strong> 展示常規背包物品和零庫存配方。
+右上角有 <code>+</code> 的物品可製作，星級各自計數。
+可以篩選「可製作」或「有庫存」。
+簡體和繁體中文介面都支援拼音，例如用 <code>ruanmuban</code>、<code>rmb</code> 或 <code>软m板</code> 搜尋軟木板。</li>
+<li><strong>裝備</strong> 展示全部 132 件可鍛造裝備，支援按部位（武器、上裝、下裝、頭飾、手飾）與套裝或品質聯動篩選，
+並支援按裝備名、套裝名、全拼或首字母搜尋。
+此頁隱藏「更新背包庫存」按鈕，製作時僅按目標裝備所屬的單個部位自動盤點。
+點選裝備卡片設定新增<strong>製作數量</strong>（1 到 999，可用 ±1、±5、±10、±50 調整），彈窗下方預覽候選配方的掉率與元素微粒消耗。</li>
+<li><strong>製作詳情</strong> 列出常規道具與目標裝備的庫存（或上次盤點數）、製作中、排隊中與狀態（裝備會附帶當前候選配方），以及缺料數量和訂單預留數量。
+下方按 <code>已入包 / 请求</code> 顯示未完成請求的來源和新增入包進度。停止製作後，雙擊裝備行可修改製作數量或刪除請求。
+全部入包達標後自動刪除該請求。</li>
+<li><strong>請求管理</strong> 中點「新增請求」，選擇常規可製作物品並設定「庫存低於」和「下單數量」。
+例如設定 10 和 20，掃描到 9 件時下單 20 件，恰好 10 件時不下單。
+可編輯、停用或刪除規則。
+規則在常規庫存更新時檢查，每次執行每種物品最多觸發一次，已有待辦時跳過。</li>
+</ul>
+<p>在「道具」頁點選可製作物品，輸入<strong>額外製作數量</strong>（1 到 99999），
+也可以用 ±1、±10、±100、±1000 調整。
+點「下一頁」檢視生產計劃中的庫存用量、中間產物和原料缺口。
+缺料時不能開工。
+核對後點「確認下單」，道具請求與裝備請求都會保留在終端。下單、更新庫存均不會自行開工。
+點選頂部「製作」統一執行待辦的道具與裝備請求。超級佇列的「隨隊製作」只調度常規道具。
+手動製作和超級佇列不能同時啟動。還有裝備待辦時，超級佇列會暫停派發多賬號日常，避免切換賬號。
+常規道具可並行的批次一起安排，等這一批都完成後統一收集、掃描，再安排依賴這些產物的下一批。</p>
+<p>裝備製作開始前先一鍵收集，再到背包對應部位盤點起始件數。每批收取後重數，只累計比上次盤點多出的件數。
+中途停止後會保留進度，熔煉已入包的裝備也不會扣減已確認的件數。
+鍛造按掉率和微粒消耗選擇配方，不消耗織造圖譜。缺料時嘗試替代原料或下一候選配方。整單缺料或未解鎖時保留請求，繼續下一單。
+僅下裝備單時跳過常規背包五頁掃描。若配方會用到訂單預留材料，每批開工前會核對相關庫存，只能使用預留之外的餘量。
+鍛造會使常規庫存過期，下次常規排產或交單前會重新盤點。</p>
+<p>裝備出現「批次待核對」時，先在遊戲中檢查鍛造佇列，再點「製作」並選擇「已核對」。
+續跑時會先等原有批次完成、收取並重數，然後按剩餘需求繼續。只點「更新背包庫存」無法解除裝備待核對狀態。</p>
+<p>帶星級的食物和磨坊加工品可以按名稱搜尋。除 1～5 星外，每種還有兩個不限星級的選項。
+手動下單、補貨規則和超級佇列的「終端下單」都能選用。</p>
+<table>
+<thead>
+<tr>
+<th>選擇</th>
+<th>如何選料</th>
+<th>如何確認入包</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>指定星級</td>
+<td>優先同星，缺料時允許精確混星。每槽星級、成品星級和「升星機率為無」都要核對通過</td>
+<td>只認指定星級</td>
+</tr>
+<tr>
+<td>優先高品質食材</td>
+<td>使用遊戲的高品質優先選料，可能消耗五星原料</td>
+<td>同一配方各星級的新增件數合計</td>
+</tr>
+<tr>
+<td>優先低品質食材</td>
+<td>使用遊戲的低品質優先選料，低星用完後可能使用更高星原料</td>
+<td>同一配方各星級的新增件數合計</td>
+</tr>
+</tbody></table>
+<p>例如，製作 2 星星臨者素肉丸可以用 1 星新月薯、2 星紅茄、3 星狼椒各 1 個。
+預覽有升星機率時，指定星級不會開工。不限星級允許升星，實際結果以背包為準。
+兩種不限星級的補貨規則都按該配方所有星級的總庫存判斷，背包仍分星級顯示。
+有共同食材或成品的批次會分輪製作，收集後重新核對庫存。</p>
+<p>常規道具庫存變化只取相鄰兩次成功掃描的差值。
+比如原有 8 件，生產 5 件期間又用掉 2 件，新庫存 11 件，本次只確認入包 3 件。
+先核對在制和待確認的批次，同一請求型別的淨增量按下單順序分配，每件只抵一次。
+請儘量避免生產期間手動消耗材料。
+常規道具出現「批次待核對」時，請先檢查遊戲內的生產槽並更新庫存。
+「停止」會中斷指令碼，「取消待辦」清除未完成的道具和裝備請求，遊戲內已開工的批次仍會繼續。</p>
+<p>終端共用本機的 <code>user_data/home/terminal.json</code>，儲存常規庫存、已盤點裝備件數、規則和待辦請求。
+切換賬號前請先處理待辦，切換後重新更新庫存。完整重掃看板後，只保留當前訂單仍需補產的數量，手動請求、補貨規則和佇列下單保持獨立。
+舊生產佇列的方案檔案會保留，終端不會自動執行舊方案。</p>
+<h3 id="一次性日常任務-src-tasks-onetime">一次性日常任務 (<code>src/tasks/onetime/</code>)</h3>
 <ul>
 <li><strong>一鍵日常 (<code>DailyTask</code>)</strong>：多子任務編排與狀態追蹤，一鍵執行完整日常。</li>
-<li><strong>家園每日 (<code>HomeDailyTask</code>)</strong> 先收菜，再領取已孵化的奇波。若要順便買種子，先在「自動買種子」任務中勾選種子，再開啟「家園每日」裡的「自動買種子」開關（預設關閉）。未勾選種子時不會前往小鋪。
-「一鍵日常」也沿用這些設定。開啟「多賬戶獨立配置」後，可在「賬號配置」中為每個賬號分別設定購買開關和種子清單。</li>
+<li><strong>家園每日 (<code>HomeDailyTask</code>)</strong> 先收菜，再領取已孵化的奇波。「自動孵蛋」和「自動買種子」預設關閉。
+想在領取後補滿孵化樁，請開啟「自動孵蛋」。買種子前請先在「自動買種子」任務中勾選種子，未勾選時不會前往小鋪。
+「一鍵日常」沿用這些設定。開啟「多賬戶獨立配置」後，可在「賬號配置」中分別設定孵蛋、特殊蛋、買種子和種子清單。</li>
+<li><strong>自動孵蛋 (<code>HomeIncubateTask</code>)</strong> 逐個開啟孵化樁，先領取已孵化的奇波，再從左到右、從上到下按順序補滿空位。
+已在任一樁孵化或排隊的蛋會跳過。預設也跳過右上角帶特殊標誌的蛋，開啟「孵化帶特殊標誌的蛋」後才會按原順序納入。
+孵蛋會消耗星結卡。出現消耗提示時，任務會先勾選「本次登入不再提示」再確認。入隊結果無法核實時會停止，請先檢查遊戲內的佇列。</li>
 <li><strong>自動買種子 (<code>SeedShopTask</code>)</strong> 從主介面按 H 進入家園。已在家園時會先退出再進入，回到初始位置後向右前方走到慄慄花小鋪。
+停步 3 秒後仍未出現小鋪互動圖示時，任務最多重試 2 次。
+只有確認仍在主介面且尚未按過 F，才會重新進入家園再前往小鋪。
 首頁 12 種每日限購種子各有一個開關，預設全關。任務會開啟批次購買，將勾選且有貨的種子逐種設為最大數量，最後一次付款。
 免費金麥和果樹種子不參與購買。執行期間請勿手動選購。若付款後未識別到獲得物品的彈窗，請先核對背包，任務不會自動重複付款。</li>
-<li><strong>一鍵家園訂單 (<code>HomeOrderTask</code>)</strong> 預設處理中級和高階訂單。材料齊備時直接提交，缺料時逐層核算配方、庫存和已在製作的數量，材料足夠時分派給可用建築。可選材料按遊戲當前的選擇核算，開工前再次核對材料和用量。已做好的中間材料可以先領取，讓下游建築同時開工。開啟「提交普通訂單」後，也會提交材料齊備的普通訂單，缺料的普通訂單保留在看板上。</li>
-<li><strong>磨坊生產 (<code>HomeMillTask</code>)</strong> 可先收菜，再從家園「建築管理」自動查詢磨坊。
-預設開啟全部 7 種產物，按列表順序輪流排產，跳過灰卡和缺料配方。
-可優先使用高品質或低品質原料，每次生產 1 個或取最大數量。同一產物可佔多個佇列位。
-開啟迴圈後在磨坊內自動領取成品並補位，佇列已空且無可生產配方時結束。
-每次執行處理一座磨坊，正常結束後返回主介面。
-若無法確認配方、原料數量或佇列變化，任務會停止並提示檢查。</li>
+<li><strong>更新背包庫存 (<code>HomeInventoryTask</code>)</strong> 一鍵收集家園並掃描常規背包，檢查「請求管理」中的補貨規則，只登記待辦。此任務不會訪問背包裝備頁，也不會製作物品或提交家園訂單。</li>
+<li><strong>一鍵家園訂單 (<code>HomeOrderTask</code>)</strong> 先一鍵收集家園並交付已備齊的中高階訂單。缺料時與家園終端共用一次背包掃描，按能完成的整單預留已有成品，直接向終端請求缺少的物品。單獨執行時，製作完成後需再次執行看板交付。作為佇列成員且開啟隨隊製作時，入包後會重新開啟看板，按物品和需求數量匹配原訂單。每確認剩餘訂單數減少一單，就釋放這一單的預留。未能匹配或未確認的部分保留，需人工核對。兩個選項預設關閉。<ul>
+<li><strong>提交普通訂單</strong> 開啟後也會提交材料齊備的普通訂單，包括雙材料訂單。不會為普通訂單補產。</li>
+<li><strong>使用元素石爐轉換</strong> 開啟後可用低階材料補足硬木、堅巖、完整的獸皮和三種高階礦石。礦石轉換會消耗元素微粒，獸皮轉換會消耗星質原液。</li>
+</ul>
+</li>
 <li><strong>每日委託 (<code>CommissionDailyTask</code>)</strong> 需要先解鎖該關的自動戰鬥。
+在「選擇委託」中將滑鼠懸停在「活動」上，選擇「祖靈戰歌」。指令碼從主介面按 F1 開啟活動，
+直接挑戰遊戲當前選中的關卡，不切換章節，也不檢查星數。請先將目標關卡打到三星。
+如果想指定章節，也可以在遊戲裡選好關卡後直接啟動「委託每日」。
 預設由指令碼戰鬥，通關後交給遊戲託管開箱。
 勾選「使用遊戲內自動戰鬥」可讓遊戲全程託管。
 兩種模式都支援關閉遊戲內自動領取。出現開箱彈窗時，
@@ -57,7 +222,7 @@
 已開啟自動領取時沿用遊戲設定。剩餘體力不足一次時停止。</li>
 <li><strong>每日收菜 (<code>ClaimDailyTask</code>)</strong>：自動領取每日活躍、周常活躍、戰令與大月卡獎勵。</li>
 </ul>
-<p><strong>觸發任務 (<code>src/tasks/trigger/</code>)</strong></p>
+<h3 id="觸發任務-src-tasks-trigger">觸發任務 (<code>src/tasks/trigger/</code>)</h3>
 <ul>
 <li><strong>自動收集 (<code>AutoPickupTask</code>)</strong> 識別 F 提示所在行的圖示。首次安裝時預設只開啟拾取。從獨立任務升級時，分別繼承原有的拾取、挖礦和砍樹開關。三類各有一份可編輯的正則黑名單，普通拾取還會跳過內建名單中的互動。</li>
 <li><strong>自動小遊戲 (<code>AutoMinigameTask</code>)</strong> 在任務設定中分別開啟需要的玩法，再啟用任務。遊戲在前臺進入已開啟的玩法後，指令碼會自動接管。<ol>
@@ -69,7 +234,7 @@
 <li><strong>自動衝刺 (<code>AutoSprintTask</code>)</strong> 在遊戲前臺按住任一 Shift 半秒後開始衝刺，
 鬆開即停。可選 1–3 人，預設 3 人。
 單人連續衝刺，多人從 1 號位開始按隊伍順序輪換。</li>
-<li><strong>自動跳過劇情 (<code>SkipDialogTask</code>)</strong>：基於中央文本帶特徵的快速跳過與確認。</li>
+<li><strong>自動跳過劇情 (<code>SkipDialogTask</code>)</strong> 在劇情梗概頁看到「本次登入不再提示」時，先勾選，再點選「跳過劇情」。已勾選時直接跳過，無需開啟「確認提示彈窗」。</li>
 <li><strong>星結契約輔助 (<code>StarLinkAssistTask</code>)</strong>：螢幕中心準心光圈圓弧擬合與自動命中。</li>
 </ul>
 <p>首次安裝時，「自動小遊戲」的三個玩法開關均預設關閉。升級時沿用原來各玩法的開關和引數，之前有任一玩法啟用就會開啟「自動小遊戲」總開關。只有舊版一次性任務配置時，保留已有引數，對應玩法預設關閉。</p>
@@ -103,7 +268,7 @@
 <a href="./dev/development/#%E8%87%AA%E5%AE%9A%E4%B9%89%E6%88%98%E6%96%97%E5%85%83%E6%95%B0%E6%8D%AE">戰鬥方案示例</a></p>
 <h2 id="創意工坊">創意工坊</h2>
 <p>在「創意工坊」查詢其他使用者分享的路線、巡遊和戰鬥方案。
-輸入分享碼即可開啟對應作品的列表。安裝後請檢視原始碼，僅授權自己信任的版本。
+輸入分享碼，在「作品詳情」點選「安裝」，校驗完成後即可使用。已安裝的作品可在「管理已安裝」中直接更新。
 要分享自己的作品，可在「路線管理」「巡遊管理」或「戰鬥方案」點選「分享」，
 匯出 ZIP 或使用 GitHub 登入後投稿。<a href="./workshop/">安裝、更新和投稿說明</a></p>
 <h2 id="地圖巡遊">地圖巡遊</h2>
@@ -126,40 +291,54 @@
 起點和途徑點均可填正數上升、負數下降、0 保持高度。
 小地圖只提供水平座標，升降按坐騎速度換算按鍵時長，碰頂、觸地或速度差異會影響實際高度。</li>
 <li>管理頁的「執行巡遊」只執行當前巡遊一次。
-要連續執行多條，開啟一次性任務「執行巡遊 → 巡遊佇列」，按順序新增、調序或移除。
-佇列執行一遍後結束，可重複新增同一條巡遊。
-舊版已選巡遊會自動成為佇列第一項。巡遊佇列可以單獨儲存和讀取方案。</li>
+多條巡遊在「超級佇列」新增，可獨立設定冷卻或觸發時刻。</li>
 </ol>
 <p>執行時保持遊戲前臺。預設每 1.5 秒依次按 1、2、3 切人，靠近途徑點減速和原地升降時延後切換。
 在 <code>meta.py</code> 修改 <code>switch_interval</code>，設為 0 可關閉。
 舊巡遊若在 <code>patrol.json</code> 的 <code>options</code> 中儲存過 <code>switch_interval</code>，
 該值優先，刪除此項即可沿用 <code>meta.py</code>。</p>
+<p>巡遊時，停穩後離途徑點不超過 6 米就算到達。偏差較大或短時失去定位時，指令碼會先松鍵，
+確認仍在滑行時會短按反向鍵制動。停穩後從當前位置再試，最多重試兩次。
+遇到阻擋時，每個點最多額外爬升一次，約 8 米。
+升降中短時丟失定位時，松鍵並確認仍在原地後，只補剩餘的升降時間。
+傳送後主介面出現較慢時，指令碼會用小地圖複核落點。傳送失敗最多重試一次，未解鎖的地圖和傳送點不會反覆嘗試。</p>
+<p>從「巡遊管理」或「超級佇列」重新啟動巡遊，都會從第一條子路線的起點出發。
+中途停止後仍可檢視本次巡遊報告。</p>
 <p>藍點表示玩家，綠色表示已完成，橙色表示當前段，虛線表示待走路段。預計完成時間按剩餘水平距離、實測速度及升降耗時更新。發現特殊奇波後預設繼續巡遊。黃星是按小地圖圖示推算的位置。僅在野外看到提示或圖示停在小地圖邊緣時，粉星標出目擊時的玩家位置。同一位置發現多隻時，星標旁會列出各自的編號。</p>
 <p>點選「巡遊報告」開啟結果目錄。每次執行在 <code>user_data/reports/patrol/</code> 下
 單獨儲存 <code>report.json</code> 和 <code>map.png</code>。
 報告記錄完成狀態、耗時、路段、實測軌跡和發現座標，發現列表從 1 開始對應地圖星標編號。
 中途停止或導航失敗也會保留已有記錄。</p>
 <p>點選「開啟巡遊目錄」可編輯本條巡遊的 <code>meta.py</code>，校準速度、替換切人動作或接管排程。分享時使用「分享」，或整目錄遷移。<a href="./dev/development/#%E5%B7%A1%E6%B8%B8%E8%B0%83%E5%BA%A6%E5%99%A8">巡遊排程器介面</a></p>
-<h2 id="固定路線刷閃">固定路線刷閃</h2>
+<h2 id="固定路線刷閃與收集">固定路線刷閃與收集</h2>
 <ol>
-<li>站到已解鎖的傳送落點旁，開啟「路線管理 → 新建路線」，填入名稱，選擇路線型別「刷閃」，點選「建立路線」。指令碼會識別起始傳送點。星脈節點、簡易節點和可傳送的首領地點均可使用。</li>
+<li>站到已解鎖的傳送落點旁，開啟「路線管理 → 新建路線」，填入名稱，選擇「刷閃」或「收集」，點選「建立路線」。指令碼會識別起始傳送點。星脈節點、簡易節點和可傳送的首領地點均可使用。</li>
 <li>第一段從傳送點出發，之後從上一段的終點出發。保持遊戲主介面和小地圖可見，
 點選「錄製下一段」。確認起點後立即錄製。請自行切迴游戲，步行或按 T 上下飛行坐騎，
 沿希望回放的路徑前往下一點。全程無需在地圖上追蹤奇波。</li>
-<li>在希望停下索敵的位置站穩，點選「結束並儲存」。列表顯示此時測得的角色 X/Z 座標。留在原地就可以繼續錄下一段。點選「取消」會丟棄本次錄製。</li>
-<li>錄好至少一個途徑點後，點選頂部「執行路線」即可單獨跑一次。執行中可點選「停止路線」。從這裡啟動會保留任務裡儲存的佇列和迴圈設定。</li>
+<li>刷閃時在希望索敵的位置站穩。收集時儘量貼近資源，
+確認下坐騎後能看見採集的 F 提示。點選「結束並儲存」，
+列表顯示此時測得的角色 X/Z 座標。留在原地就可以繼續錄下一段。
+點選「取消」會丟棄本次錄製。</li>
+<li>錄好至少一個途徑點後，點選頂部「執行路線」即可單獨跑一次。執行中可點選「停止路線」。單獨試跑不會覆蓋超級佇列的方案和進度。</li>
 </ol>
-<p><strong>多路線和迴圈</strong>可在一次性任務「執行路線」中設定。
-先在「路線佇列」選擇第一條路線，每點一次「新增」就多一行。
-用 ↑ 和 ↓ 調整順序，用 × 移除該行。同一條路線可以重複新增。
-升級後，原先在「執行路線」中選好的 V3 路線會成為第一項。</p>
-<p>「迴圈執行」預設關閉，佇列從上到下執行一次。開啟後，整隊完成才會從頭開始。
-例如排入北線、南線，就會按北線 → 南線 → 北線 → 南線的順序執行。
-只想反覆刷一條路線時，佇列中只保留這一條即可。</p>
-<p><strong>儲存和切換路線方案。</strong> 排好佇列並設定「迴圈執行」後，點「儲存方案」並輸入名稱。可以儲存多套方案，選擇已有名稱時會提示確認覆蓋。點「讀取方案」並選擇名稱，即可恢復路線順序、重複項和迴圈設定。修改後要更新方案，再次儲存同名方案即可。若某條路線顯示「不可用」，請重新選擇或移除該行。</p>
-<p>刷閃時，角色從起始傳送點出發，沿錄製路線依次前往各途徑點。到點後下坐騎，原地快速轉一圈，朝四個方向各按一次滑鼠中鍵。出現紅色鎖定星標時，自動戰鬥立即接管，脫戰後接著掃剩餘方向。四個方向掃完就前往下一點。傳送、導航或清理途徑點遇到可恢復的異常時，指令碼會嘗試回到當前路線的起點重試。發現閃游標記時，指令碼會停止佇列、暫停執行器並通知你接手。</p>
+<p><strong>多路線和迴圈</strong>請在<a href="#%E8%B6%85%E7%BA%A7%E9%98%9F%E5%88%97">超級佇列</a>中設定。
+例如按順序加入北線、南線，點選「啟動」會依次跑北線、南線，再回到北線。
+單獨運行當前選擇不會改寫已儲存的方案。</p>
+<p><strong>收集。</strong> 找點時可用「地圖 → 採集物」追蹤目標。
+找蛋時可以騎上坐騎，在不同傳送點附近尋找位置提示。
+錄好後執行路線無需開啟追蹤，也無需開啟觸發任務「自動收集」。</p>
+<p>角色在每個途徑點下坐騎，根據當前選中的採集提示連續按 F，
+能在同一個點砍樹、挖礦、拾取物品或撿蛋。指令碼會等待工具動作結束，
+識別並關閉撿蛋獎勵頁，再檢查有沒有下一項。
+只有主介面連續多幀看不到 F 才會繼續走。資源已採完的空點會直接通過。
+錄製和「回放所選段」只走路線，只有執行整條路線才會收集。</p>
+<p>收集路線不索敵、不戰鬥，也不檢測閃光。請避開怪物、商店和對話點。
+遇到無法確認的 F 提示時，指令碼不會盲按。到點開始檢查後，
+若持續 45 秒仍不能確認收集完成，佇列會停止並提示檢查當前畫面。</p>
+<p><strong>刷閃。</strong> 角色從起始傳送點出發，沿錄製路線依次前往各途徑點。到點後下坐騎，原地快速轉一圈，朝四個方向各按一次滑鼠中鍵。出現紅色鎖定星標時，自動戰鬥立即接管，脫戰後接著掃剩餘方向。四個方向掃完就前往下一點。傳送、導航或清理途徑點遇到可恢復的異常時，指令碼會嘗試回到當前路線的起點重試。發現閃游標記時，指令碼會停止佇列、暫停執行器並通知你接手。</p>
 <p>到點下坐騎後，指令碼會識別右下角的「喚回奇波」（繁體「喚回奇波」，日語「キボを呼び戻す」），
-按 Z 收回隨行奇波，等提示變成「召出奇波」（日語「キボを召喚」）後掃點。
+按 Z 收回隨行奇波，等提示變成「召出奇波」（繁體「召喚出奇波」，日語「キボを召喚」）後掃點。
 讀不到提示或等待超過 4 秒時繼續掃點。出現目標鎖定或戰鬥畫面時，自動戰鬥優先接管。
 飛行途中想輪流按 1、2、3 切人，
 需要在路線的 <code>meta.py</code> 裡自定義排程器，見<a href="./dev/development/#%E8%B7%AF%E7%BA%BF%E5%AF%BC%E8%88%AA%E4%B8%8E%E7%B1%BB%E5%9E%8B%E6%89%A9%E5%B1%95">自定義排程器</a>。</p>
@@ -170,10 +349,17 @@
 再點選「回放所選段」或「重錄所選段」。重錄會更新終點座標。
 如果新終點離下一段的錄製起點超過 14 米，指令碼會保留原路段。</p>
 <p>新錄製會儲存飛行時按住空格或 Ctrl 的時長，供原地升降時回放。已有的 V3 路線仍可直接使用。沒有時長記錄的路段會估算升降時間，如果飛越巖壁時高度偏差較大，可以只重錄這一段。分享含升降計時的路線時，接收方也需要使用支援計時的版本。</p>
-<p>所有型別共用一次性任務「執行路線」。目前內建「刷閃」。當有多種型別可用時，可在路線管理的起點旁切換已有路線的型別。選擇後立即儲存，分段錄製和途徑點引數會保留。</p>
-<p>列表下方的「刪除路線」會在確認後將整條路線移到回收站，
-並從任務佇列中移除該路線的所有條目。
-在任務佇列裡點 × 只移除這一行，保留錄製檔案。</p>
+<p>所有型別都可作為超級佇列中的路線成員。當有多種型別可用時，可在路線管理的起點旁切換已有路線的型別。選擇後立即儲存，分段錄製和途徑點引數會保留。</p>
+<p><strong>給舊路線新增「收集」。</strong> 升級會保留每條路線原有的 <code>meta.py</code>。
+如果檔案使用舊版預設的 <code>META = {&quot;shiny&quot;: ...}</code> 寫法，
+在檔案末尾加上下面兩行，儲存並切迴路線管理即可。
+自定義單排程器的路線可參考<a href="./dev/development/#%E8%B7%AF%E7%BA%BF%E5%AF%BC%E8%88%AA%E4%B8%8E%E7%B1%BB%E5%9E%8B%E6%89%A9%E5%B1%95">多型別配置</a>。</p>
+<pre><code class="language-python">from src.route.collect_scheduler import CollectScheduler
+
+META[&quot;collect&quot;] = {&quot;name&quot;: &quot;收集&quot;, &quot;scheduler&quot;: CollectScheduler}
+</code></pre>
+<p>列表下方的「刪除路線」會在確認後將整條路線移到回收站。已儲存方案仍會引用原目錄，請在超級佇列中重新指定目標或刪除相應成員。
+在超級佇列裡選中成員並點選「刪除」只移除這一行，保留錄製檔案。</p>
 <p>選中路線，點選「開啟路線目錄」，編輯其中的 <code>meta.py</code>。每條路線獨立選擇排程器，
 即使同為「刷閃」，也可以有不同的途徑點動作。儲存後，下次錄製、回放或執行時生效。
 要試用「單次導航」，取消示例中 <code>&quot;walk&quot;</code> 一行的註釋，切迴路線管理並選擇該型別。
@@ -182,16 +368,16 @@
 Python 程式碼。匯入他人路線時，請先檢查 <code>meta.py</code> 及其匯入的模組。</p>
 <p><strong>只支援 V3 路線。</strong> 每條路線在 <code>user_data/route/</code> 下佔一個目錄。
 換裝置時，複製包含 <code>route.json</code>、<code>meta.py</code> 和全部分段錄製的整個目錄，
-再到「執行路線」中選擇。目標賬號需能前往相應區域，併為飛行路線裝備合適的坐騎。</p>
-<p>要一起遷移路線方案，請保留各路線的目錄名，並複製 <code>user_data/configs/route_plans.json</code>。該檔案包含本機儲存的全部方案。</p>
+再到「超級佇列」中新增路線成員。目標賬號需能前往相應區域，併為飛行路線裝備合適的坐騎。</p>
+<p>要一起遷移方案，請保留路線和巡遊的目錄名，並複製 <code>user_data/configs/super_queue_plans.json</code>。
+舊版的 <code>route_plans.json</code> 和 <code>patrol_plans.json</code> 僅供「匯入舊方案」讀取。匯入後請另行儲存。</p>
 <p>程式不會自動遷移舊路線或繼承舊任務的選擇。請保留舊錄製的備份。只有舊格式檔案時，需要先轉換為<a href="./dev/development/#%E8%B7%AF%E7%BA%BF%E5%AD%98%E5%82%A8%E6%A0%BC%E5%BC%8F-v3">當前格式</a>或重新錄製。只修改版本號無法轉換路段。</p>
 <p>如果相鄰兩段的實際座標相距超過 14 米，回放會中止。請站到上一段的終點，重錄接不上的那一段。</p>
-<p>選中路線，點選「刪除路線」並確認，會將這條路線和它的全部錄製移到回收站。</p>
 <h2 id="快速導航">快速導航</h2>
 <ul>
 <li><a href="./dev/quickstart/">從原始碼執行 / 快速上手</a></li>
 <li><a href="./dev/development/">開發指南</a></li>
-<li><a href="./dev/action_lifecycle/">Action 生命週期參考</a></li>
+<li><a href="./dev/screen_loops/">截圖狀態迴圈參考</a></li>
 <li><a href="./dev/jenga_judgment/">祖贊卡之梯演算法與判定分析</a></li>
 </ul>
 <h2 id="專案結構">專案結構</h2>
@@ -203,7 +389,7 @@ Python 程式碼。匯入他人路線時，請先檢查 <code>meta.py</code> 及
 │   ├── core/
 │   │   ├── base_game_task.py   任务通用基类（self.loop、暂停感知、配置迁移）
 │   │   ├── base_mixin/         通用能力 mixin（RuntimeMixin、FrameworkOverrideMixin）
-│   │   ├── detector/           Action 生命周期识别层（Hit / Detector 统一判据）
+│   │   ├── detector/           单帧识别层（Hit / Detector 统一判据）
 │   │   ├── config_migration.py 配置键迁移工具
 │   │   ├── game_window.py      按 exe + 窗口类名定位游戏窗口
 │   │   └── sequence_parser.py  逗号分隔配置串解析
@@ -217,7 +403,7 @@ Python 程式碼。匯入他人路線時，請先檢查 <code>meta.py</code> 及
 │   ├── combat/                 配队识别、角色实例化与战斗调度
 │   ├── route/                  路线存储、导航、录制与按类型执行
 │   ├── gui/                    账号配置、角色管理、战斗方案、路线管理与创意工坊
-│   ├── workshop/               作品包、地图预览、工坊客户端、安装和信任记录
+│   ├── workshop/               作品包、地图预览、工坊客户端、安装和版本管理
 │   ├── interaction/            游戏交互（GameInteraction 模拟键鼠、ScreenPosition）
 │   ├── image/                  图像算法（旋转模板匹配、连通域、圆弧拟合、音游/叠叠乐检测等）
 │   ├── yolo/                   YOLO 模型注册与 OpenVINO 推理
@@ -248,6 +434,6 @@ uv run python -m unittest discover -s tests
 # 或使用 PowerShell 逐文件运行测试
 ./run_tests.ps1
 </code></pre>
-</div><div class="page-meta"><a class="github-link" href="https://github.com/longer-sausage/ok-ap/blob/b985c4e6f448abf58522e4327afb99e61642b3bc/docs/index.md"><img class="inline-icon" src="../../../assets/github-mark.svg" alt="" aria-hidden="true">在 GitHub 查看來源 ↗</a> · 頁面產生時間: 2026年12月16日</div></article><aside class="docs-toc"><h2>本頁內容</h2><nav class="toc-list"><a href="#功能概覽" style="margin-left:0px">功能概覽</a><a href="#按鍵對映" style="margin-left:0px">按鍵對映</a><a href="#角色管理" style="margin-left:0px">角色管理</a><a href="#戰鬥方案" style="margin-left:0px">戰鬥方案</a><a href="#創意工坊" style="margin-left:0px">創意工坊</a><a href="#地圖巡遊" style="margin-left:0px">地圖巡遊</a><a href="#固定路線刷閃" style="margin-left:0px">固定路線刷閃</a><a href="#快速導航" style="margin-left:0px">快速導航</a><a href="#專案結構" style="margin-left:0px">專案結構</a><a href="#開發與測試" style="margin-left:0px">開發與測試</a></nav></aside></main>
+</div><div class="page-meta"><a class="github-link" href="https://github.com/longer-sausage/ok-ap/blob/a99b7000f4887d6b6a3eaef1130757a243e2be7c/docs/index.md"><img class="inline-icon" src="../../../assets/github-mark.svg" alt="" aria-hidden="true">在 GitHub 查看來源 ↗</a> · 頁面產生時間: 2026年12月19日</div></article><aside class="docs-toc"><h2>本頁內容</h2><nav class="toc-list"><a href="#功能概覽" style="margin-left:0px">功能概覽</a><a href="#超級佇列" style="margin-left:10px">超級佇列</a><a href="#自動源千代活動" style="margin-left:10px">自動源千代活動</a><a href="#家園終端" style="margin-left:10px">家園終端</a><a href="#一次性日常任務-src-tasks-onetime" style="margin-left:10px">一次性日常任務 (src/tasks/onetime/)</a><a href="#觸發任務-src-tasks-trigger" style="margin-left:10px">觸發任務 (src/tasks/trigger/)</a><a href="#按鍵對映" style="margin-left:0px">按鍵對映</a><a href="#角色管理" style="margin-left:0px">角色管理</a><a href="#戰鬥方案" style="margin-left:0px">戰鬥方案</a><a href="#創意工坊" style="margin-left:0px">創意工坊</a><a href="#地圖巡遊" style="margin-left:0px">地圖巡遊</a><a href="#固定路線刷閃與收集" style="margin-left:0px">固定路線刷閃與收集</a><a href="#快速導航" style="margin-left:0px">快速導航</a><a href="#專案結構" style="margin-left:0px">專案結構</a><a href="#開發與測試" style="margin-left:0px">開發與測試</a></nav></aside></main>
   <footer class="site-footer"><div class="container footer-row"><span>以 AGPL-3.0 授權開源。文件由專案原始碼自動產生。</span><div class="footer-links"><a class="github-link" href="https://github.com/longer-sausage/ok-ap"><img class="inline-icon" src="../../../assets/github-mark.svg" alt="" aria-hidden="true">GitHub</a><a href="../../../zh-TW/">全部專案</a></div></div></footer>
   <script src="../../../assets/site.js?v=0be4bd0116" defer></script></body></html>

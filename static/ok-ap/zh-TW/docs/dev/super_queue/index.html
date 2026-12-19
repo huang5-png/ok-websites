@@ -1,0 +1,548 @@
+<!doctype html><html lang="zh-TW" data-theme="light" itemscope itemtype="https://schema.org/WebPage"><head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+  <title>超級佇列 · 开发 · ok-ap · 繁體中文</title><meta name="description" content="佇列頁把當前方案交給 SuperQueueTask。 每次啟動或試跑，宿主都建立全新的排程器。正式啟動時讀取定時和冷卻記錄。 — ok-ap 繁體中文文件"><meta name="keywords" content="ok-ap, okap, GitHub, longer-sausage/ok-ap, longer-sausage, 藍色星原：旅謠, 視覺自動化, Windows, 遊戲自動化, 電腦視覺, 圖像辨識, 開源軟體, Windows 自動化, documentation, 文件"><meta name="author" content="longer-sausage">
+  <meta itemprop="name" content="超級佇列 · 开发 · ok-ap · 繁體中文"><meta itemprop="image" content="https://ok-script.com/assets/social/ok-ap.jpg"><link rel="image_src" href="https://ok-script.com/assets/social/ok-ap.jpg">
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1"><meta name="googlebot" content="index,follow"><link rel="canonical" href="https://ok-script.com/ok-ap/zh-TW/docs/dev/super_queue/">
+  <meta property="og:type" content="article"><meta property="og:site_name" content="OK Automation"><meta property="og:locale" content="zh_TW"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:title" content="超級佇列 · 开发 · ok-ap · 繁體中文"><meta property="og:description" content="佇列頁把當前方案交給 SuperQueueTask。 每次啟動或試跑，宿主都建立全新的排程器。正式啟動時讀取定時和冷卻記錄。 — ok-ap 繁體中文文件" itemprop="description"><meta property="og:url" content="https://ok-script.com/ok-ap/zh-TW/docs/dev/super_queue/">
+  <meta property="og:image" content="https://ok-script.com/assets/social/ok-ap.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="320"><meta property="og:image:height" content="320"><meta property="og:image:alt" content="ok-ap">
+  <meta property="og:image" content="https://ok-script.com/assets/social/ok-ap-zh-tw.png"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="ok-ap — 藍色星原：旅謠 · 視覺自動化 · Windows">
+  <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="超級佇列 · 开发 · ok-ap · 繁體中文"><meta name="twitter:description" content="佇列頁把當前方案交給 SuperQueueTask。 每次啟動或試跑，宿主都建立全新的排程器。正式啟動時讀取定時和冷卻記錄。 — ok-ap 繁體中文文件"><meta name="twitter:image" content="https://ok-script.com/assets/social/ok-ap-zh-tw.png"><meta name="twitter:image:alt" content="ok-ap — 藍色星原：旅謠 · 視覺自動化 · Windows">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"超級佇列 · 开发 · ok-ap · 繁體中文","description":"佇列頁把當前方案交給 SuperQueueTask。 每次啟動或試跑，宿主都建立全新的排程器。正式啟動時讀取定時和冷卻記錄。 — ok-ap 繁體中文文件","url":"https://ok-script.com/ok-ap/zh-TW/docs/dev/super_queue/","inLanguage":"zh-TW","dateModified":"2026-12-18T17:13:43+08:00","image":"https://ok-script.com/assets/social/ok-ap-zh-tw.png","author":{"@type":"Organization","name":"ok-ap","url":"https://github.com/longer-sausage/ok-ap"},"isPartOf":{"@type":"WebSite","name":"OK Automation","url":"https://ok-script.com"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ok-ap","item":"https://ok-script.com/ok-ap/zh-TW/"},{"@type":"ListItem","position":2,"name":"文件","item":"https://ok-script.com/ok-ap/zh-TW/docs/"},{"@type":"ListItem","position":3,"name":"超級佇列","item":"https://ok-script.com/ok-ap/zh-TW/docs/dev/super_queue/"}]}]}</script>
+
+  <link rel="icon" href="../../../../../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../../../../assets/site.css?v=df803d22ad">
+  <script>try{document.documentElement.dataset.theme=localStorage.getItem('ok-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')}catch(e){}</script>
+  </head><body><a class="skip-link" href="#main">跳到正文</a>
+  <header class="site-header"><nav class="container nav" aria-label="Primary">
+    <div class="custom-dropdown project-switcher" data-dropdown>
+    <button class="dropdown-trigger project-trigger" type="button" data-dropdown-trigger aria-haspopup="menu" aria-expanded="false"><span class="dropdown-current-icon"><img src="https://ok-script.com/assets/social/ok-ap.jpg" srcset="../../../../../assets/project-icons/ok-ap.webp 1x" alt="" width="27" height="27" decoding="async"></span><span>ok-ap</span><span class="dropdown-arrow" aria-hidden="true">⌄</span></button>
+    <div class="dropdown-menu project-menu" data-dropdown-menu role="menu" hidden><a class="dropdown-option" role="menuitem" href="../../../../../zh-TW/"><span class="dropdown-option-icon"><img src="../../../../../assets/project-icons/ok-script.svg" alt="" width="27" height="27" loading="lazy" decoding="async"></span><span>ok-script</span></a><a class="dropdown-option" role="menuitem" href="../../../../../ok-ww/zh-TW/"><span class="dropdown-option-icon"><img src="../../../../../assets/project-icons/ok-ww.webp" alt="" width="27" height="27" loading="lazy" decoding="async"></span><span>ok-ww</span></a><a class="dropdown-option" role="menuitem" href="../../../../../ok-manager/zh-TW/"><span class="dropdown-option-icon"><img src="../../../../../assets/project-icons/ok-manager.svg" alt="" width="27" height="27" loading="lazy" decoding="async"></span><span>ok-manager</span></a><a class="dropdown-option" role="menuitem" href="../../../../../ok-nte/zh-TW/"><span class="dropdown-option-icon"><img src="../../../../../assets/project-icons/ok-nte.webp" alt="" width="27" height="27" loading="lazy" decoding="async"></span><span>ok-nte</span></a><a class="dropdown-option" role="menuitem" href="../../../../../ok-star-resonance/zh-TW/"><span class="dropdown-option-icon"><img src="../../../../../assets/project-icons/ok-star-resonance.webp" alt="" width="27" height="27" loading="lazy" decoding="async"></span><span>ok-star-resonance</span></a><a class="dropdown-option" role="menuitem" href="../../../../../ok-end-field/zh-TW/"><span class="dropdown-option-icon"><img src="../../../../../assets/project-icons/ok-end-field.webp" alt="" width="27" height="27" loading="lazy" decoding="async"></span><span>ok-end-field</span></a><a class="dropdown-option" role="menuitem" href="../../../../../ok-onmyoji/zh-TW/"><span class="dropdown-option-icon"><img src="../../../../../assets/project-icons/ok-onmyoji.webp" alt="" width="27" height="27" loading="lazy" decoding="async"></span><span>ok-Onmyoji</span></a><a class="dropdown-option" role="menuitem" href="../../../../../ok-sp/zh-TW/"><span class="dropdown-option-icon"><img src="../../../../../assets/project-icons/ok-sp.webp" alt="" width="27" height="27" loading="lazy" decoding="async"></span><span>ok-sp</span></a><a class="dropdown-option" role="menuitem" href="../../../../../ok-kibo/zh-TW/"><span class="dropdown-option-icon"><img src="../../../../../assets/project-icons/ok-kibo.webp" alt="" width="27" height="27" loading="lazy" decoding="async"></span><span>ok-kibo</span></a><a class="dropdown-option" role="menuitem" href="../../../" aria-current="page"><span class="dropdown-option-icon"><img src="../../../../../assets/project-icons/ok-ap.webp" alt="" width="27" height="27" loading="lazy" decoding="async"></span><span>ok-ap</span></a><a class="dropdown-option" role="menuitem" href="../../../../../ok-gf2/zh-TW/"><span class="dropdown-option-icon"><img src="../../../../../assets/project-icons/ok-gf2.webp" alt="" width="27" height="27" loading="lazy" decoding="async"></span><span>ok-gf2</span></a><a class="dropdown-option" role="menuitem" href="../../../../../ok-duet-night-abyss/zh-TW/"><span class="dropdown-option-icon"><img src="../../../../../assets/project-icons/ok-duet-night-abyss.webp" alt="" width="27" height="27" loading="lazy" decoding="async"></span><span>ok-duet-night-abyss</span></a><a class="dropdown-option" role="menuitem" href="../../../../../ok-bd2/zh-TW/"><span class="dropdown-option-icon"><img src="../../../../../assets/project-icons/ok-bd2.webp" alt="" width="27" height="27" loading="lazy" decoding="async"></span><span>ok-bd2</span></a></div>
+  </div>
+    <div class="nav-links" data-nav-links>
+      <a href="../../" aria-current="page">文件</a>
+      <a href="../../../../../zh-TW/#projects">專案</a>
+      <a class="github-link" href="https://github.com/longer-sausage/ok-ap"><img class="inline-icon" src="../../../../../assets/github-mark.svg" alt="" aria-hidden="true">GitHub</a>
+    </div>
+    <div class="nav-actions">
+      <div class="custom-dropdown language-dropdown" data-dropdown>
+    <button class="dropdown-trigger language-trigger" type="button" data-dropdown-trigger aria-haspopup="menu" aria-expanded="false" aria-label="Language"><span class="language-symbol" aria-hidden="true">文</span><span>繁體中文</span><span class="dropdown-arrow" aria-hidden="true">⌄</span></button>
+    <div class="dropdown-menu language-menu" data-dropdown-menu role="menu" hidden><a class="dropdown-option language-option" role="menuitem" href="../../../../docs/" data-language-code="zh-CN"><span class="language-code">zh-CN</span><span>简体中文</span></a><a class="dropdown-option language-option" role="menuitem" href="../../" data-language-code="zh-TW" aria-current="page"><span class="language-code">zh-TW</span><span>繁體中文</span></a></div>
+  </div>
+      <button class="icon-button" type="button" data-theme-toggle aria-label="切換明暗模式" title="切換明暗模式">◐</button>
+      <button class="icon-button menu-button" type="button" data-menu aria-label="開啟選單" aria-expanded="false">☰</button>
+    </div>
+  </nav></header><main id="main" class="docs-layout"><aside class="docs-sidebar"><h2>文件目錄</h2><nav class="docs-nav" aria-label="文件目錄"><a href="../../">專案首頁</a><a href="../../workshop/">創意工坊</a><a href="../quickstart/">快速上手</a><a href="../development/">開發指南</a><a href="./" class="active" aria-current="page">超級佇列</a><a href="../screen_loops/">截圖狀態迴圈</a><a href="../jenga_judgment/">祖贊卡之梯判定分析</a></nav></aside><article class="docs-main"><div class="breadcrumb"><a href="../../../">ok-ap</a><span>/</span><span>文件</span></div><div class="markdown-body"><h1 id="超級佇列排程說明">超級佇列排程說明</h1>
+<h2 id="1-啟動與停止">1. 啟動與停止</h2>
+<p><a href="https://github.com/longer-sausage/ok-ap/blob/a99b7000f4887d6b6a3eaef1130757a243e2be7c/src/gui/super_queue_tab.py">佇列頁</a>把當前方案交給
+<a href="https://github.com/longer-sausage/ok-ap/blob/a99b7000f4887d6b6a3eaef1130757a243e2be7c/src/tasks/onetime/super_queue_task.py">SuperQueueTask</a>。
+每次啟動或試跑，宿主都建立全新的排程器。正式啟動時讀取定時和冷卻記錄。
+試跑不讀寫這些記錄，僅保留迴圈成員，關閉隨隊製作，執行一輪就結束。執行期間編輯草稿隻影響下次啟動。
+路線和巡遊管理頁也通過這個宿主單獨執行選中的目標。</p>
+<ul>
+<li>暫停時保留記憶體中的排程狀態。繼續時重新判斷已到期的定時成員和家園回訪。</li>
+<li>停止時釋放輸入，清空未完成的執行。介面可以檢視本次結果和最近 60 條事件，下一次啟動清空。</li>
+<li>每次啟動從第一個可執行的迴圈成員開始，正常處理定時優先順序。游標、重試、失敗隔離和讓位進度隨停止清空。
+已處理過的觸發時刻不會重複執行，冷卻按實際經過的時間計算。</li>
+<li><a href="https://github.com/longer-sausage/ok-ap/blob/a99b7000f4887d6b6a3eaef1130757a243e2be7c/src/super_queue/store.py">儲存模組</a>分別儲存方案、上次選擇和時間記錄。讀取舊方案時忽略 <code>auto_resume</code>。
+佇列不讀寫舊執行檔案，不校驗上次使用的裝置或目標目錄摘要。</li>
+<li>遊戲中發生的開工、交付和領取有各自的結果。家園終端獨立儲存實際庫存、請求、在制批次和訂單預留，
+佇列停止不會撤銷這些操作。</li>
+</ul>
+<p><a href="https://github.com/longer-sausage/ok-ap/blob/a99b7000f4887d6b6a3eaef1130757a243e2be7c/src/super_queue/scheduler.py">排程器</a>的優先順序為 <strong>到期回訪 &gt; 定時成員 &gt; 迴圈成員</strong>。
+同一時刻只讓一個成員操作遊戲。下面的讓位和回訪都發生在同一次執行中。
+操作入口見<a href="../../">使用者指南</a>。</p>
+<h2 id="2-用一次執行說明三種進出方式">2. 用一次執行說明三種進出方式</h2>
+<p>假設 10:00 已確認家園開工，預計 10:06 查背包，掛起閾值為 2 分鐘。
+迴圈中有巡遊 A，10:04 定時執行路線 B。
+B 需要 4 分鐘，每分鐘可在一個子路線末尾交出操作權。核對背包耗時 1 分鐘。以下僅用於推演，切換耗時已計入示例。</p>
+<table>
+<thead>
+<tr>
+<th>時刻</th>
+<th>誰在操作遊戲</th>
+<th>排程決定</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>10:00</td>
+<td>家園 → 巡遊 A</td>
+<td>預計等待 6 分鐘，超過閾值。家園交出一個 10:06 到期的 Promise，A 從頭開始</td>
+</tr>
+<tr>
+<td>10:04</td>
+<td>A → 路線 B</td>
+<td>A 剛好完成當前子路線，B 到點插隊</td>
+</tr>
+<tr>
+<td>10:06</td>
+<td>B → 家園</td>
+<td>B 完成第 2 條子路線。到期 Promise 先於定時成員，家園回來收取並核對</td>
+</tr>
+<tr>
+<td>10:07</td>
+<td>家園 → B</td>
+<td>背包確認入包，Promise 完成。B 從第 3 條子路線恢復</td>
+</tr>
+<tr>
+<td>10:09</td>
+<td>B → A</td>
+<td>B 結束，A 從下一條子路線開始。A 完成後迴圈才進入下一行</td>
+</tr>
+</tbody></table>
+<p>若 10:06 仍未完成，家園更新同一份等待記錄，約定新的核對時間，B 仍可繼續。
+若 B 是無法讓位的 4 分鐘一次性任務，家園最早 10:08 才能接手。等待期間介面顯示「已到期，等待安全位置。」
+若定時任務也在 10:06 到點，先處理 Promise，再啟動定時任務，最後恢復巡遊。</p>
+<h2 id="3-使用者操作與配置">3. 使用者操作與配置</h2>
+<h3 id="超級佇列頁">超級佇列頁</h3>
+<table>
+<thead>
+<tr>
+<th>區域</th>
+<th>使用者看到的內容</th>
+<th>操作與約束</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>頂欄</td>
+<td>方案、執行狀態、當前賬號、迴圈輪次</td>
+<td>啟動、暫停或繼續、跳過當前、停止。啟動遊戲期間也能取消，重複點選只啟動一次</td>
+</tr>
+<tr>
+<td>執行狀態</td>
+<td>成員名、型別、觸發方式、下次執行和狀態</td>
+<td>選中一行檢視失敗原因或重試次數</td>
+</tr>
+<tr>
+<td>迴圈佇列</td>
+<td>順序、目標、啟用、冷卻剩餘、上次結果</td>
+<td>新增、複製、調序、刪除。末項之後回到第一項</td>
+</tr>
+<tr>
+<td>定時佇列</td>
+<td>本地觸發時間、重複規則、下一次、遲到處理、上次結果</td>
+<td>可用相同時刻安排多項，預覽下一次實際觸發時間</td>
+</tr>
+<tr>
+<td>成員設定</td>
+<td>目標配置、冷卻、失敗策略</td>
+<td>複製時生成新的成員 ID。相同路線與重複行可有不同冷卻</td>
+</tr>
+<tr>
+<td>最近記錄</td>
+<td>成員、時間、狀態、詳情</td>
+<td>顯示本次啟動以來最近 60 條事件</td>
+</tr>
+</tbody></table>
+<p>方案編輯與執行分開。啟動時固定一個版本，執行中編輯儲存為下次生效。使用者仍能即時暫停、跳過、停止和追加家園請求。
+佇列頁隱藏後繼續排程。Qt 只發出操作請求、展示本次執行狀態，計時和遊戲操作由執行器負責。</p>
+<h3 id="配置歸屬">配置歸屬</h3>
+<table>
+<thead>
+<tr>
+<th>層級</th>
+<th>配置與預設值</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>方案</td>
+<td>預設開啟隨隊製作，家園掛起閾值 120 秒。可設定時區、賬號、連續失敗次數和隔離時長</td>
+</tr>
+<tr>
+<td>每個成員</td>
+<td>啟用、備註、成員 ID、型別、目標、引數覆蓋、冷卻時長與起算點、無進展超時、重試上限、耗盡後跳過或暫停。預設冷卻 0，結束起算</td>
+</tr>
+<tr>
+<td>定時成員</td>
+<td>一次、每日或每週的本地時刻，或從指定時刻起按固定間隔觸發。預設允許遲到 10 分鐘，錯過多次只補最近一次</td>
+</tr>
+<tr>
+<td>終端下單成員</td>
+<td>終端請求鍵（物品 ID 或<a href="https://github.com/longer-sausage/ok-ap/blob/a99b7000f4887d6b6a3eaef1130757a243e2be7c/docs/dev/home_refactor.md#%E9%A3%9F%E7%89%A9%E6%98%9F%E7%BA%A7%E4%B8%8E%E9%80%89%E6%96%99">食材優先順序對應的請求鍵</a>）、追加數量、是否允許元素石爐轉換。預設有本成員未完成的請求就跳過，防止每輪無限累積</td>
+</tr>
+</tbody></table>
+<p>定時、冷卻和 Promise 到期採用現即時間。任務動作超時只計算實際執行時間。
+例如某成員 10:00 首次開始，10:12 結束，冷卻 20 分鐘。
+按開始起算可在 10:20 再執行，按結束起算則要等到 10:32。
+掛起、讓位、恢復和同次重試不重置起點。冷卻只限制新的一次執行，不能攔截上次的收尾。</p>
+<h2 id="4-成員契約與排程規則">4. 成員契約與排程規則</h2>
+<h3 id="三個入口和三個出口">三個入口和三個出口</h3>
+<p>一個成員是方案中的一行。每次從頭執行生成一個 <code>run_id</code>，直到終結都使用同一個 ID。一次呼叫可從任一入口進入，也可從任一齣口離開。</p>
+<table>
+<thead>
+<tr>
+<th>入口</th>
+<th>需要的輸入</th>
+<th>對應的出口</th>
+<th>佇列儲存什麼</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>START</code> 從頭執行</td>
+<td>新執行 ID、引數快照、觸發來源</td>
+<td><code>DONE</code> 結束</td>
+<td>成功、部分完成、失敗或跳過的業務結果，結束時間和下一次資格</td>
+</tr>
+<tr>
+<td><code>WAKE</code> 接收 Promise</td>
+<td>等待記錄、到期時間、業務憑據和檢查點</td>
+<td><code>DEFER</code> 主動掛起</td>
+<td>離開原因、下次複核時刻、恢復資料。當前成員釋放操作權，允許低優先順序工作推進</td>
+</tr>
+<tr>
+<td><code>RESUME</code> 讓位後恢復</td>
+<td>原執行 ID、原優先順序、已完成步驟和恢復條件</td>
+<td><code>YIELD</code> 讓位</td>
+<td>在安全點儲存進度，優先執行更高等級的成員，之後按原等級恢復</td>
+</tr>
+</tbody></table>
+<p>Promise 是本次執行中的回訪請求。<code>Run</code> 在記憶體中儲存成員、下次喚醒時間和業務資料。停止後丟棄。
+重試和報錯由排程器處理。重試保留原入口與進度，不憑空獲得 Promise 優先順序。
+普通一次性任務使用同一套契約，預設只產生 <code>DONE</code>。要支援其餘出口，任務需宣告安全點、如何離開以及怎樣核對並恢復。</p>
+<h3 id="每次交接如何選擇">每次交接如何選擇</h3>
+<ol>
+<li>先檢查使用者停止、暫停、退出和必須人工接管的情況。這些訊號獨立於業務優先順序。</li>
+<li>按現即時間列出到期專案。過濾停用、冷卻、重複執行、退避中、目標失效或資源衝突的候選，記錄原因。只有真正可執行的高優先順序成員才請求讓位。</li>
+<li>嚴格選擇 <strong>已到期的 Promise &gt; 已到點的定時成員 &gt; 迴圈成員</strong>。未來的 Promise 不佔用執行器。只允許更高等級打斷，平級按順序等待。</li>
+<li>同級先恢復被打斷的執行，再按到期時間、方案行序和穩定 ID 排序。迴圈按游標輪轉，每次取得新迴圈成員時同時記錄下一行。恢復和重試不再次移動游標。</li>
+<li>交接前由當前成員完成不可分割的操作、停止移動、釋放輸入並儲存檢查點。重新選擇一次，處理這段時間新增或失效的候選。</li>
+<li>若所有迴圈成員都不能執行，只掃描一輪，等最早的到期、冷卻結束、重試或使用者命令。完全沒有候選時顯示等待原因，禁止空轉。</li>
+</ol>
+<p>例如迴圈 A 讓位給定時 B，B 又讓位給 Promise C，完成次序是 C、B、A。
+若 B 主動掛起到明天，今天立即恢復 A。
+每次交接都重新挑選可執行成員，防止等待中的 B 擋住 A。</p>
+<h3 id="時間與重複觸發">時間與重複觸發</h3>
+<ul>
+<li>每個成員同時最多有一次執行。定時重疊時合併，成員返回時也會消耗執行期間跨過的觸發時刻。</li>
+<li><a href="https://github.com/longer-sausage/ok-ap/blob/a99b7000f4887d6b6a3eaef1130757a243e2be7c/src/super_queue/model.py">Schedule.window</a> 按計劃時刻計算下一次觸發。首次派發時仍在冷卻就跳過這次機會。
+按配置時區計算本地時間，跳過不存在的本地時刻。
+休眠或暫停後重算到期項，遲到視窗只限制尚未開始的定時項。</li>
+<li>正式佇列在派發成員前儲存 <code>History.last_slot</code>，因此中途停止也不會重跑同一時刻。過期、重疊、已有請求或冷卻導致跳過時，
+也記錄該時刻，保留實際的上次開始和結束時間。重試和讓位不會重置冷卻起點。</li>
+<li>時間記錄按方案 ID、賬號、成員 ID、目標和生效的定時規則區分。修改備註、行序、允許遲到時間或隱藏欄位不影響記錄。
+同一規則只保留最近的時間。複製的行有新 ID，切回原方案後繼續使用原來的記錄。</li>
+<li>同一執行只持有一個回訪時間。到期未完成時，成員再次返回 <code>Defer</code> 並指定未來時間。
+嚴格優先順序可能讓迴圈長期等待，應顯示積壓時長並告警，不能暗中改優先順序。</li>
+</ul>
+<h2 id="5-在當前倉庫中實現">5. 在當前倉庫中實現</h2>
+<h3 id="一個宿主負責操作遊戲">一個宿主負責操作遊戲</h3>
+<p>鎖定版框架的 <code>TaskExecutor.execute()</code> 在執行器執行緒內同步呼叫 <code>task.run()</code>，返回後才取下一項。
+<code>submit()</code> 提交的作業也要等當前任務返回。若常駐任務提交另一個作業並等待它的 <code>future.result()</code>，雙方會互相等待。
+<code>acquire_exclusive()</code> 還會停用已啟用的一次性任務，不能拿它做成員之間的切換。</p>
+<p><a href="https://github.com/longer-sausage/ok-ap/blob/a99b7000f4887d6b6a3eaef1130757a243e2be7c/src/config.py">應用配置</a> 註冊 <code>SuperQueueTab</code> 和由 Tab 啟動的 <code>SuperQueueTask</code>。
+後者繼承 <a href="https://github.com/longer-sausage/ok-ap/blob/a99b7000f4887d6b6a3eaef1130757a243e2be7c/src/route/task.py">BaseRouteTask</a>，沿用 <code>BaseGameTask</code>、導航和逐幀檢查能力。
+設定 <code>visible=False</code>，避免普通任務列表出現重複入口。
+執行期間框架的 <code>current_task</code> 始終是這個宿主。</p>
+<pre><code class="language-text">超级队列页 ──控制命令──▶ SuperQueueTask ──执行一个成员──▶ 路线 / 巡游 / 终端 / 一次性任务
+     ▲                      │                                  │
+     └────不可变状态快照─────┤◀────结束 / 主动挂起 / 让位─────────┘
+                            ├── 选择下一项、计算唤醒时间
+                            └── 在内存中更新游标、执行记录和等待时间
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>位置</th>
+<th>介面與責任</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>src/gui/super_queue_tab.py</code></td>
+<td>編輯、校驗、預覽和控制。通過 <code>start_task</code>、<code>start_pending</code>、<code>stop_task</code> 對接啟動、等待和取消</td>
+</tr>
+<tr>
+<td><code>src/tasks/onetime/super_queue_task.py</code></td>
+<td>驅動主迴圈，處理框架生命週期、輸入清理、頁面交接與狀態釋出。編輯器單次試跑也可複用此宿主</td>
+</tr>
+<tr>
+<td><code>src/super_queue/</code></td>
+<td><code>select</code> 選擇候選，<code>acquire</code> 領取執行，<code>apply</code> 更新記憶體狀態。儲存層處理方案、定時和冷卻記錄</td>
+</tr>
+<tr>
+<td><code>src/route/</code>、<code>src/patrol/</code>、<code>src/home/</code></td>
+<td>各自決定哪些步驟可中斷、要儲存的業務欄位、怎樣返回目標地點並核對結果。通過呼叫方傳入的回撥或返回值參與排程</td>
+</tr>
+<tr>
+<td><code>src/tasks/</code> 下的任務適配層</td>
+<td>解析已註冊例項、應用本次引數和賬號上下文、呼叫業務程式碼、歸一化返回值。家園與導航模組無需匯入 Qt 或任務入口</td>
+</tr>
+</tbody></table>
+<p>宿主用 <code>self.loop(time_out=math.inf, yield_frame=False)</code> 驅動。
+每次顯式檢查 <code>executor.check_enabled()</code>、任務暫停和退出訊號。
+沒有可執行項時用可喚醒的短段等待，醒來重算時間。<code>yield_frame=False</code> 本身不會休眠或檢查停止。
+動作輪詢和重試繼續走 <a href="https://github.com/longer-sausage/ok-ap/blob/a99b7000f4887d6b6a3eaef1130757a243e2be7c/src/core/base_game_task.py">BaseGameTask.loop</a>。跨讓位的超時預算只累計本成員實際執行的活躍時間。</p>
+<p>常駐任務期間，框架無法按常規輪詢觸發任務，外部一次性任務也可能一直排在後面。
+啟動前檢查已有任務、待啟動任務、編輯作業與獨佔狀態。執行期間在啟動入口攔截衝突請求，明確提示「加入佇列或停止當前執行」，避免排隊後意外補跑。
+另需檢查<a href="https://github.com/longer-sausage/ok-ap/blob/a99b7000f4887d6b6a3eaef1130757a243e2be7c/src/tasks/trigger/auto_sprint_task.py">自動衝刺</a>等獨立監聽器的輸入許可權，交接時取消舊回撥，保留使用者原開關。
+成員內部的戰鬥監控和睡眠檢查仍按原有生命週期啟停。</p>
+<h3 id="同步執行中如何收到讓位請求">同步執行中如何收到讓位請求</h3>
+<p>宿主給成員傳入 <a href="https://github.com/longer-sausage/ok-ap/blob/a99b7000f4887d6b6a3eaef1130757a243e2be7c/src/tasks/queue_members.py">MemberSession</a>。成員到達可交接的位置時呼叫
+<code>ctx.should_yield()</code>，檢查是否收到跳過指令，或有更高優先順序的成員可以執行。
+這樣即使主迴圈正停在成員的 <code>run()</code> 裡，定時也能生效。GUI 根據快照中的到期時間顯示等待，
+不得從計時器直接操作遊戲。成員呼叫不會等待另一個執行器作業。</p>
+<pre><code class="language-text">到达业务安全点
+  ├─ 操作结果未确认 → 先核对或保留现场
+  ├─ 本项已完成     → DONE
+  ├─ 需要长时间等待 → DEFER(下次复核时刻, 业务凭据, 检查点)
+  ├─ 有更高等级可运行 → YIELD(下一步, 检查点)
+  └─ 其余情况       → 继续当前项
+</code></pre>
+<p>現有 <a href="https://github.com/longer-sausage/ok-ap/blob/a99b7000f4887d6b6a3eaef1130757a243e2be7c/src/route/base_scheduler.py">BaseScheduler.execute</a> 和
+<code>BaseRouteTask.run_route</code> 都沒有逐層傳回 <code>run()</code> 的返回值。
+可讓成員將出口及進度寫入本次上下文，再正常退出各層。宿主等 <code>finally</code> 完成清理後才提交結果並交接。
+若釋放失敗則中止交接。禁止在任意 <code>next_frame()</code> 中丟擲讓位異常，避免被業務重試邏輯當成導航故障。</p>
+<h3 id="各類成員的交接時機">各類成員的交接時機</h3>
+<table>
+<thead>
+<tr>
+<th>成員</th>
+<th>交接行為</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>預設巡遊</td>
+<td><a href="https://github.com/longer-sausage/ok-ap/blob/a99b7000f4887d6b6a3eaef1130757a243e2be7c/src/patrol/scheduler.py">PatrolScheduler</a> 逐點更新即時進度，手動跳過在點位完成後生效。只在子路線之間讓位，用 <code>next_subroute</code> 指明下一條子路線。巡遊報告獨立儲存，啟動時不讀取報告</td>
+</tr>
+<tr>
+<td>預設路線</td>
+<td><a href="https://github.com/longer-sausage/ok-ap/blob/a99b7000f4887d6b6a3eaef1130757a243e2be7c/src/route/default_scheduler.py">DefaultScheduler</a> 完成子路線後可讓位。只有一條子路線時等待整項結束</td>
+</tr>
+<tr>
+<td>刷閃、收集</td>
+<td>戰鬥、長按、傳送和拾取確認期間不切換成員。發現閃光沿用 <code>RoutePause</code> 停止執行</td>
+</tr>
+<tr>
+<td>自定義路線或巡遊</td>
+<td>每次執行重新載入目標的 <code>meta.py</code>。接管 <code>run()</code> 的指令碼自行決定是否呼叫 <code>queue_context</code> 讓位</td>
+</tr>
+<tr>
+<td>終端下單</td>
+<td><a href="https://github.com/longer-sausage/ok-ap/blob/a99b7000f4887d6b6a3eaef1130757a243e2be7c/src/home/terminal.py">TerminalState.queue_order</a> 只登記請求。同一成員有未完成的請求時跳過，製作獨立排程</td>
+</tr>
+<tr>
+<td>一次性任務</td>
+<td>預設整項執行。單賬號日常在子任務結束、回到主介面後可讓位。多賬號日常作為整項執行，切號後結束當前佇列</td>
+</tr>
+</tbody></table>
+<h3 id="任意一次性任務如何接入">任意一次性任務如何接入</h3>
+<ol>
+<li>從 <code>executor.onetime_tasks</code> 動態發現已註冊例項。
+按模組與類名解析，遵守釋出版、除錯版和匯入任務的可見範圍。
+排除排程宿主、內部控制入口和遞迴呼叫，禁止按配置匯入任意 Python 模組。</li>
+<li>每次構造隔離的配置檢視。優先順序依次為成員顯式覆蓋、賬號覆蓋、任務配置、預設值。
+相容直接讀 <code>self.config</code> 和通過 <code>_sub_task_cfg</code> 取值的任務。
+臨時覆蓋不寫回 <code>configs/</code>，介面編輯器仍繫結原配置。</li>
+<li><a href="https://github.com/longer-sausage/ok-ap/blob/a99b7000f4887d6b6a3eaef1130757a243e2be7c/src/patches/task_login_patch.py">登入補丁</a>只在框架任務入口執行。
+宿主關閉統一的啟動歸位，按成員的 <code>should_ensure_main_on_start()</code>
+與當前頁面決定是否重置登入標記並呼叫 <code>ensure_main()</code>。
+多賬號日常要能先切號，除錯截圖要保留原畫面。</li>
+<li>在同一執行執行緒呼叫業務入口，不再次啟用子任務。
+將成員的睡眠檢查註冊到宿主的 <code>use_sleep_check</code>，統一暫停、停止和進度。
+在 <code>finally</code> 還原賬號、配置、回撥與臨時狀態。子任務的退出選項不傳給宿主。</li>
+<li>保留返回值，<code>False</code> 計失敗，<code>None</code> 依任務約定判斷。
+<a href="https://github.com/longer-sausage/ok-ap/blob/a99b7000f4887d6b6a3eaef1130757a243e2be7c/src/tasks/onetime/daily_task.py">一鍵日常</a>
+還要讀 <code>daily_runner.final_summary</code>，區分部分失敗與全部完成。
+禁止因一項失敗重跑整套消費任務。</li>
+</ol>
+<p><a href="https://github.com/longer-sausage/ok-ap/blob/a99b7000f4887d6b6a3eaef1130757a243e2be7c/src/patches/no_frame_task_patch.py">無幀任務補丁</a>讀取的是執行器當前宿主的
+<code>needs_frame</code>。不能為節省空閒期截圖而把整個宿主標成無幀任務，否則路線和巡遊都會拿到佔位物件。
+空閒時只關閉本輪自動取幀。需要原畫面的除錯成員仍走各自的手動截圖協議。</p>
+<h2 id="6-家園終端">6. 家園終端</h2>
+<table>
+<thead>
+<tr>
+<th>入口</th>
+<th>行為</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="https://github.com/longer-sausage/ok-ap/blob/a99b7000f4887d6b6a3eaef1130757a243e2be7c/src/gui/home_terminal_tab.py">確認下單</a></td>
+<td>寫入請求。執行中也可追加請求</td>
+</tr>
+<tr>
+<td><a href="https://github.com/longer-sausage/ok-ap/blob/a99b7000f4887d6b6a3eaef1130757a243e2be7c/src/tasks/onetime/home_inventory_task.py">更新背包庫存</a></td>
+<td>收集、掃描、更新庫存和按規則下單</td>
+</tr>
+<tr>
+<td><a href="https://github.com/longer-sausage/ok-ap/blob/a99b7000f4887d6b6a3eaef1130757a243e2be7c/src/tasks/onetime/home_order_task.py">一鍵家園訂單</a></td>
+<td>先提交現成訂單，再將缺口寫入終端</td>
+</tr>
+<tr>
+<td>手動製作</td>
+<td>由隱藏的 <code>HomeProductionTask</code> 完成終端中的製作請求。框架執行器保證它與超級佇列互斥</td>
+</tr>
+</tbody></table>
+<p><strong>隨隊製作。</strong> 開關開啟後，為當前賬號保留一個合併的生產流程。有待辦時以迴圈級別參與輪轉，
+即使只配了定時佇列也能啟動。手動下單、定時下單和補貨共用它。
+有工作時它佔一個迴圈位置，每次只安排一批可並行的生產，所有在制批次共用一個核對時刻。
+開關關閉時，下單成功即可繼續下一成員，待辦留在終端。暫停或停止指令碼不會取消已經在遊戲內開工的批次。</p>
+<p><strong>看板交付。</strong> 關閉隨隊製作或單獨執行看板時，缺貨項留待下次執行看板再交。
+開啟隨隊製作時，入包後重新讀看板，核對當前卡片與需求。確認交付後才釋放對應預留。</p>
+<h3 id="在等待生產時交出操作權">在等待生產時交出操作權</h3>
+<p><a href="https://github.com/longer-sausage/ok-ap/blob/a99b7000f4887d6b6a3eaef1130757a243e2be7c/src/home/scheduler.py">TerminalRunner.advance</a> 每次處理一批生產。
+手動製作和隨隊製作呼叫同一方法，由外層決定等待還是交回執行器。</p>
+<ol>
+<li><strong>規劃與開工。</strong> 複用 <code>refresh</code>、<code>schedule</code>、<code>_dispatch</code>。
+同一輪不同時生產和消耗相同物品。
+儲存本次已觸發的補貨規則 <code>issued</code>，避免重建執行器後重復補貨。</li>
+<li><strong>估算下次查包。</strong> 現有 <code>_wait_for_wave</code> 選擇最早要檢視的建築槽位，等所有並行建築就緒才統一收集、掃包。
+新增單獨的預計查包時刻。同一建築按槽位排隊估算剩餘時間，各建築並行時取最晚完成的估計，再用實測進度修正。
+例如兩座建築分別還需 40 秒和 180 秒，閾值 120 秒，應按 180 秒決定掛起。第一次看槽位的時間不能替代查包時刻。</li>
+<li><strong>決定是否掛起。</strong> 預計等待嚴格大於閾值時儲存批次、關閉面板。
+確認可離開後返回 <code>DEFER</code>。小於或等於閾值時保留當前訪問，分段等待。
+若有更高等級成員插隊，則在安全點返回 <code>YIELD</code>，保留原等級。
+恢復時若已到期就立即核對。
+時間無法估算時先短間隔複測，超過無進展預算後隔離該批。</li>
+<li><strong>回來核對。</strong> 從新幀重新定位建築、檢查批次和槽位。尚未完成則修正時刻再掛起。就緒後只合並收集、掃包一次，按淨增長核銷，再重新規劃。
+<code>WAKE</code> 只處理到期的這輪檢查，後續新排產回到迴圈級，避免連續生產長期佔住最高優先順序。</li>
+</ol>
+<p>同一次執行內，生產中的建築會在回訪時重新定位。停止後，已開工的批次仍由<a href="https://github.com/longer-sausage/ok-ap/blob/a99b7000f4887d6b6a3eaef1130757a243e2be7c/docs/dev/home_refactor.md">家園賬本</a>記錄。
+再次啟動並啟用隨隊製作時，製作成員按正常迴圈順序檢查賬本和遊戲內槽位。
+同一成員已有下單請求時跳過這一行。僅在遊戲操作得到確認後更新已交付數量或庫存。</p>
+<h2 id="7-資料和失敗處理">7. 資料和失敗處理</h2>
+<table>
+<thead>
+<tr>
+<th>資料</th>
+<th>位置</th>
+<th>內容</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>可編輯方案</td>
+<td><code>user_data/configs/super_queue_plans.json</code></td>
+<td>方案和版本、時區、成員、引數和策略。複用<a href="https://github.com/longer-sausage/ok-ap/blob/a99b7000f4887d6b6a3eaef1130757a243e2be7c/src/core/queue_plans.py">命名方案儲存</a></td>
+</tr>
+<tr>
+<td>上次選擇</td>
+<td><code>user_data/configs/super_queue_plans.selected.json</code></td>
+<td>僅記錄上次成功讀取或儲存的方案名。首次進入佇列頁時載入，新建和匯入草稿不改變記錄</td>
+</tr>
+<tr>
+<td>時間記錄</td>
+<td><code>user_data/super_queue/timing.json</code></td>
+<td>正式佇列的定時成員和設有冷卻的迴圈成員。只儲存最近處理的觸發時刻、上次開始和結束時間，時間變化時原子寫入</td>
+</tr>
+<tr>
+<td>排程狀態</td>
+<td>執行器記憶體</td>
+<td>本次執行的計劃、游標、重試、失敗隔離和待執行成員。宿主通過 <code>_publish()</code> 將副本交給 Qt</td>
+</tr>
+<tr>
+<td>家園賬本</td>
+<td><code>user_data/home/terminal.json</code></td>
+<td>請求、批次、庫存、開工數量、未確認的開工和交付預留</td>
+</tr>
+<tr>
+<td>診斷</td>
+<td><code>logs/ok-script.log</code> 和 <code>user_data/reports/</code></td>
+<td>執行日誌、日常彙總和巡遊報告</td>
+</tr>
+</tbody></table>
+<p><a href="https://github.com/longer-sausage/ok-ap/blob/a99b7000f4887d6b6a3eaef1130757a243e2be7c/docs/dev/home_refactor.md">家園終端</a>的讀寫使用短事務，執行器負責同一程序裡的任務互斥。
+<a href="https://github.com/longer-sausage/ok-ap/blob/a99b7000f4887d6b6a3eaef1130757a243e2be7c/src/tasks/daily/account_mixin.py">多賬號日常</a>切號前檢查家園的未結請求和批次，將庫存標記為過期。
+指令碼切號後可能停留在另一個賬號，所以本次排程隨多賬號日常一起結束。下一次啟動直接使用當前方案。</p>
+<h3 id="失敗-重試與跳過">失敗、重試與跳過</h3>
+<p>成員因頁面識別、導航或等待超時等異常退出並釋放輸入後，宿主用 3 秒的活躍時間預算檢查“牽絆提升”。
+只在新幀確認彈窗時點選底部空白處，彈窗消失後立即結束檢查。成員的失敗結果、重試次數與原有保護保持不變。
+常規跑圖、戰鬥和佇列空閒等待期間不額外輪詢。取消、閃光接管、松鍵失敗和待核對等退出仍保留現場。</p>
+<p>成員啟動、重試或交接時，需要回到主介面的任務會從當前畫面逐層退出。例如製作失敗後，
+可以從建築詳情退回建築管理、家園、選單，確認主介面穩定後再繼續。每次輸入後重新取幀，
+若仍在原頁面則按間隔重試。沒有登記為 <code>Page</code> 的介面會檢查關閉叉、返回或關閉按鈕，
+以及背包、地圖和結算彈窗等特徵。載入、空幀和無法核實退出入口的畫面不傳送輸入，
+也不代替上一個成員點選確認。超過歸位時限後按成員的失敗策略處理。</p>
+<table>
+<thead>
+<tr>
+<th>情況</th>
+<th>建議處理</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>冷卻中、定時過期、已有未完成請求</td>
+<td>僅跳過本次機會，顯示原因和下次可執行時間。不記失敗，不重新整理冷卻</td>
+</tr>
+<tr>
+<td>臨時識別或定位失敗，尚未提交動作</td>
+<td>預設最多重試 2 次，間隔為 5 秒和 30 秒。退避時允許其他成員執行，重試前重新確認頁面和目標</td>
+</tr>
+<tr>
+<td>缺料、滿槽、無可做內容</td>
+<td>保留請求，等庫存變化或下一次有間隔的檢查。沒有材料時禁止高頻投遞 Promise</td>
+</tr>
+<tr>
+<td>目標缺失、傳送點未解鎖</td>
+<td>當前執行中跳過該成員。修復後重新啟動即可</td>
+</tr>
+<tr>
+<td>連續失敗或長時間無業務進展</td>
+<td>超出成員預算後按配置跳過本次或暫停。預設連續 3 次失敗後隔離 30 分鐘，成功後清零</td>
+</tr>
+<tr>
+<td>雲端串流中斷</td>
+<td>雲端後端按重試預算恢復連線，重新定位並核對畫面</td>
+</tr>
+<tr>
+<td><code>RoutePause</code>、按鍵釋放失敗或現場不明</td>
+<td>停止本次排程，保留現場。禁止自動傳送、歸位或切到家園</td>
+</tr>
+</tbody></table>
+<p><strong>暫停、跳過和停止。</strong> 暫停時凍結動作計時，繼續後重新選擇到期項。跳過當前只結束本次執行，在安全點生效。
+成員結束時記錄結束時間。停止時釋放輸入並結束排程。退出和使用者取消不能被普通重試捕獲。
+<code>RoutePause</code> 繼承 <code>TaskDisabledException</code>，直接交回宿主。</p>
+<p><strong>監控真實進度。</strong> 用已完成點、核實的批次、確認入包的數量或已完成子任務判定進展。
+單純取幀、重複掃描相同庫存或反覆開啟同一頁面不算。
+內層已有的導航和雲端重試也要受總預算約束。若指令碼完全不返回，程序內計時器只能告警，不能安全奪取鍵鼠。</p>
+<h2 id="8-退役舊任務與遷移">8. 退役舊任務與遷移</h2>
+<p><code>RunRouteTask</code> 和 <code>RunPatrolTask</code> 已移除。原來使用這兩個類或其序號的快捷方式不能啟動佇列。
+<a href="https://github.com/longer-sausage/ok-ap/blob/a99b7000f4887d6b6a3eaef1130757a243e2be7c/src/gui/route_tab.py">路線管理</a>和<a href="https://github.com/longer-sausage/ok-ap/blob/a99b7000f4887d6b6a3eaef1130757a243e2be7c/src/gui/patrol_tab.py">巡遊管理</a>通過 <code>start_single_route</code> 運行當前選擇一次。
+手動取幀仍走 <code>capture_manual_frame</code>。雲端串流重連見<a href="https://github.com/longer-sausage/ok-ap/blob/a99b7000f4887d6b6a3eaef1130757a243e2be7c/cloud/route_recovery.py">雲端路線實現</a>。</p>
+<p>「匯入舊方案」只讀當前框架配置目錄的 <code>RunRouteTask.json</code>、<code>RunPatrolTask.json</code>，
+以及 <code>user_data/configs/</code> 下的 <code>route_plans.json</code>、<code>patrol_plans.json</code>。
+匯入保留原順序、重複行和缺失目標，生成供編輯的草稿，不自動執行或覆蓋原檔案。</p>
+<h2 id="9-開發介面與迴歸">9. 開發介面與迴歸</h2>
+<p>普通任務可繼續返回 <code>None</code> 或布林值。佇列呼叫期間，<code>self.queue_context</code> 提供本次執行的入口
+<code>entry</code>、上一次讓位或掛起時傳入的資料 <code>checkpoint</code> 和成員配置 <code>member</code>。
+通過普通入口執行時，任務仍可完整執行。</p>
+<pre><code class="language-python">from src.super_queue.scheduler import Defer, Done
+
+
+def run(self):
+    ctx = getattr(self, &quot;queue_context&quot;, None)
+    start = ctx.checkpoint.get(&quot;next&quot;, 0) if ctx else 0
+    if ctx and &quot;receipt&quot; in ctx.checkpoint:
+        receipt = self.recheck(ctx.checkpoint[&quot;receipt&quot;])
+        self.leave_safely()
+        if receipt.recheck_at:
+            return Defer(receipt.recheck_at, ctx.checkpoint)
+    for index in range(start, len(self.steps)):
+        receipt = self.perform_and_verify(index)
+        self.leave_safely()
+        if ctx:
+            progress = {&quot;next&quot;: index + 1}
+            if receipt.recheck_at:
+                return Defer(receipt.recheck_at, {**progress, &quot;receipt&quot;: receipt.id})
+            if ctx.boundary(progress, final=index + 1 == len(self.steps)):
+                return
+    if ctx:
+        return Done()
+</code></pre>
+<p>有 <code>receipt</code> 時，任務必須先檢查該回執，
+未就緒則帶同一個業務標識和未來時刻再次返回 <code>Defer</code>，禁止重新提交該步驟。
+實現可參照 <code>SuperQueueTask._produce</code>。任務只有明確宣告 <code>queue_replay_safe</code> 時才會在
+<code>run()</code> 丟擲異常後按成員的重試策略重試。下次啟動總是從頭執行。</p>
+<p><a href="https://github.com/longer-sausage/ok-ap/blob/a99b7000f4887d6b6a3eaef1130757a243e2be7c/tests/test_super_queue.py">排程測試</a>覆蓋 72 小時定時排程、7 天混合模擬、冷卻、插隊和重新啟動。
+<a href="https://github.com/longer-sausage/ok-ap/blob/a99b7000f4887d6b6a3eaef1130757a243e2be7c/tests/test_super_queue_host.py">宿主與介面測試</a>覆蓋中途停止後換方案、忽略舊執行檔案、試跑失敗、賬號配置和單賬號日常交接。
+<a href="https://github.com/longer-sausage/ok-ap/blob/a99b7000f4887d6b6a3eaef1130757a243e2be7c/tests/test_patrol.py">巡遊測試</a>覆蓋停止或異常後的重新起飛，以及同一次執行內的子路線交接。
+<a href="https://github.com/longer-sausage/ok-ap/blob/a99b7000f4887d6b6a3eaef1130757a243e2be7c/tests/test_task_login_patch.py">框架接入測試</a>覆蓋全域性暫停與遊戲啟動期間的互斥。
+<a href="https://github.com/longer-sausage/ok-ap/blob/a99b7000f4887d6b6a3eaef1130757a243e2be7c/tests/test_home_terminal.py">家園測試</a>覆蓋開工未確認、確認後離開、喚醒續約、異常庫存增量和剩餘預留展示。
+<a href="https://github.com/longer-sausage/ok-ap/blob/a99b7000f4887d6b6a3eaef1130757a243e2be7c/tests/test_home_order_task.py">看板測試</a>覆蓋無關訂單、無法讀取的數量和點選後缺少回執。</p>
+<p><strong>本機實測（2026-12-16）。</strong> 通過 ok-script MCP 驅動 1920×1080 的 Windows 遊戲客戶端，使用隔離的方案、賬本和報告目錄。
+定時路線在兩個巡遊子路線之間插隊，跨地圖往返後只執行剩餘點位。單賬號日常讓位給庫存任務後只生成一份彙總。
+佇列暫停、恢復、跳過、停止和手動製作互斥通過實際任務入口驗證。
+從管理頁停止獨立巡遊時，框架會先清空當前任務，隨後才儲存報告。路線和巡遊管理頁都要等待宿主退出，避擴音前重啟或修改路線。
+兩座同類工作臺中只有一座的槽位符合回執，回訪沒有重複開工。另一次庫存淨增超出在制數量時，系統保留了待核對記錄。
+限交一單時，看板計數減少 1，背包數量減少 48，預留清空。看板重新整理後重新讀取了 14 張卡片，未交付計劃外訂單。</p>
+<p><strong>待實機驗收。</strong> 本機和雲端斷線恢復、閃光接管與松鍵、跨日交付仍需專項驗證。
+離屏測試和虛擬時鐘不能替代實際 24 至 72 小時連續執行。</p>
+</div><div class="page-meta"><a class="github-link" href="https://github.com/longer-sausage/ok-ap/blob/a99b7000f4887d6b6a3eaef1130757a243e2be7c/docs/dev/super_queue.md"><img class="inline-icon" src="../../../../../assets/github-mark.svg" alt="" aria-hidden="true">在 GitHub 查看來源 ↗</a> · 頁面產生時間: 2026年12月19日</div></article><aside class="docs-toc"><h2>本頁內容</h2><nav class="toc-list"><a href="#1-啟動與停止" style="margin-left:0px">1. 啟動與停止</a><a href="#2-用一次執行說明三種進出方式" style="margin-left:0px">2. 用一次執行說明三種進出方式</a><a href="#3-使用者操作與配置" style="margin-left:0px">3. 使用者操作與配置</a><a href="#超級佇列頁" style="margin-left:10px">超級佇列頁</a><a href="#配置歸屬" style="margin-left:10px">配置歸屬</a><a href="#4-成員契約與排程規則" style="margin-left:0px">4. 成員契約與排程規則</a><a href="#三個入口和三個出口" style="margin-left:10px">三個入口和三個出口</a><a href="#每次交接如何選擇" style="margin-left:10px">每次交接如何選擇</a><a href="#時間與重複觸發" style="margin-left:10px">時間與重複觸發</a><a href="#5-在當前倉庫中實現" style="margin-left:0px">5. 在當前倉庫中實現</a><a href="#一個宿主負責操作遊戲" style="margin-left:10px">一個宿主負責操作遊戲</a><a href="#同步執行中如何收到讓位請求" style="margin-left:10px">同步執行中如何收到讓位請求</a><a href="#各類成員的交接時機" style="margin-left:10px">各類成員的交接時機</a><a href="#任意一次性任務如何接入" style="margin-left:10px">任意一次性任務如何接入</a><a href="#6-家園終端" style="margin-left:0px">6. 家園終端</a><a href="#在等待生產時交出操作權" style="margin-left:10px">在等待生產時交出操作權</a><a href="#7-資料和失敗處理" style="margin-left:0px">7. 資料和失敗處理</a><a href="#失敗-重試與跳過" style="margin-left:10px">失敗、重試與跳過</a><a href="#8-退役舊任務與遷移" style="margin-left:0px">8. 退役舊任務與遷移</a><a href="#9-開發介面與迴歸" style="margin-left:0px">9. 開發介面與迴歸</a></nav></aside></main>
+  <footer class="site-footer"><div class="container footer-row"><span>以 AGPL-3.0 授權開源。文件由專案原始碼自動產生。</span><div class="footer-links"><a class="github-link" href="https://github.com/longer-sausage/ok-ap"><img class="inline-icon" src="../../../../../assets/github-mark.svg" alt="" aria-hidden="true">GitHub</a><a href="../../../../../zh-TW/">全部專案</a></div></div></footer>
+  <script src="../../../../../assets/site.js?v=0be4bd0116" defer></script></body></html>
